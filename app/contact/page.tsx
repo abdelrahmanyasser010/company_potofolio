@@ -1,19 +1,10 @@
 "use client";
 
-import { FormEvent, useMemo, useState } from "react";
+import { FormEvent, useEffect, useMemo, useState } from "react";
 import { Check, Copy, Mail, MessageCircle, Phone, Send } from "lucide-react";
-import { motion } from "framer-motion";
 import { useLanguage } from "@/lib/context/LanguageContext";
 import { COMPANY_INFO } from "@/lib/data/initialData";
-
-const projectTypes = [
-  ["new-product", "منتج جديد", "New product"],
-  ["mobile", "تطبيق موبايل", "Mobile app"],
-  ["web", "منصة / موقع", "Web platform"],
-  ["dashboard", "لوحة تحكم / نظام إدارة", "Dashboard / admin"],
-  ["pos-erp", "POS / ERP", "POS / ERP"],
-  ["existing", "تطوير مشروع قائم", "Existing product"],
-] as const;
+import { normalizeProjectScope, PROJECT_SCOPE_OPTIONS, type ProjectScopeId } from "@/lib/data/projectScopes";
 
 const stages = [
   ["idea", "فكرة", "Idea"],
@@ -24,23 +15,40 @@ const stages = [
 ] as const;
 
 export default function ContactPage() {
-  const { t } = useLanguage();
+  const { lang, t } = useLanguage();
   const [copied, setCopied] = useState(false);
-  const [form, setForm] = useState({
+  const [form, setForm] = useState<{
+    name: string;
+    company: string;
+    email: string;
+    phone: string;
+    type: ProjectScopeId;
+    stage: string;
+    message: string;
+  }>({
     name: "",
     company: "",
     email: "",
     phone: "",
-    type: "new-product",
+    type: "store",
     stage: "idea",
     message: "",
   });
 
+  useEffect(() => {
+    const paramType = new URLSearchParams(window.location.search).get("type");
+    if (paramType) {
+      setForm((prev) => ({ ...prev, type: normalizeProjectScope(paramType) }));
+    }
+  }, []);
+
   const message = useMemo(() => {
-    const type = projectTypes.find((x) => x[0] === form.type);
+    const type = PROJECT_SCOPE_OPTIONS.find((x) => x.id === form.type);
     const stage = stages.find((x) => x[0] === form.stage);
-    return `Codely Project Inquiry\n\nName: ${form.name}\nCompany: ${form.company || "-"}\nEmail: ${form.email}\nPhone / WhatsApp: ${form.phone}\nProject type: ${type?.[1] || form.type}\nCurrent stage: ${stage?.[1] || form.stage}\n\nProject details:\n${form.message}`;
-  }, [form]);
+    const typeLabel = type ? (lang === "ar" ? type.ar : type.en) : form.type;
+    const stageLabel = stage ? stage[lang === "ar" ? 1 : 2] : form.stage;
+    return `Codely Project Inquiry\n\nName: ${form.name}\nCompany: ${form.company || "-"}\nEmail: ${form.email}\nPhone / WhatsApp: ${form.phone}\nProject type: ${typeLabel}\nCurrent stage: ${stageLabel}\n\nProject details:\n${form.message}`;
+  }, [form, lang]);
 
   const submitEmail = (e?: FormEvent) => {
     e?.preventDefault();
@@ -49,8 +57,8 @@ export default function ContactPage() {
   };
 
   const submitWhatsApp = () => {
-    const num = COMPANY_INFO.whatsapp || "201023817658";
-    window.open(`https://wa.me/${num}?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
+    if (!COMPANY_INFO.whatsapp) return;
+    window.open(`https://wa.me/${COMPANY_INFO.whatsapp}?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
   };
 
   const copyEmail = async () => {
@@ -59,53 +67,44 @@ export default function ContactPage() {
     setTimeout(() => setCopied(false), 1800);
   };
 
-  const field = "form-field";
   const valid = Boolean(form.name.trim() && form.email.trim() && form.phone.trim() && form.message.trim());
 
   return (
-    <div>
-      <section className="contact-hero border-b border-white/[.08]">
-        <div className="container-codely py-20 md:py-28">
-          <motion.div
-            initial={{ opacity: 0, y: 22 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.65 }}
-            className="max-w-4xl"
-          >
+    <div className="bg-[#F7F7F4]">
+      <section className="border-b border-[#E2E2DC] bg-white">
+        <div className="container-codely py-14 md:py-20">
+          <div className="max-w-3xl">
             <div className="eyebrow">
-              <span className="glow-dot h-1.5 w-1.5 rounded-full bg-codely-cyan" />
+              <span className="h-1.5 w-1.5 rounded-full bg-[#1D4ED8]" />
               {t("ابدأ مشروعك", "Start a project")}
             </div>
-            <h1 className="mt-6 text-balance text-3xl font-bold leading-[1.38] text-white sm:text-4xl md:text-5xl lg:text-6xl md:leading-[1.3] lg:leading-[1.26]">
-              {t("شاركنا متطلبات مشروعك، وسنحدد معك الخطة الهندسية والتنفيذ.", "Share your project requirements, and we will plan the execution together.")}
-            </h1>
-            <p className="mt-6 max-w-3xl text-[15px] leading-8 text-slate-300 md:text-[17px]">
+            <h1 className="mt-4 text-balance text-3xl font-bold text-[#0B0F17] sm:text-4xl md:text-5xl">
               {t(
-                "لا يتطلب الأمر تفاصيل مكتملة فوراً؛ يمكنك مشاركة ملخص الفكرة، أو النظام الحالي، وسنقوم بدراستها وتحديد نطاق العمل المناسب.",
-                "You do not need fully finalized details. Share an idea summary or existing architecture, and we will assess and define the right scope."
+                "شاركنا متطلبات مشروعك، وسنحدد معك النطاق وخطة التنفيذ.",
+                "Share your project requirements, and we will outline the scope and execution plan."
+              )}
+            </h1>
+            <p className="mt-5 max-w-2xl text-sm leading-7 text-[#525B6C] md:text-base">
+              {t(
+                "لا يتطلب الأمر تفاصيل مكتملة فورًا؛ يمكنك إرسال ملخص الفكرة أو النظام الحالي وسنراجعه معك بوضوح.",
+                "You do not need finalized specs upfront. Share an idea brief or existing system context and we will review it directly."
               )}
             </p>
-          </motion.div>
+          </div>
         </div>
       </section>
 
       <section className="section-space">
         <div className="container-codely grid gap-8 lg:grid-cols-[1.15fr_.85fr]">
-          <motion.form
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.1 }}
-            onSubmit={submitEmail}
-            className="contact-form-card"
-          >
-            <div className="mb-8">
-              <h2 className="text-2xl font-bold text-white">
+          <form onSubmit={submitEmail} className="rounded-xl border border-[#E2E2DC] bg-white p-6 md:p-8">
+            <div className="mb-7">
+              <h2 className="text-xl font-bold text-[#0B0F17] sm:text-2xl">
                 {t("تفاصيل التواصل والمشروع", "Contact & project details")}
               </h2>
-              <p className="mt-2 text-sm leading-6 text-slate-300">
+              <p className="mt-1.5 text-sm text-[#525B6C]">
                 {t(
-                  "يرجى إدخال البيانات الأساسية، وسيتواصل معك فريقنا الهندسي لتحديد الخطة التفصيلية.",
-                  "Fill in the basic details, and our engineering team will reach out to set the execution roadmap."
+                  "أدخل البيانات الأساسية لإرسال ملخص الطلب عبر واتساب أو البريد.",
+                  "Fill in the essentials to send your project brief via WhatsApp or email."
                 )}
               </p>
             </div>
@@ -117,7 +116,7 @@ export default function ContactPage() {
                   required
                   value={form.name}
                   onChange={(e) => setForm({ ...form, name: e.target.value })}
-                  className={field}
+                  className="form-field"
                   placeholder={t("اسمك", "Your name")}
                 />
               </label>
@@ -126,7 +125,7 @@ export default function ContactPage() {
                 <input
                   value={form.company}
                   onChange={(e) => setForm({ ...form, company: e.target.value })}
-                  className={field}
+                  className="form-field"
                   placeholder={t("اختياري", "Optional")}
                 />
               </label>
@@ -137,7 +136,7 @@ export default function ContactPage() {
                   type="email"
                   value={form.email}
                   onChange={(e) => setForm({ ...form, email: e.target.value })}
-                  className={field}
+                  className="form-field"
                   placeholder="name@company.com"
                   dir="ltr"
                 />
@@ -149,7 +148,7 @@ export default function ContactPage() {
                   type="tel"
                   value={form.phone}
                   onChange={(e) => setForm({ ...form, phone: e.target.value })}
-                  className={field}
+                  className="form-field"
                   placeholder={t("مثال: +20 102 381 7658", "Example: +20 102 381 7658")}
                   dir="ltr"
                 />
@@ -159,16 +158,14 @@ export default function ContactPage() {
             <fieldset className="mt-7">
               <legend className="form-label mb-3">{t("نوع المشروع", "Project type")}</legend>
               <div className="choice-grid">
-                {projectTypes.map(([value, ar, en]) => (
+                {PROJECT_SCOPE_OPTIONS.map((opt) => (
                   <button
                     type="button"
-                    key={value}
-                    onClick={() => setForm({ ...form, type: value })}
-                    className={`choice-button transition-all duration-200 ${
-                      form.type === value ? "choice-button-active scale-[1.02]" : "hover:border-white/20"
-                    }`}
+                    key={opt.id}
+                    onClick={() => setForm({ ...form, type: opt.id })}
+                    className={`choice-button ${form.type === opt.id ? "choice-button-active" : ""}`}
                   >
-                    {t(ar, en)}
+                    {t(opt.ar, opt.en)}
                   </button>
                 ))}
               </div>
@@ -182,9 +179,7 @@ export default function ContactPage() {
                     type="button"
                     key={value}
                     onClick={() => setForm({ ...form, stage: value })}
-                    className={`choice-button transition-all duration-200 ${
-                      form.stage === value ? "choice-button-active scale-[1.02]" : "hover:border-white/20"
-                    }`}
+                    className={`choice-button ${form.stage === value ? "choice-button-active" : ""}`}
                   >
                     {t(ar, en)}
                   </button>
@@ -196,10 +191,10 @@ export default function ContactPage() {
               <span>{t("احكِ لنا عن المشروع", "Tell us about the project")}</span>
               <textarea
                 required
-                rows={7}
+                rows={6}
                 value={form.message}
                 onChange={(e) => setForm({ ...form, message: e.target.value })}
-                className={`${field} resize-none`}
+                className="form-field resize-none"
                 placeholder={t(
                   "ما الذي تريد بناءه؟ من سيستخدمه؟ وما أهم مشكلة تريد حلها؟",
                   "What are you building? Who will use it? What is the main problem you want solved?"
@@ -207,11 +202,9 @@ export default function ContactPage() {
               />
             </label>
 
-            <div className="mt-8 flex flex-wrap gap-3">
+            <div className="mt-7 flex flex-wrap gap-3">
               {COMPANY_INFO.whatsapp && (
-                <motion.button
-                  whileHover={valid ? { scale: 1.03 } : {}}
-                  whileTap={valid ? { scale: 0.98 } : {}}
+                <button
                   disabled={!valid}
                   type="button"
                   onClick={submitWhatsApp}
@@ -219,68 +212,63 @@ export default function ContactPage() {
                 >
                   <MessageCircle className="h-4 w-4" />
                   {t("إرسال عبر WhatsApp", "Send via WhatsApp")}
-                </motion.button>
+                </button>
               )}
-              <motion.button
-                whileHover={valid ? { scale: 1.03 } : {}}
-                whileTap={valid ? { scale: 0.98 } : {}}
+              <button
                 disabled={!valid}
                 type="submit"
                 className="button-primary disabled:cursor-not-allowed disabled:opacity-40"
               >
                 <Send className="h-4 w-4" />
                 {t("إرسال بالبريد", "Send by email")}
-              </motion.button>
+              </button>
             </div>
-          </motion.form>
+          </form>
 
-          <motion.aside
-            initial={{ opacity: 0, x: 20 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="space-y-5"
-          >
-            <div className="contact-side-card">
-              <div className="contact-icon">
-                <Mail className="h-5 w-5" />
+          <aside className="space-y-5">
+            <div className="rounded-xl border border-[#E2E2DC] bg-white p-6 md:p-7">
+              <div className="grid h-10 w-10 place-items-center rounded-lg border border-[#E2E2DC] bg-[#F7F7F4] text-[#0B0F17]">
+                <Mail className="h-4 w-4" />
               </div>
-              <h2 className="mt-6 text-2xl font-bold text-white">{t("تواصل مباشر", "Direct contact")}</h2>
-              <p className="mt-3 text-sm leading-7 text-slate-300">
+              <h2 className="mt-5 text-xl font-bold text-[#0B0F17]">{t("تواصل مباشر", "Direct contact")}</h2>
+              <p className="mt-2.5 text-sm leading-6 text-[#525B6C]">
                 {t(
-                  "لو عندك ملفات، Screenshots أو روابط، ابعتها مباشرة. نقدر نبدأ منها بدون عرض طويل.",
-                  "If you already have files, screenshots or links, send them directly. We can start from there."
+                  "لو لديك ملفات، لقطات شاشة أو روابط، أرسلها مباشرة وسنبدأ منها.",
+                  "If you already have files, screenshots, or links, send them directly."
                 )}
               </p>
               <a
                 href={`mailto:${COMPANY_INFO.email}`}
-                className="mt-6 block break-all text-base font-bold text-white transition-colors hover:text-codely-cyan"
+                className="mt-5 block break-all text-base font-bold text-[#0B0F17] transition-colors hover:text-[#1D4ED8]"
                 dir="ltr"
               >
                 {COMPANY_INFO.email}
               </a>
               <button
+                type="button"
                 onClick={copyEmail}
-                className="mt-4 inline-flex items-center gap-2 rounded-full border border-white/10 px-4 py-2 text-xs font-bold text-slate-300 transition hover:border-white/30 hover:text-white"
+                className="focus-ring mt-3 inline-flex items-center gap-2 rounded-lg border border-[#D4D4CC] bg-[#F7F7F4] px-3.5 py-1.5 text-xs font-semibold text-[#0B0F17] transition-colors hover:bg-[#EFEFE9]"
               >
-                {copied ? <Check className="h-3.5 w-3.5 text-emerald-300" /> : <Copy className="h-3.5 w-3.5" />}
+                {copied ? <Check className="h-3.5 w-3.5 text-emerald-700" /> : <Copy className="h-3.5 w-3.5" />}
                 {copied ? t("تم النسخ", "Copied") : t("نسخ البريد", "Copy email")}
               </button>
 
               {COMPANY_INFO.phoneDisplay && (
                 <a
                   href={`tel:${COMPANY_INFO.phoneDisplay.replace(/\s/g, "")}`}
-                  className="mt-5 flex items-center gap-3 rounded-2xl border border-white/8 bg-white/[.025] p-4 text-sm font-bold text-slate-200 transition hover:border-cyan-400/30"
+                  className="mt-5 flex items-center gap-3 rounded-lg border border-[#E2E2DC] bg-[#F7F7F4] p-3.5 text-sm font-semibold text-[#0B0F17] transition-colors hover:border-[#9CA3AF]"
                   dir="ltr"
                 >
-                  <Phone className="h-4 w-4 text-codely-cyan" />
+                  <Phone className="h-4 w-4 text-[#525B6C]" />
                   {COMPANY_INFO.phoneDisplay}
                 </a>
               )}
 
               {COMPANY_INFO.whatsapp && (
                 <button
+                  type="button"
                   onClick={submitWhatsApp}
-                  className="button-whatsapp mt-3 w-full justify-center shadow-lg transition-transform hover:scale-[1.02]"
+                  className="button-whatsapp mt-3 w-full justify-center"
                 >
                   <MessageCircle className="h-4 w-4" />
                   {t("افتح WhatsApp", "Open WhatsApp")}
@@ -288,26 +276,26 @@ export default function ContactPage() {
               )}
             </div>
 
-            <div className="contact-side-card">
-              <div className="text-xs font-bold uppercase tracking-[.16em] text-slate-400">
+            <div className="rounded-xl border border-[#E2E2DC] bg-white p-6 md:p-7">
+              <div className="text-xs font-bold uppercase tracking-[0.14em] text-[#525B6C]">
                 {t("يفيدنا أن تذكر", "Helpful context")}
               </div>
-              <div className="mt-5 space-y-3">
+              <div className="mt-4 space-y-3">
                 {[
                   t("الهدف من المنتج", "Product goal"),
-                  t("المستخدمين أو الأدوار", "Users and roles"),
+                  t("المستخدمون أو الأدوار", "Users and roles"),
                   t("ما الموجود حاليًا", "What already exists"),
                   t("أهم مشكلة أو أولوية", "Main problem or priority"),
                   t("موعد إطلاق مهم إن وجد", "Important launch date, if any"),
                 ].map((x) => (
-                  <div key={x} className="flex items-center gap-3 text-xs font-bold text-slate-300">
-                    <span className="h-1.5 w-1.5 rounded-full bg-codely-cyan" />
+                  <div key={x} className="flex items-center gap-2.5 text-xs font-semibold text-[#374151]">
+                    <span className="h-1.5 w-1.5 rounded-full bg-[#1D4ED8]" />
                     {x}
                   </div>
                 ))}
               </div>
             </div>
-          </motion.aside>
+          </aside>
         </div>
       </section>
     </div>

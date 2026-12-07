@@ -1,183 +1,218 @@
 "use client";
 
-import Image from "next/image";
+import { useState } from "react";
 import Link from "next/link";
-import { ArrowUpRight, Check } from "lucide-react";
-import { motion, Variants } from "framer-motion";
 import { useLanguage } from "@/lib/context/LanguageContext";
-import { FloatingCodeSymbols } from "./FloatingCodeSymbols";
+import { useQuickContact } from "@/lib/context/QuickContactContext";
+import { PROJECT_SCOPE_OPTIONS } from "@/lib/data/projectScopes";
+import { DirectionalArrow } from "@/components/common/DirectionalArrow";
+import { DeviceMockup } from "@/components/common/DeviceMockup";
+import { QuickConsultForm } from "@/components/common/QuickConsultForm";
+
+const showcaseItems = [
+  {
+    id: "deliver-it",
+    label: "Deliver It",
+    domain: "deliver-it-dashboard.vercel.app",
+    sector_ar: "تشغيل لوجستيات وشحن B2B/B2C",
+    sector_en: "B2B/B2C Logistics & Parcel Operations",
+    desktopImage: "/projects/deliver-it/overview.webp",
+    mobileImage: "/projects/deliver-it/operations-center.webp",
+    mobileImageClassName: "object-cover object-[92%_18%]",
+    summary_ar: "لوحة تحكم تربط الاستلام بالباركود، التوزيع، التسليم الجزئي، وعهد المناديب.",
+    summary_en: "Operations hub linking barcode intake, dispatch, partial delivery, and COD custody.",
+    href: "/portfolio/deliver-it",
+  },
+  {
+    id: "tog-pos",
+    label: "TOG Cloud",
+    domain: "tog.sa",
+    sector_ar: "نقاط بيع ومحاسبة سحابية · زاتكا",
+    sector_en: "Cloud POS & Accounting · ZATCA",
+    desktopImage: "/projects/tog/tog-sunmi-v2s.webp",
+    mobileImage: "/projects/tog/tog-pos.webp",
+    mobileImageClassName: "object-cover object-bottom scale-[1.85] origin-[50%_82%]",
+    summary_ar: "نقاط بيع على الأجهزة الذكية والمحمولة مع المخزون والفوترة الإلكترونية.",
+    summary_en: "Smart & handheld POS tied directly to inventory, reporting, and e-invoicing.",
+    href: "/portfolio/tog-pos",
+  },
+  {
+    id: "drralbayan",
+    label: "Dorar Al Bayan",
+    domain: "drralbayan.com",
+    sector_ar: "تجارة إلكترونية مخصصة وتجهيز طلبات",
+    sector_en: "Custom E-Commerce & Fulfillment",
+    desktopImage: "/projects/drralbayan/drralbayan-1.webp",
+    mobileImage: "/projects/drralbayan/drralbayan-2.webp",
+    mobileImageClassName: "object-cover object-[76%_56%]",
+    summary_ar: "منصة تسوق بتخصيص الأوزان والتقطيعات وسلة شراء سريعة على الجوال والويب.",
+    summary_en: "Custom cut/weight ordering storefront built for fast mobile and desktop checkout.",
+    href: "/portfolio/drralbayan",
+  },
+] as const;
 
 export function HeroSection() {
   const { t } = useLanguage();
+  const { openModal } = useQuickContact();
+  const [selectedScope, setSelectedScope] = useState<string>("store");
+  const [activeShowcase, setActiveShowcase] = useState<string>("deliver-it");
 
-  const containerVariants: Variants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.14,
-        delayChildren: 0.1,
-      },
-    },
-  };
-
-  const itemVariants: Variants = {
-    hidden: { opacity: 0, y: 22 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: { duration: 0.65, ease: "easeOut" },
-    },
-  };
+  const currentShowcase = showcaseItems.find((x) => x.id === activeShowcase) ?? showcaseItems[0];
 
   return (
-    <section className="hero-section relative overflow-hidden border-b border-white/[.08]">
-      <div className="grid-bg absolute inset-0 opacity-45" />
-      <motion.div
-        animate={{
-          scale: [1, 1.08, 1],
-          opacity: [0.08, 0.13, 0.08],
-        }}
-        transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
-        className="hero-orb hero-orb-cyan"
-      />
-      <motion.div
-        animate={{
-          scale: [1.05, 0.95, 1.05],
-          opacity: [0.09, 0.14, 0.09],
-        }}
-        transition={{ duration: 10, repeat: Infinity, ease: "easeInOut", delay: 1 }}
-        className="hero-orb hero-orb-violet"
-      />
+    <section className="relative border-b border-[#E2E2DC] bg-[#F7F7F4]">
+      <div className="grid-bg pointer-events-none absolute inset-0 opacity-60" />
 
-      <FloatingCodeSymbols />
+      <div className="container-codely relative py-10 md:py-16 lg:py-20">
+        <div className="grid items-center gap-10 lg:grid-cols-[1.02fr_0.98fr] lg:gap-12">
+          <div>
+            <div className="eyebrow">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#1D4ED8]" />
+              {t("مشاريعنا في مصر والأسواق العربية", "SHIPPED ACROSS EGYPT & ARAB MARKETS")}
+            </div>
 
-      <div className="container-codely relative grid min-h-[720px] items-center gap-14 py-16 lg:grid-cols-[.93fr_1.07fr] lg:py-24">
-        <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          animate="visible"
-          className="max-w-3xl"
-        >
-          <motion.div variants={itemVariants} className="eyebrow">
-            <span className="glow-dot h-1.5 w-1.5 rounded-full bg-codely-cyan" /> CODELY SOFTWARE STUDIO
-          </motion.div>
+            <h1 className="display-title mt-4 text-[#0B0F17]">
+              {t(
+                "نبني متاجر ومواقع وأنظمة رقمية تُشغّل أعمالك بثبات.",
+                "Online stores, company sites, and digital systems built for real operations."
+              )}
+            </h1>
 
-          <motion.h1 variants={itemVariants} className="display-title mt-6 max-w-[760px] text-white">
-            {t("نبني برمجيات وأنظمة", "We build software systems —")}{" "}
-            <span className="codely-gradient-text">
-              {t("تعتمد عليها الشركات.", "that businesses rely on.")}
-            </span>
-          </motion.h1>
+            <p className="mt-4 max-w-xl text-[15px] leading-7 text-[#525B6C] md:mt-5 md:text-base">
+              {t(
+                "فريق هندسي نفّذ مشاريع فعلية في السوق المصري والأسواق العربية (السعودية، عُمان والأردن) — نبني المتاجر الإلكترونية، المواقع التعريفية، المنصات التعليمية، تطبيقات الجوال، وأنظمة ERP وPOS بنطاق واضح.",
+                "An engineering team with live launches across Egypt and Arab markets (Saudi Arabia, Oman, and Jordan) — building online stores, company sites, learning platforms, mobile apps, and ERP & POS systems."
+              )}
+            </p>
 
-          <motion.p variants={itemVariants} className="mt-7 max-w-[680px] text-[15px] leading-8 text-slate-300 md:text-[17px]">
-            {t(
-              "فريق هندسي متكامل لبناء منصات الويب، تطبيقات الجوال، وأنظمة إدارة الأعمال (ERP & POS) لمختلف القطاعات والأسواق (تجارة إلكترونية، لوجستيات، طبي، وغيرها). لا نستخدم قوالب جاهزة، بل نكتب كوداً نظيفاً ونبني بنية تحتية قوية تلبي احتياجات التشغيل الفعلية لشركتك.",
-              "A complete engineering team for web platforms, mobile apps, and business systems across diverse markets (e-commerce, logistics, medical, etc). We don't use templates; we write clean code and build solid infrastructure tailored to your actual operational needs."
-            )}
-          </motion.p>
-
-          <motion.div variants={itemVariants} className="mt-9 flex flex-wrap items-center gap-3.5">
-            <motion.div whileHover={{ scale: 1.025 }} whileTap={{ scale: 0.98 }}>
-              <Link href="/contact" className="button-primary group">
-                <span>{t("ناقش مشروعك معنا", "Discuss your project with us")}</span>
-                <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 rtl:-scale-x-100" />
-              </Link>
-            </motion.div>
-            <motion.div whileHover={{ scale: 1.025 }} whileTap={{ scale: 0.98 }}>
-              <Link href="/portfolio" className="button-secondary group">
-                <span>{t("استكشف أعمالنا", "Explore our work")}</span>
-                <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 rtl:-scale-x-100 text-slate-400 group-hover:text-cyan-300" />
-              </Link>
-            </motion.div>
-          </motion.div>
-
-          <motion.div variants={itemVariants} className="mt-10 flex flex-wrap gap-x-6 gap-y-3 text-xs font-bold text-slate-300">
-            {[
-              t("خبرة ممتدة لأكثر من 15 عاماً", "15+ years combined experience"),
-              t("فريق متكامل بدون وسطاء", "Full-stack dedicated team"),
-              t("كود نظيف وبنية قابلة للتوسع", "Built for high scalability"),
-            ].map((x) => (
-              <span key={x} className="flex items-center gap-2">
-                <span className="grid h-5 w-5 place-items-center rounded-full bg-cyan-300/10 text-codely-cyan">
-                  <Check className="h-3 w-3" />
+            {/* Mobile instant consultation card right above the fold */}
+            <div className="mt-6 rounded-xl border border-[#D4D4CC] bg-white p-4 shadow-sm lg:hidden">
+              <div className="mb-3 flex items-center justify-between gap-2 border-b border-[#EFEFE9] pb-2.5">
+                <div className="text-xs font-bold text-[#0B0F17]">
+                  {t("احصل على استشارة مجانية لمشروعك", "Get a free quick consultation")}
+                </div>
+                <span className="rounded bg-[#EFF6FF] px-2 py-0.5 text-[10px] font-bold text-[#1D4ED8]">
+                  {t("رد سريع", "Fast reply")}
                 </span>
-                {x}
-              </span>
-            ))}
-          </motion.div>
-        </motion.div>
+              </div>
+              <QuickConsultForm presetType={selectedScope} variant="inline" />
+            </div>
 
-        <motion.div
-          initial={{ opacity: 0, scale: 0.94, y: 30 }}
-          animate={{ opacity: 1, scale: 1, y: 0 }}
-          transition={{ duration: 0.9, delay: 0.25, ease: "easeOut" }}
-          className="relative mx-auto w-full max-w-[650px] lg:mx-0"
-        >
-          <div className="absolute -inset-7 rounded-[48px] bg-gradient-to-br from-cyan-400/15 via-blue-500/10 to-violet-500/15 blur-3xl animate-pulse" />
-          <div className="project-stage relative">
-            <Link href="/portfolio/deliver-it" className="project-stage-main group transition-all duration-500 hover:border-cyan-400/40 hover:shadow-[0_40px_100px_rgba(0,0,0,0.6)]">
-              <Image
-                src="/projects/deliver-it/deliver-it-cover.webp"
-                alt="Deliver It logistics operations platform"
-                fill
-                sizes="(max-width: 1024px) 90vw, 620px"
-                className="object-cover transition duration-700 group-hover:scale-[1.03]"
+            {/* Desktop scope chips & CTA buttons */}
+            <div className="mt-7 hidden lg:block">
+              <div className="text-xs font-bold text-[#0B0F17]">
+                {t("ما الذي تخطط لبنائه؟", "What are you planning to build?")}
+              </div>
+              <div className="mt-2.5 flex flex-wrap gap-2">
+                {PROJECT_SCOPE_OPTIONS.map((opt) => {
+                  const active = selectedScope === opt.id;
+                  return (
+                    <button
+                      key={opt.id}
+                      type="button"
+                      onClick={() => setSelectedScope(opt.id)}
+                      className={`focus-ring rounded-lg border px-3 py-2 text-xs font-semibold transition-colors duration-150 ${
+                        active
+                          ? "border-[#0B0F17] bg-[#0B0F17] text-white"
+                          : "border-[#D4D4CC] bg-white text-[#374151] hover:border-[#9CA3AF] hover:text-[#0B0F17]"
+                      }`}
+                    >
+                      {t(opt.ar, opt.en)}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            <div className="mt-5 flex flex-wrap items-center gap-3 lg:mt-6">
+              <button
+                type="button"
+                onClick={() => openModal(selectedScope)}
+                className="button-primary group hidden lg:inline-flex"
+              >
+                <span>{t("استشارة سريعة لمشروعك", "Quick consultation")}</span>
+                <DirectionalArrow />
+              </button>
+              <Link href="/portfolio" className="button-secondary group w-full lg:w-auto">
+                <span>{t("استعرض الأعمال", "Explore work")}</span>
+                <DirectionalArrow />
+              </Link>
+            </div>
+
+            <div className="mt-7 grid grid-cols-3 gap-4 border-t border-[#E2E2DC] pt-5 text-xs md:mt-8 md:pt-6">
+              <div>
+                <div className="w-fit text-lg font-bold text-[#0B0F17]" dir="ltr">
+                  13+
+                </div>
+                <div className="mt-0.5 text-[#525B6C]">{t("منتج وموقع منشور", "Shipped products & sites")}</div>
+              </div>
+              <div>
+                <div className="text-lg font-bold text-[#0B0F17]">
+                  {t("4 أسواق عربية", "4 Arab markets")}
+                </div>
+                <div className="mt-0.5 text-[#525B6C]">
+                  {t("مصر · السعودية · عُمان · الأردن", "Egypt · KSA · Oman · Jordan")}
+                </div>
+              </div>
+              <div>
+                <div className="w-fit text-lg font-bold text-[#0B0F17]" dir="ltr">
+                  100%
+                </div>
+                <div className="mt-0.5 text-[#525B6C]">{t("ملكية الكود للعميل", "Client code ownership")}</div>
+              </div>
+            </div>
+          </div>
+
+          <div className="overflow-hidden rounded-xl border border-[#D8D8D0] bg-[#0B0F17] text-white shadow-sm">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 px-4 py-3">
+              <div className="flex flex-wrap gap-1.5">
+                {showcaseItems.map((item) => {
+                  const active = item.id === currentShowcase.id;
+                  return (
+                    <button
+                      key={item.id}
+                      type="button"
+                      onClick={() => setActiveShowcase(item.id)}
+                      className={`focus-ring rounded-md px-2.5 py-1.5 text-xs font-semibold transition-colors ${
+                        active
+                          ? "bg-white text-[#0B0F17]"
+                          : "bg-white/5 text-slate-300 hover:bg-white/10 hover:text-white"
+                      }`}
+                    >
+                      {item.label}
+                    </button>
+                  );
+                })}
+              </div>
+              <Link
+                href={currentShowcase.href}
+                className="group inline-flex items-center gap-1 text-xs font-semibold text-slate-300 transition-colors hover:text-white"
+              >
+                <span>{t("دراسة الحالة", "Case study")}</span>
+                <DirectionalArrow className="h-3.5 w-3.5" />
+              </Link>
+            </div>
+
+            <Link href={currentShowcase.href} className="focus-ring block bg-[#0E131D]">
+              <DeviceMockup
+                desktopSrc={currentShowcase.desktopImage}
+                mobileSrc={currentShowcase.mobileImage}
+                mobileImageClassName={currentShowcase.mobileImageClassName}
+                alt={currentShowcase.label}
+                domain={currentShowcase.domain}
                 priority
               />
-              <span className="project-stage-label">
-                <small>Enterprise Operations</small>
-                <strong>Deliver It</strong>
-              </span>
+              <div className="border-t border-white/10 bg-[#0B0F17] px-5 py-4">
+                <div className="text-[11px] font-semibold text-slate-400">
+                  {t(currentShowcase.sector_ar, currentShowcase.sector_en)}
+                </div>
+                <p className="mt-1 text-xs leading-6 text-slate-200 sm:text-sm">
+                  {t(currentShowcase.summary_ar, currentShowcase.summary_en)}
+                </p>
+              </div>
             </Link>
-
-            <motion.div
-              animate={{
-                y: [-3, 4, -3],
-                rotate: [1.5, 0.5, 1.5],
-              }}
-              transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-              className="absolute -right-2 top-1 z-10"
-            >
-              <Link href="/portfolio/tog-pos" className="project-stage-card relative block group transition-all duration-300 hover:scale-105 hover:border-cyan-400/50 hover:shadow-[0_20px_50px_rgba(0,0,0,0.5)]">
-                <Image
-                  src="/projects/tog/tog-sunmi-v2s.webp"
-                  alt="TOG POS system"
-                  fill
-                  sizes="260px"
-                  className="object-cover transition duration-500 group-hover:scale-105"
-                />
-                <span>
-                  <small>POS / Accounting</small>
-                  <strong>TOG</strong>
-                </span>
-              </Link>
-            </motion.div>
-
-            <motion.div
-              animate={{
-                y: [3, -4, 3],
-                rotate: [-1.5, -2.5, -1.5],
-              }}
-              transition={{ duration: 7, repeat: Infinity, ease: "easeInOut", delay: 0.5 }}
-              className="absolute -right-1 top-[195px] z-20"
-            >
-              <Link href="/portfolio/gear" className="project-stage-card relative block group transition-all duration-300 hover:scale-105 hover:border-violet-400/50 hover:shadow-[0_20px_50px_rgba(0,0,0,0.5)]">
-                <Image
-                  src="/projects/gear/gear-cover.webp"
-                  alt="Gear transportation platform"
-                  fill
-                  sizes="260px"
-                  className="object-cover transition duration-500 group-hover:scale-105"
-                />
-                <span>
-                  <small>Mobility Platform</small>
-                  <strong>Gear</strong>
-                </span>
-              </Link>
-            </motion.div>
           </div>
-        </motion.div>
+        </div>
       </div>
     </section>
   );

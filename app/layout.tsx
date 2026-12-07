@@ -2,9 +2,11 @@ import type { Metadata } from "next";
 import { Tajawal, Inter } from "next/font/google";
 import "./globals.css";
 import { LanguageProvider } from "@/lib/context/LanguageContext";
+import { QuickContactProvider } from "@/lib/context/QuickContactContext";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { FloatingActions } from "@/components/layout/FloatingActions";
+import { QuickContactModal } from "@/components/common/QuickContactModal";
 
 const tajawal = Tajawal({
   subsets: ["arabic", "latin"],
@@ -33,12 +35,15 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="ar" dir="rtl" className={`${tajawal.variable} ${inter.variable}`}>
-      <body className="min-h-screen bg-codely-ink text-white font-sans antialiased">
+      <body className="min-h-screen bg-[#F7F7F4] text-[#0B0F17] font-sans antialiased">
         <LanguageProvider>
-          <Navbar />
-          <main>{children}</main>
-          <Footer />
-          <FloatingActions />
+          <QuickContactProvider>
+            <Navbar />
+            <main>{children}</main>
+            <Footer />
+            <FloatingActions />
+            <QuickContactModal />
+          </QuickContactProvider>
         </LanguageProvider>
       </body>
     </html>

@@ -1,58 +1,61 @@
 "use client";
 
-import { motion } from "framer-motion";
 import { useLanguage } from "@/lib/context/LanguageContext";
 import { SectionHeading } from "@/components/common/SectionHeading";
 
 export function PartnersMarquee() {
   const { t } = useLanguage();
+
   const steps = [
-    ["01", t("نفهم", "Understand"), t("الهدف، المستخدم، التشغيل والقيود.", "Goals, users, workflows and constraints.")],
-    ["02", t("نحدد", "Shape"), t("النطاق، الأولويات والتدفق قبل البناء.", "Scope, priorities and product flow before build.")],
-    ["03", t("نبني", "Build"), t("واجهات، Backend وربط على مراحل قابلة للمراجعة.", "UI, backend and integrations in reviewable milestones.")],
-    ["04", t("نطلق ونحسن", "Launch & improve"), t("اختبار، تسليم، ثم تحسينات مبنية على الاستخدام.", "Testing, handoff and improvements based on real use.")],
+    ["01", t("تحديد النطاق", "Scope & flow"), t("نوثّق ما سيتم بناؤه، أدوار المستخدمين، وحدود المرحلة الأولى قبل كتابة كود.", "We document workflows, user roles, and phase-one boundaries before coding begins.")],
+    ["02", t("تصميم وهيكلة", "Design & architecture"), t("نرسم الشاشات وتدفق البيانات والـ APIs وتعتمدها معنا قبل التنفيذ.", "Screens, data schemas, and API contracts reviewed with you before full implementation.")],
+    ["03", t("بناء على مراحل", "Milestone builds"), t("تسليمات دورية لنسخ تعمل فعليًا تراجعها بنفسك بدل الانتظار لنهاية المشروع.", "Regular working builds you test throughout delivery instead of end-of-project surprises.")],
+    ["04", t("اختبار وإطلاق", "QA & launch"), t("اختبار الحالات التشغيلية والربط، ثم التسليم مع ملكية كاملة للكود المصدري.", "Operational and integration testing followed by production launch and full code handoff.")],
+  ];
+
+  const guarantees = [
+    [
+      t("نطاق ومخرجات مكتوبة", "Written scope before kickoff"),
+      t("اتفاق واضح على المزايا ومواعيد التسليم في كل مرحلة.", "Clear agreement on deliverables and timelines for every milestone."),
+    ],
+    [
+      t("دفعات مرتبطة بالتسليم", "Milestone-tied payments"),
+      t("لا تدفع ثمن مرحلة قبل أن تراها وتراجعها وهي تعمل.", "Payments follow verified progress you can review and test."),
+    ],
+    [
+      t("الكود المصدري لك", "Full source code ownership"),
+      t("تسليم كامل للمستودع والوثائق حتى لا ترتبط بمورّد واحد.", "Complete repository and handoff documentation with zero vendor lock-in."),
+    ],
+    [
+      t("مصارحة تقنية مبكرة", "Early technical honesty"),
+      t("لو هناك تعقيد زائد أو خيار أبسط، نوضحه مبكرًا لتوفير الوقت والتكلفة.", "If a simpler path exists or a requirement introduces risk, we flag it early."),
+    ],
   ];
 
   return (
-    <section className="section-space relative overflow-hidden bg-gradient-to-b from-transparent via-[#060919]/50 to-transparent">
+    <section className="section-space border-b border-[#E2E2DC] bg-white">
       <div className="container-codely">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-80px" }}
-          transition={{ duration: 0.6 }}
-          className="flex flex-col items-center text-center"
-        >
-          <SectionHeading
-            align="center"
-            eyebrow={t("طريقة العمل", "Process")}
-            title={t("من الفكرة إلى نسخة تعمل — بخطوات مفهومة.", "From an idea to working software — without a black box.")}
-          />
-        </motion.div>
+        <SectionHeading
+          eyebrow={t("آلية التنفيذ والضمانات", "Process & commitments")}
+          title={t("عمل منظم وواضح من أول جلسة حتى الإطلاق.", "Predictable execution from scoping to handoff.")}
+        />
 
-        <div className="relative mt-14 grid gap-5 lg:grid-cols-4">
-          <div className="absolute left-[8%] right-[8%] top-[25px] hidden h-px bg-gradient-to-r from-transparent via-cyan-400/25 to-transparent lg:block" />
+        <div className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+          {steps.map(([n, title, desc]) => (
+            <div key={n} className="rounded-xl border border-[#E2E2DC] bg-[#F7F7F4] p-5">
+              <div className="font-mono text-xs font-bold text-[#1D4ED8]">{n}</div>
+              <h3 className="mt-3 text-base font-bold text-[#0B0F17]">{title}</h3>
+              <p className="mt-2 text-xs leading-6 text-[#525B6C]">{desc}</p>
+            </div>
+          ))}
+        </div>
 
-          {steps.map(([n, a, b], i) => (
-            <motion.div
-              key={n}
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.55, delay: i * 0.12 }}
-              whileHover={{ y: -5 }}
-              className="group relative rounded-2xl border border-white/[0.06] bg-gradient-to-b from-white/[0.035] to-white/[0.01] p-6 backdrop-blur-sm transition-all duration-300 hover:border-cyan-400/35 hover:shadow-[0_16px_45px_rgba(46,220,255,0.09)]"
-            >
-              <span className="relative z-10 grid h-11 w-11 place-items-center rounded-full border border-cyan-300/30 bg-[#071027] text-xs font-bold text-codely-cyan transition-all duration-300 group-hover:scale-110 group-hover:border-cyan-300 group-hover:shadow-[0_0_20px_rgba(46,220,255,0.35)]">
-                {n}
-              </span>
-              <h3 className="mt-6 text-base font-bold text-white transition-colors duration-200 group-hover:text-cyan-200">
-                {a}
-              </h3>
-              <p className="mt-2 text-xs leading-relaxed text-slate-400">
-                {b}
-              </p>
-            </motion.div>
+        <div className="mt-6 grid gap-px overflow-hidden rounded-xl border border-[#E2E2DC] bg-[#E2E2DC] md:grid-cols-2 lg:grid-cols-4">
+          {guarantees.map(([title, desc]) => (
+            <div key={title} className="bg-white p-5">
+              <h3 className="text-sm font-bold text-[#0B0F17]">{title}</h3>
+              <p className="mt-2 text-xs leading-6 text-[#525B6C]">{desc}</p>
+            </div>
           ))}
         </div>
       </div>

@@ -215,7 +215,7 @@ export const INITIAL_PORTFOLIO: PortfolioItem[] = [
     technologies: ["Laravel", "Next.js", "Ajax Engine", "Tailwind CSS", "REST APIs"],
     accent: "cyan",
     visual: "pos",
-    coverImage: "https://codenest-eg.com/front-style/work/GpMUdJC8m3nNNVpCYiKv.webp",
+    coverImage: "/projects/dion-derma/cover.webp",
     website: "https://midnightblue-woodpecker-805076.hostingersite.com/ar/shop",
     galleryTitle_ar: "واجهات وتجربة متجر ديون ديرما",
     galleryTitle_en: "Dion Derma Store Experience",
@@ -223,28 +223,28 @@ export const INITIAL_PORTFOLIO: PortfolioItem[] = [
     galleryIntro_en: "Showcase of store interfaces, product banners, and streamlined shopping experience.",
     gallery: [
       {
-        src: "https://codenest-eg.com/front-style/work/GpMUdJC8m3nNNVpCYiKv.webp",
+        src: "/projects/dion-derma/cover.webp",
         title_ar: "الواجهة الرئيسية للمتجر",
         title_en: "Storefront Homepage",
         caption_ar: "تصميم فخم يعكس الهوية الطبية والتجميلية للعلامة مع إبراز المنتجات الأكثر طلباً.",
         caption_en: "Luxury storefront design reflecting clinical trust and highlighting top products."
       },
       {
-        src: "https://midnightblue-woodpecker-805076.hostingersite.com/front-style/imgOffer/4gN3GCCF8hB8gEroJFnh.webp",
+        src: "/projects/dion-derma/offers.webp",
         title_ar: "عروض وباقات العناية بالبشرة",
         title_en: "Skincare Offers & Bundles",
         caption_ar: "قسم ديناميكي لعرض باقات العناية المتكاملة مع فلاتر حسب المشاكل الجلدية.",
         caption_en: "Dynamic section for complete skincare routine packages."
       },
       {
-        src: "https://midnightblue-woodpecker-805076.hostingersite.com/front-style/imgOffer/VVGr52qHd6rlWu2ShLb9.webp",
+        src: "/projects/dion-derma/catalog.webp",
         title_ar: "كتالوج المنتجات والتركيبات العلاجية",
         title_en: "Product Catalog & Formulations",
         caption_ar: "عرض مفصل للمنتجات مع شرح المكونات وطريقة الاستخدام الموصى بها طبياً.",
         caption_en: "Detailed product breakdown showcasing ingredients and usage guidelines."
       },
       {
-        src: "https://midnightblue-woodpecker-805076.hostingersite.com/front-style/imgWeb/r1.webp",
+        src: "/projects/dion-derma/accent.webp",
         title_ar: "تجربة التصفح والشراء السريع",
         title_en: "Seamless Browsing & Cart Flow",
         caption_ar: "سلة مشتريات فورية وتجربة دفع في خطوة واحدة دون تعقيد.",
@@ -280,63 +280,6 @@ export const INITIAL_PORTFOLIO: PortfolioItem[] = [
     technologies: ["Node.js", "PostgreSQL", "React", "Next.js", "Docker", "Tailwind CSS"],
     accent: "violet",
     visual: "pos",
-    coverImage: "https://codenest-eg.com/front-style/work/jahez.webp",
-    website: "https://jahezedu.com",
-    galleryTitle_ar: "شاشات ووحدات نظام جاهز ERP",
-    galleryTitle_en: "Jahez ERP Modules & Workflows",
-    galleryIntro_ar: "استعراض لوحات التحكم المحاسبية، إدارة الفواتير، ونقاط البيع داخل النظام.",
-    galleryIntro_en: "Comprehensive views of accounting dashboards, e-invoicing modules, and POS cash flows.",
-    gallery: [
-      {
-        src: "https://codenest-eg.com/front-style/work/jahez.webp",
-        title_ar: "الواجهة الرئيسية ونظرة عامة على النظام",
-        title_en: "Main System Dashboard",
-        caption_ar: "لوحة مؤشرات رئيسية تعرض الإيرادات اليومية والمبيعات وأداء الفروع بوضوح.",
-        caption_en: "Executive dashboard displaying daily revenue, branch sales, and cash flow."
-      },
-      {
-        src: "https://codenest-eg.com/front-style/imgWeb/F1N7AjCuSLgkGnTHES4n.webp",
-        title_ar: "إدارة العمليات المحاسبية والقيود",
-        title_en: "Financial Ledger & Entries",
-        caption_ar: "شجرة الحسابات والقيود اليومية التلقائية وموازين المراجعة.",
-        caption_en: "Automated journal entries, general ledger, and trial balance reports."
-      },
-      {
-        src: "https://codenest-eg.com/front-style/imgWeb/uTy3OdAOZvQXfi4CJgQ4.webp",
-        title_ar: "وحدة الفواتير الإلكترونية المعتمدة",
-        title_en: "E-Invoicing Management",
-        caption_ar: "إصدار وإرسال الفواتير الضريبية المبسطة مع رمز الاستجابة السريع QR.",
-        caption_en: "Instant tax invoice issuance with compliant cryptographic QR codes."
-      },
-      {
-        src: "https://codenest-eg.com/front-style/imgWeb/37DqJAu86d0VtTZL32ZS.webp",
-        title_ar: "إدارة المخزون والمستودعات المتعددة",
-        title_en: "Multi-Warehouse Inventory",
-        caption_ar: "تتبع حركة الأصناف وجرد البضائع وتنبيهات وصول حد الطلب الأدنى.",
-        caption_en: "Item stock tracking, warehouse transfers, and low-inventory triggers."
-      },
-      {
-        src: "https://codenest-eg.com/front-style/imgWeb/cjqwuHY1uEgZk6n3jHGF.webp",
-        title_ar: "نظام نقاط البيع السحابية (POS)",
-        title_en: "Cloud POS Interface",
-        caption_ar: "شاشة بيع سريعة تدعم قارئات الباركود وطابعات الإيصالات الحرارية.",
-        caption_en: "Fast checkout screen tailored for barcode scanners and thermal printers."
-      },
-      {
-        src: "https://codenest-eg.com/front-style/imgWeb/npqo75uNL30LDJ4b289Q.webp",
-        title_ar: "إدارة الموردين والعملاء والذمم",
-        title_en: "CRM & Accounts Receivable",
-        caption_ar: "كشوف حسابات تفصيلية ومتابعة آجال السداد والمدفوعات.",
-        caption_en: "Detailed account statements, payment schedules, and aging reports."
-      },
-      {
-        src: "https://codenest-eg.com/front-style/imgWeb/3lgLaR7J32kVsoQKBAdO.webp",
-        title_ar: "التقارير التحليلية والضريبية",
-        title_en: "Tax & Analytics Reports",
-        caption_ar: "حساب إقرار ضريبة القيمة المضافة ومؤشرات الربحية لكل قسم.",
-        caption_en: "Automated VAT return calculations and departmental profitability metrics."
-      }
-    ]
   },
   {
     slug: "innobridge",
@@ -366,7 +309,7 @@ export const INITIAL_PORTFOLIO: PortfolioItem[] = [
     technologies: ["Next.js", "TypeScript", "Tailwind CSS", "Modular UI", "i18n Engine"],
     accent: "blue",
     visual: "education",
-    coverImage: "https://codenest-eg.com/front-style/work/inno.webp",
+    coverImage: "/projects/innobridge/home.webp",
     website: "https://innobridge.net/",
     galleryTitle_ar: "استعراض منصة إينوبريدج المؤسسية",
     galleryTitle_en: "Innobridge Corporate Platform Views",
@@ -374,7 +317,7 @@ export const INITIAL_PORTFOLIO: PortfolioItem[] = [
     galleryIntro_en: "A look at the platform interfaces, consulting service modules, and impact metric dashboards.",
     gallery: [
       {
-        src: "https://codenest-eg.com/front-style/work/inno.webp",
+        src: "/projects/innobridge/home.webp",
         title_ar: "الواجهة الرئيسية للمنصة",
         title_en: "Platform Homepage",
         caption_ar: "تصميم مؤسسي رفيع المستوى يقدم هوية إينوبريدج العالمية ومجالات الاستشارات الرئيسية.",

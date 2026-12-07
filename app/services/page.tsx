@@ -1,20 +1,21 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowUpRight, Blocks, CheckCircle2, Code2, Layers3, RefreshCcw, ServerCog, Smartphone } from "lucide-react";
-import { motion } from "framer-motion";
+import { Blocks, CheckCircle2, Layers3, RefreshCcw, ServerCog, Smartphone } from "lucide-react";
 import { useLanguage } from "@/lib/context/LanguageContext";
 import { SectionHeading } from "@/components/common/SectionHeading";
+import { DirectionalArrow } from "@/components/common/DirectionalArrow";
 
 export default function ServicesPage() {
   const { t } = useLanguage();
+
   const tracks = [
     {
       icon: Layers3,
       title: t("منتج كامل من الفكرة إلى الإطلاق", "End-to-end product development"),
       text: t(
-        "لما تحتاج فريقًا يمسك المنتج كاملًا: تحليل، تجربة استخدام، Frontend، Backend، موبايل، ربط، اختبار وتسليم.",
-        "When you need one team to own the product across discovery, UX, frontend, backend, mobile, integrations, testing and handoff."
+        "فريق واحد يمسك المنتج كاملًا: تحليل النطاق، تجربة الاستخدام، الواجهات، الـ Backend، الموبايل، الاختبار والتسليم.",
+        "One cohesive team owning discovery, UX, frontend, backend, mobile, integrations, QA, and handoff."
       ),
       bullets: [
         t("MVP ومنتجات SaaS", "MVP & SaaS products"),
@@ -26,8 +27,8 @@ export default function ServicesPage() {
       icon: Blocks,
       title: t("أنظمة الأعمال والتشغيل", "Business & operations systems"),
       text: t(
-        "للشركات التي تحتاج نظامًا يدير التشغيل الحقيقي بدل الاعتماد على ملفات وأدوات منفصلة.",
-        "For businesses that need software to run real operations instead of fragmented spreadsheets and tools."
+        "أنظمة مخصصة تدير التشغيل الحقيقي بدل الاعتماد على ملفات Excel وأدوات متفرقة.",
+        "Custom software built to run real operations instead of fragmented spreadsheets and disconnected tools."
       ),
       bullets: [
         t("POS ومحاسبة ومخزون", "POS, accounting & inventory"),
@@ -39,8 +40,8 @@ export default function ServicesPage() {
       icon: Smartphone,
       title: t("تطبيقات العميل والميدان", "Customer & field applications"),
       text: t(
-        "تطبيقات موبايل موجهة للمستخدم النهائي أو فرق الميدان مع خرائط، إشعارات، Offline وحالات تشغيل فعلية.",
-        "Mobile apps for customers and field teams with maps, notifications, offline scenarios and real operational flows."
+        "تطبيقات جوال لعملائك أو فرق الميدان مع الخرائط، الإشعارات، وسيناريوهات العمل الواقعية.",
+        "Mobile apps for customers and field teams with maps, notifications, offline support, and reliable workflows."
       ),
       bullets: [
         "Flutter · Android · iOS",
@@ -53,7 +54,7 @@ export default function ServicesPage() {
       title: t("Backend وAPIs والتكاملات", "Backend, APIs & integrations"),
       text: t(
         "بنية خلفية منظمة وآمنة تربط المنتج بالدفع والشحن والرسائل والخرائط والأنظمة الخارجية.",
-        "Secure, structured backends connecting products to payments, logistics, messaging, maps and external systems."
+        "Structured, secure backends connecting products to payments, logistics, messaging, maps, and external APIs."
       ),
       bullets: [
         "Laravel · Node.js · REST APIs",
@@ -65,8 +66,8 @@ export default function ServicesPage() {
       icon: RefreshCcw,
       title: t("تطوير أو إنقاذ مشروع قائم", "Existing product rescue & evolution"),
       text: t(
-        "لو المشروع موجود لكنه متعطل أو صعب التطوير، نراجع الوضع أولًا ونحدد ما يستحق الإصلاح وما يجب تغييره.",
-        "If a product already exists but is unstable or hard to evolve, we assess it first and separate what should be fixed from what truly needs rebuilding."
+        "نراجع المشروع القائم أولًا ونفصل بين ما يحتاج إصلاحًا مباشرًا وما يستحق إعادة هيكلة دون هدر وقت وميزانية.",
+        "We audit your existing codebase first and separate targeted reliability fixes from areas that genuinely need refactoring."
       ),
       bullets: [
         t("مراجعة بنية وكود", "Code & architecture review"),
@@ -90,158 +91,126 @@ export default function ServicesPage() {
   ];
 
   return (
-    <div>
-      <section className="services-hero border-b border-white/[.08]">
-        <div className="container-codely py-20 md:py-28">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6 }}
-              className="max-w-4xl mx-auto text-center flex flex-col items-center"
-            >
-              <div className="eyebrow flex justify-center">
-                <Code2 className="h-4 w-4" />
-                {t("آلية الدعم والشراكة", "How we support your product")}
-              </div>
-              <h1 className="mt-6 text-balance text-3xl font-bold leading-[1.38] text-white sm:text-4xl md:text-5xl lg:text-6xl md:leading-[1.3] lg:leading-[1.26]">
-                {t(
-                  "لسنا قائمة خدمات صلبة؛ بل نصمّم الفريق والحل البرمجي وفق احتياج مشروعك الحقيقي.",
-                  "Not a rigid menu of services. We tailor the team and architecture around your specific product requirements."
-                )}
-              </h1>
-              <p className="mt-7 max-w-3xl text-[15px] leading-8 text-slate-300 md:text-[17px]">
-                {t(
-                  "يمكننا استلام وتطوير المنتج بالكامل، أو التضامن مع فريقك في طبقة محددة من النظام. نضمن نطاق عمل واضحاً، ومسؤولية هندسية محددة، ونتيجة تشغيلية قابلة للتوسع والتطوير المستمر.",
-                  "We can take full ownership of the product or collaborate on specific architecture layers. We ensure a clear scope, defined engineering responsibilities, and scalable results."
-                )}
-              </p>
-            </motion.div>
+    <div className="bg-[#F7F7F4]">
+      <section className="border-b border-[#E2E2DC] bg-white">
+        <div className="container-codely py-14 md:py-20">
+          <div className="max-w-3xl">
+            <div className="eyebrow">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#1D4ED8]" />
+              {t("القدرات ومسارات العمل", "Capabilities & engagement")}
+            </div>
+            <h1 className="mt-4 text-balance text-3xl font-bold text-[#0B0F17] sm:text-4xl md:text-5xl">
+              {t(
+                "نشكل الفريق والبنية البرمجية وفق احتياج مشروعك الحقيقي.",
+                "We structure the engineering team and architecture around your actual product requirements."
+              )}
+            </h1>
+            <p className="mt-5 max-w-2xl text-sm leading-7 text-[#525B6C] md:text-base">
+              {t(
+                "يمكننا استلام تنفيذ المنتج بالكامل أو التعاون مع فريقك على طبقة محددة، مع نطاق مكتوب ومسؤولية واضحة في كل مرحلة.",
+                "We can own end-to-end delivery or collaborate on a specific layer — with written scope and clear accountability at every milestone."
+              )}
+            </p>
+          </div>
         </div>
       </section>
 
-      <section className="section-space">
+      <section className="section-space border-b border-[#E2E2DC] bg-[#F7F7F4]">
         <div className="container-codely">
           <SectionHeading
             eyebrow={t("مسارات العمل", "Engagement tracks")}
-            title={t("اختر المشكلة التي تريد حلها — وليس اسم التقنية.", "Start with the problem you need solved — not the technology name.")}
-            body={t(
-              "كل مسار يجمع أكثر من تخصص، ويتغير حسب حجم المشروع ومرحلته والبنية الموجودة بالفعل.",
-              "Each track combines multiple disciplines and changes with product stage, scope and the architecture already in place."
-            )}
+            title={t("ابدأ بالمشكلة التي تريد حلها، لا باسم التقنية.", "Start with the workflow problem, not the buzzword.")}
           />
 
-          <div className="mt-12 grid gap-6 lg:grid-cols-2">
+          <div className="mt-10 grid gap-5 lg:grid-cols-2">
             {tracks.map((item, i) => (
-              <motion.article
+              <article
                 key={item.title}
-                initial={{ opacity: 0, y: 25 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-40px" }}
-                transition={{ duration: 0.55, delay: i * 0.1 }}
-                className={`service-track group transition-all duration-300 hover:border-cyan-400/30 hover:shadow-[0_20px_50px_rgba(0,0,0,0.3)] ${
+                className={`rounded-xl border border-[#E2E2DC] bg-white p-6 md:p-7 ${
                   i === 0 ? "lg:col-span-2" : ""
                 }`}
               >
-                <div className="service-track-icon transition-all duration-300 group-hover:scale-110 group-hover:bg-cyan-400/15 group-hover:shadow-[0_0_20px_rgba(46,220,255,0.25)]">
-                  <item.icon className="h-5 w-5" />
-                </div>
-                <div>
-                  <div className="text-[10px] font-bold tracking-[.18em] text-cyan-300/70">
-                    0{i + 1}
+                <div className="flex items-start gap-4">
+                  <div className="grid h-10 w-10 shrink-0 place-items-center rounded-lg border border-[#E2E2DC] bg-[#F7F7F4] text-[#0B0F17]">
+                    <item.icon className="h-4 w-4" />
                   </div>
-                  <h2 className="mt-1.5 text-lg font-bold text-white transition-colors group-hover:text-cyan-200 md:text-xl">
-                    {item.title}
-                  </h2>
-                  <p className="mt-2.5 max-w-2xl text-xs leading-6 text-slate-300 md:text-sm">
-                    {item.text}
-                  </p>
-                  <div className="mt-4 flex flex-wrap gap-1.5">
-                    {item.bullets.map((x) => (
-                      <span key={x} className="capability-pill transition-colors hover:border-white/20">
-                        <CheckCircle2 className="h-3 w-3 text-codely-cyan" />
-                        {x}
-                      </span>
-                    ))}
+                  <div className="flex-1">
+                    <div className="font-mono text-xs font-bold text-[#1D4ED8]">0{i + 1}</div>
+                    <h2 className="mt-1 text-lg font-bold text-[#0B0F17] md:text-xl">{item.title}</h2>
+                    <p className="mt-2 max-w-2xl text-sm leading-6 text-[#525B6C]">{item.text}</p>
+                    <div className="mt-4 flex flex-wrap gap-2">
+                      {item.bullets.map((x) => (
+                        <span
+                          key={x}
+                          className="inline-flex items-center gap-1.5 rounded-md border border-[#E2E2DC] bg-[#F7F7F4] px-2.5 py-1 text-[11px] font-medium text-[#374151]"
+                        >
+                          <CheckCircle2 className="h-3.5 w-3.5 text-[#1D4ED8]" />
+                          {x}
+                        </span>
+                      ))}
+                    </div>
                   </div>
                 </div>
-              </motion.article>
+              </article>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="section-space border-y border-white/[.08] bg-[#060919]/70">
-        <div className="container-codely grid gap-12 lg:grid-cols-[.72fr_1.28fr]">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-          >
-            <div className="eyebrow">{t("خبرة متنوعة", "Cross-domain experience")}</div>
-            <h2 className="mt-5 text-2xl font-bold leading-[1.38] text-white sm:text-3xl md:text-4xl md:leading-[1.35]">
-              {t("بنينـا أنظمة تتعامل مع تشغيل حقيقي وبيانات حقيقية.", "We build systems around real operations and real data.")}
+      <section className="section-space border-b border-[#E2E2DC] bg-white">
+        <div className="container-codely grid gap-10 lg:grid-cols-[.75fr_1.25fr]">
+          <div>
+            <div className="eyebrow">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#1D4ED8]" />
+              {t("القطاعات", "Domain experience")}
+            </div>
+            <h2 className="mt-3 text-2xl font-bold text-[#0B0F17] sm:text-3xl">
+              {t("خبرة عملية في أنظمة تشغيل وبيانات حقيقية.", "Experience across real business operations.")}
             </h2>
-            <p className="mt-5 text-sm leading-7 text-slate-300">
+            <p className="mt-4 text-sm leading-7 text-[#525B6C]">
               {t(
-                "خبرتنا تشمل منتجات بيع ومحاسبة وشحن وحجز وإدارة ومخزون وتقارير، لذلك نقدر نفهم الترابط بين الواجهة والمنطق التشغيلي والـ Backend بشكل أعمق.",
-                "Our experience spans commerce, accounting, logistics, booking, management, inventory and reporting — giving us a stronger view of how interface, business logic and backend fit together."
+                "عملنا على منتجات المبيعات، المحاسبة، الشحن، الحجوزات، المخزون والتقارير — وهو ما يختصر وقت الفهم في أي مشروع جديد.",
+                "We have shipped systems across retail, accounting, logistics, booking, inventory, and reporting — accelerating discovery on every new build."
               )}
             </p>
-          </motion.div>
+          </div>
 
-          <motion.div
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true }}
-            className="flex content-start flex-wrap gap-3"
-          >
-            {domains.map((x, idx) => (
-              <motion.span
+          <div className="flex flex-wrap content-start gap-2.5">
+            {domains.map((x) => (
+              <span
                 key={x}
-                initial={{ opacity: 0, scale: 0.9 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.3, delay: idx * 0.04 }}
-                whileHover={{ scale: 1.05 }}
-                className="domain-chip cursor-default transition-all duration-200 hover:border-cyan-300/30 hover:text-white"
+                className="rounded-lg border border-[#E2E2DC] bg-[#F7F7F4] px-4 py-2.5 text-xs font-bold text-[#0B0F17]"
               >
                 {x}
-              </motion.span>
+              </span>
             ))}
-          </motion.div>
+          </div>
         </div>
       </section>
 
-      <section className="section-space">
+      <section className="section-space bg-[#F7F7F4]">
         <div className="container-codely">
-          <motion.div
-            initial={{ opacity: 0, y: 25 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="contact-cta shadow-[0_20px_60px_rgba(0,0,0,0.4)]"
-          >
-            <div>
-              <div className="eyebrow">{t("تريد استشارة لبدء مشروعك؟", "Need guidance to launch?")}</div>
-              <h2 className="mt-4 text-2xl font-bold leading-[1.38] text-white sm:text-3xl md:text-4xl md:leading-[1.35]">
+          <div className="flex flex-col justify-between gap-6 rounded-2xl border border-[#1D2433] bg-[#0B0F17] p-8 text-white md:flex-row md:items-center md:p-12">
+            <div className="max-w-2xl">
+              <div className="text-[11px] font-bold uppercase tracking-[0.16em] text-slate-400">
+                {t("تريد تقييم مشروعك؟", "Need a scoping review?")}
+              </div>
+              <h2 className="mt-3 text-2xl font-bold text-white sm:text-3xl">
                 {t(
-                  "تشارك معنا متطلباتك الحالية، وسنحدد معك الخطوة الهندسية الأولى.",
-                  "Share your current requirements, and we will define the first engineering milestone together."
+                  "شاركنا متطلباتك الحالية، ونحدد معك الخطوة الهندسية الأولى.",
+                  "Share your requirements, and we will define the first engineering milestone."
                 )}
               </h2>
-              <p className="mt-4 max-w-2xl text-sm leading-7 text-slate-300">
-                {t(
-                  "سواء كان لديك ملخص فكرة، نماذج واجهات، أو نظام قائم يحتاج للتطوير — نسعد بمراجعة متطلباتك والتخطيط معك.",
-                  "Whether you have an idea brief, UI wireframes, or an existing system needing evolution — we are ready to review and plan with you."
-                )}
-              </p>
             </div>
-            <motion.div whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.98 }}>
-              <Link href="/contact" className="button-primary shrink-0 shadow-lg">
-                {t("ناقش مشروعك مع المهندسين", "Discuss with engineers")}
-                <ArrowUpRight className="h-4 w-4" />
-              </Link>
-            </motion.div>
-          </motion.div>
+
+            <Link
+              href="/contact"
+              className="focus-ring group inline-flex h-11 shrink-0 items-center gap-2 rounded-lg bg-white px-5 text-sm font-semibold text-[#0B0F17] transition-colors hover:bg-slate-200"
+            >
+              <span>{t("ناقش مشروعك معنا", "Discuss your project")}</span>
+              <DirectionalArrow />
+            </Link>
+          </div>
         </div>
       </section>
     </div>

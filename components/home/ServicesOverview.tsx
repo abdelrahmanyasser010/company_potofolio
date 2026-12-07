@@ -1,123 +1,110 @@
 "use client";
 
+import { useRef, useState } from "react";
 import Link from "next/link";
-import Image from "next/image";
-import { ArrowUpRight } from "lucide-react";
-import { motion, Variants } from "framer-motion";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useLanguage } from "@/lib/context/LanguageContext";
 import { INITIAL_PORTFOLIO } from "@/lib/data/initialData";
-import { ProjectVisual } from "@/components/common/ProjectVisual";
+import { ProjectCard } from "@/components/common/ProjectCard";
 import { SectionHeading } from "@/components/common/SectionHeading";
+import { DirectionalArrow } from "@/components/common/DirectionalArrow";
+import { scrollCardInTrack } from "@/lib/utils/scrollCard";
+
+const featuredSlugs = [
+  "tog-pos",
+  "deliver-it",
+  "gear",
+  "bub-book-your-beauty",
+  "drralbayan",
+  "edubridge",
+];
 
 export function ServicesOverview() {
-  const { t } = useLanguage();
-  const projects = INITIAL_PORTFOLIO.slice(1, 7);
+  const { dir, t } = useLanguage();
+  const trackRef = useRef<HTMLDivElement>(null);
+  const [mobileIdx, setMobileIdx] = useState(0);
 
-  const containerVariants: Variants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: { staggerChildren: 0.1 },
-    },
+  const projects = featuredSlugs
+    .map((slug) => INITIAL_PORTFOLIO.find((item) => item.slug === slug))
+    .filter((item): item is NonNullable<typeof item> => Boolean(item));
+
+  const slideMobile = (next: number) => {
+    const bounded = (next + projects.length) % projects.length;
+    setMobileIdx(bounded);
+    scrollCardInTrack(trackRef.current, bounded, dir);
   };
 
-  const cardVariants: Variants = {
-    hidden: { opacity: 0, y: 20 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: { duration: 0.5, ease: "easeOut" },
-    },
-  };
+  const PrevIcon = dir === "rtl" ? ChevronRight : ChevronLeft;
+  const NextIcon = dir === "rtl" ? ChevronLeft : ChevronRight;
 
   return (
-    <section className="section-space relative">
+    <section className="section-space border-b border-[#E2E2DC] bg-[#F7F7F4]">
       <div className="container-codely">
-        <div className="flex flex-col items-center text-center">
+        <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <SectionHeading
-            align="center"
             eyebrow={t("أعمال مختارة", "Selected work")}
-            title={t("مشاريع مختلفة. نفس التركيز على التشغيل.", "Different products. The same focus on how they work.")}
+            title={t("منتجات حقيقية تعمل في قطاعات مختلفة.", "Real products built for day-to-day operations.")}
             body={t(
-              "لا نعرض صور واجهات فقط؛ كل مشروع يبدأ من مشكلة تشغيلية أو تجربة استخدام حقيقية.",
-              "We do not showcase pretty screens alone; every product starts from a real workflow or user problem."
+              "بدل عرض صور دعائية، كل بطاقة توضح الغرض التشغيلي للمشروع وروابطه الحية ودراسة الحالة الكاملة.",
+              "Every card highlights the operational workflow behind the product, with live links and full case studies."
             )}
           />
+
+          <div className="flex items-center justify-between gap-3 md:justify-end">
+            <div className="flex items-center gap-1.5 md:hidden">
+              <button
+                type="button"
+                onClick={() => slideMobile(mobileIdx - 1)}
+                aria-label={t("المشروع السابق", "Previous project")}
+                className="focus-ring grid h-9 w-9 place-items-center rounded-lg border border-[#D4D4CC] bg-white text-[#0B0F17]"
+              >
+                <PrevIcon className="h-4 w-4" />
+              </button>
+              <span dir="ltr" className="min-w-[42px] text-center font-mono text-xs font-semibold text-[#525B6C]">
+                {String(mobileIdx + 1).padStart(2, "0")}/{String(projects.length).padStart(2, "0")}
+              </span>
+              <button
+                type="button"
+                onClick={() => slideMobile(mobileIdx + 1)}
+                aria-label={t("المشروع التالي", "Next project")}
+                className="focus-ring grid h-9 w-9 place-items-center rounded-lg border border-[#D4D4CC] bg-white text-[#0B0F17]"
+              >
+                <NextIcon className="h-4 w-4" />
+              </button>
+            </div>
+
+            <Link href="/portfolio" className="button-secondary group shrink-0">
+              <span>{t(`كل الأعمال (${INITIAL_PORTFOLIO.length})`, `All work (${INITIAL_PORTFOLIO.length})`)}</span>
+              <DirectionalArrow />
+            </Link>
+          </div>
         </div>
 
-        <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-60px" }}
-          className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3"
+        {/* Mobile horizontal swipe slider to prevent long vertical wall */}
+        <div
+          ref={trackRef}
+          onScroll={() => {
+            const track = trackRef.current;
+            const first = track?.firstElementChild as HTMLElement | null;
+            if (!track || !first) return;
+            const step = first.offsetWidth + 16;
+            const idx = Math.min(projects.length - 1, Math.max(0, Math.round(Math.abs(track.scrollLeft) / step)));
+            if (idx !== mobileIdx) setMobileIdx(idx);
+          }}
+          className="scrollbar-none mt-7 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2 md:hidden"
         >
           {projects.map((p) => (
-            <motion.div
-              key={p.slug}
-              variants={cardVariants}
-              whileHover={{ y: -5 }}
-              transition={{ duration: 0.25 }}
-              className="h-full"
-            >
-              <Link
-                href={`/portfolio/${p.slug}`}
-                className="group relative block aspect-[1/1.1] w-full overflow-hidden rounded-2xl border border-white/[0.08] bg-[#070b1e] shadow-[0_10px_30px_rgba(0,0,0,0.3)] transition-all duration-500 hover:-translate-y-1.5 hover:border-cyan-400/40 hover:shadow-[0_20px_50px_rgba(46,220,255,0.18)]"
-              >
-                {/* Full Bleed Image */}
-                <div className="absolute inset-0 overflow-hidden">
-                  {p.coverImage ? (
-                    <Image
-                      src={p.coverImage}
-                      alt={p.title_en}
-                      fill
-                      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                      className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-110"
-                    />
-                  ) : (
-                    <ProjectVisual project={p} compact />
-                  )}
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#060a1d] via-[#060a1d]/40 to-transparent opacity-85 transition-opacity duration-300 group-hover:opacity-95" />
-                </div>
-
-                {/* Permanent Category Badge */}
-                <div className="absolute top-3 end-3 z-10 rounded-full border border-white/15 bg-black/60 px-2.5 py-0.5 text-[10px] font-semibold text-cyan-200 backdrop-blur-md transition-all duration-300 group-hover:border-cyan-400/40">
-                  {p.category === "platform" ? t("منصة ويب", "Web Platform") : p.category === "business" ? t("نظام أعمال", "Business System") : t("تطبيق جوال", "Mobile App")}
-                </div>
-
-                {/* Default Title Strip at Bottom */}
-                <div className="absolute inset-x-0 bottom-0 z-10 p-3.5 transition-all duration-300 group-hover:opacity-0 group-hover:pointer-events-none">
-                  <h3 className="text-sm sm:text-base font-bold text-white">
-                    {t(p.title_ar, p.title_en)}
-                  </h3>
-                </div>
-
-                {/* Hover-Reveal Minimal Overlay */}
-                <div className="absolute inset-x-0 bottom-0 z-20 flex flex-col justify-end p-4 bg-gradient-to-t from-[#060a1e] via-[#070d28]/95 to-transparent backdrop-blur-md border-t border-cyan-400/25 opacity-0 translate-y-4 transition-all duration-300 ease-out group-hover:opacity-100 group-hover:translate-y-0 pointer-events-none group-hover:pointer-events-auto">
-                  <div className="text-[10px] font-bold text-cyan-300">
-                    {t(p.eyebrow_ar, p.eyebrow_en)}
-                  </div>
-                  <h3 className="mt-1 text-sm sm:text-base font-bold text-white transition-colors group-hover:text-cyan-200">
-                    {t(p.title_ar, p.title_en)}
-                  </h3>
-
-                  <div className="mt-2.5 flex items-center justify-between border-t border-white/[0.08] pt-2">
-                    <span className="inline-flex items-center gap-1.5 text-xs font-bold text-cyan-300 transition-colors group-hover:text-cyan-200">
-                      <span>{t("عرض دراسة الحالة", "View case study")}</span>
-                      <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                    </span>
-                  </div>
-                </div>
-              </Link>
-            </motion.div>
+            <div key={p.slug} className="w-[84vw] max-w-[340px] shrink-0 snap-start">
+              <ProjectCard project={p} />
+            </div>
           ))}
-        </motion.div>
+        </div>
 
-        <div className="mt-12 flex justify-center">
-          <Link href="/portfolio" className="button-secondary group shadow-none">
-            {t("استكشف كل المشاريع", "Explore all projects")}
-            <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-          </Link>
+        {/* Desktop & tablet balanced grid */}
+        <div className="mt-10 hidden gap-5 md:grid md:grid-cols-2 lg:grid-cols-3">
+          {projects.map((p) => (
+            <ProjectCard key={p.slug} project={p} />
+          ))}
         </div>
       </div>
     </section>

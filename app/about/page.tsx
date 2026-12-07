@@ -2,10 +2,10 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, Blocks, Braces, Globe2, Layers3, MessageSquareMore, ServerCog, ShieldCheck, Smartphone } from "lucide-react";
-import { motion } from "framer-motion";
+import { Blocks, Braces, Layers3, MessageSquareMore, ServerCog, ShieldCheck, Smartphone } from "lucide-react";
 import { useLanguage } from "@/lib/context/LanguageContext";
 import { SectionHeading } from "@/components/common/SectionHeading";
+import { DirectionalArrow } from "@/components/common/DirectionalArrow";
 
 export default function AboutPage() {
   const { t } = useLanguage();
@@ -27,7 +27,7 @@ export default function AboutPage() {
   ];
 
   const team = [
-    [Smartphone, t("Mobile", "Mobile")],
+    [Smartphone, "Mobile"],
     [Braces, "Frontend"],
     [ServerCog, "Backend"],
     [Layers3, "Full-stack"],
@@ -39,77 +39,71 @@ export default function AboutPage() {
       Braces,
       t("نفهم التشغيل قبل الكود", "Understand operations before code"),
       t(
-        "نفهم المستخدمين، الصلاحيات، تدفق البيانات والقرارات اليومية قبل اختيار البنية أو التقنية.",
-        "We understand users, permissions, data flow and day-to-day decisions before choosing architecture or technology."
+        "ندرس أدوار المستخدمين والصلاحيات وتدفق البيانات قبل اختيار البنية أو التقنية.",
+        "We clarify user roles, permissions, and data flow before choosing architecture or tooling."
       ),
     ],
     [
       Layers3,
-      t("نبني أساسًا قابلًا للاستمرار", "Build for continuity"),
+      t("أساس قابل للتطوير لاحقًا", "Maintainable foundations"),
       t(
-        "نظم ملفات واضحة، APIs منظمة ومكونات قابلة لإعادة الاستخدام حتى لا يصبح التطوير اللاحق عبئًا.",
-        "Clear project structure, organized APIs and reusable components so future development remains manageable."
+        "هيكلة واضحة للملفات والـ APIs والمكونات حتى يظل التوسع بعد الإطلاق سلسًا.",
+        "Clean structure across files, APIs, and components so post-launch iteration stays fast."
       ),
     ],
     [
       MessageSquareMore,
-      t("التواصل جزء من التنفيذ", "Communication is part of delivery"),
+      t("مراجعة مستمرة على مراحل", "Milestone-driven communication"),
       t(
-        "نقسم العمل إلى مراحل قابلة للمراجعة، ونوضح القرارات والمخاطر بدل إخفائها حتى نهاية المشروع.",
-        "We deliver in reviewable milestones and surface decisions and risks early instead of hiding them until the end."
+        "نعرض أجزاء تعمل أثناء التنفيذ ونوضح المخاطر مبكرًا بدل مفاجآت نهاية المشروع.",
+        "You review working builds throughout delivery and hear technical risks early."
       ),
     ],
     [
       ShieldCheck,
-      t("نستهدف منتجًا يمكن الاعتماد عليه", "Reliability matters"),
+      t("الاعتمادية جزء من المنتج", "Reliability from day one"),
       t(
-        "نتعامل مع الأخطاء، الصلاحيات، الحالات الطرفية والأداء كجزء أساسي من المنتج وليس إضافات بعد التسليم.",
-        "Errors, permissions, edge cases and performance are treated as product fundamentals, not post-launch extras."
+        "معالجة الأخطاء والصلاحيات والحالات التشغيلية الطرفية أساسية قبل التسليم.",
+        "Error handling, role permissions, and edge cases are built in from the start."
       ),
     ],
   ] as const;
 
   return (
-    <div>
-      <section className="about-hero border-b border-white/[.08]">
-        <div className="container-codely grid items-center gap-12 py-20 md:py-28 lg:grid-cols-[1.08fr_.92fr]">
-          <motion.div
-            initial={{ opacity: 0, y: 22 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.65 }}
-          >
+    <div className="bg-[#F7F7F4]">
+      <section className="border-b border-[#E2E2DC] bg-white">
+        <div className="container-codely grid items-center gap-12 py-14 md:py-20 lg:grid-cols-[1.08fr_.92fr]">
+          <div>
             <div className="eyebrow">
-              <span className="glow-dot h-1.5 w-1.5 rounded-full bg-codely-cyan" />
+              <span className="h-1.5 w-1.5 rounded-full bg-[#1D4ED8]" />
               ABOUT CODELY
             </div>
-            <h1 className="mt-6 max-w-4xl text-balance text-3xl font-bold leading-[1.38] text-white sm:text-4xl md:text-5xl lg:text-6xl md:leading-[1.3] lg:leading-[1.26]">
+            <h1 className="mt-4 max-w-3xl text-balance text-3xl font-bold text-[#0B0F17] sm:text-4xl md:text-5xl">
               {t(
-                "مجموعة متكاملة من المطورين، بخبرات مجمعة تتجاوز 15 عامًا.",
-                "A complete software team with more than 15 years of combined experience."
+                "فريق هندسي متكامل بخبرات مجمعة تتجاوز 15 عامًا.",
+                "A full-stack engineering studio with 15+ years of combined experience."
               )}
             </h1>
-            <p className="mt-7 max-w-3xl text-[15px] leading-8 text-slate-300 md:text-[17px]">
+            <p className="mt-5 max-w-2xl text-sm leading-7 text-[#525B6C] md:text-base">
               {t(
-                "Codely تجمع تخصصات Frontend وBackend وMobile وFull‑stack ومعها خبرات UI/UX وQA وDevOps حسب احتياج المشروع. عملنا على منتجات وأنظمة في السوق المصري والسعودي والعُماني والأردني، من POS والمتاجر وERP إلى منصات الإدارة والتشغيل واللوجستيات والحجز والخدمات.",
-                "Codely brings together Frontend, Backend, Mobile and Full-stack developers, with UI/UX, QA and DevOps capabilities depending on the project. Our work spans Egypt, Saudi Arabia, Oman and Jordan — from POS, commerce and ERP to operations, logistics, booking and service platforms."
+                "Codely تجمع تخصصات Frontend وBackend وMobile وFull-stack إلى جانب UI/UX وQA وDevOps. بنينا أنظمة ومنتجات في مصر والسعودية وعُمان والأردن عبر قطاعات POS وERP واللوجستيات والحجوزات والتجارة.",
+                "Codely brings together Frontend, Backend, Mobile, and Full-stack engineers alongside UI/UX, QA, and DevOps — building products across Egypt, Saudi Arabia, Oman, and Jordan."
               )}
             </p>
-            <div className="mt-8 flex flex-wrap gap-2">
+            <div className="mt-7 flex flex-wrap gap-2">
               {team.map(([Icon, label]) => (
-                <span key={label} className="capability-pill">
-                  <Icon className="h-4 w-4 text-codely-cyan" />
+                <span
+                  key={label}
+                  className="inline-flex items-center gap-2 rounded-lg border border-[#E2E2DC] bg-[#F7F7F4] px-3 py-1.5 text-xs font-semibold text-[#0B0F17]"
+                >
+                  <Icon className="h-3.5 w-3.5 text-[#525B6C]" />
                   {label}
                 </span>
               ))}
             </div>
-          </motion.div>
+          </div>
 
-          <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.7, delay: 0.2 }}
-            className="about-logo-card shadow-2xl transition-transform duration-500 hover:scale-[1.02]"
-          >
+          <div className="relative aspect-square overflow-hidden rounded-2xl border border-[#1D2433] bg-[#0B0F17]">
             <Image
               src="/codely-logo.jpg"
               alt="Codely — We Build. You Grow."
@@ -118,147 +112,96 @@ export default function AboutPage() {
               className="h-full w-full object-cover"
               priority
             />
-          </motion.div>
+          </div>
         </div>
       </section>
 
-      <section className="section-space">
+      <section className="section-space border-b border-[#E2E2DC] bg-[#F7F7F4]">
         <div className="container-codely">
           <div className="grid gap-5 md:grid-cols-3">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5 }}
-              whileHover={{ y: -5 }}
-              className="metric-card transition-all duration-300 hover:border-cyan-400/30 hover:shadow-[0_15px_40px_rgba(0,0,0,0.3)]"
-            >
-              <strong>15+</strong>
-              <span>{t("سنة خبرات مجمعة داخل الفريق", "years of combined team experience")}</span>
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: 0.1 }}
-              whileHover={{ y: -5 }}
-              className="metric-card transition-all duration-300 hover:border-cyan-400/30 hover:shadow-[0_15px_40px_rgba(0,0,0,0.3)]"
-            >
-              <strong>4+</strong>
-              <span>{t("أسواق عربية عملنا عليها", "regional markets served")}</span>
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: 0.2 }}
-              whileHover={{ y: -5 }}
-              className="metric-card transition-all duration-300 hover:border-cyan-400/30 hover:shadow-[0_15px_40px_rgba(0,0,0,0.3)]"
-            >
-              <strong>{t("متعدد", "Multi")}</strong>
-              <span>{t("تقنيات ومنتجات وقطاعات تشغيل", "technology stacks and product domains")}</span>
-            </motion.div>
-          </div>
-
-          <div className="mt-20 grid gap-12 lg:grid-cols-[.75fr_1.25fr]">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-            >
-              <div className="eyebrow">
-                <Globe2 className="h-4 w-4" />
-                {t("خبرة إقليمية", "Regional experience")}
-              </div>
-              <h2 className="mt-5 text-2xl font-bold leading-[1.38] text-white sm:text-3xl md:text-4xl md:leading-[1.35]">
-                {t("نفهم اختلاف السوق، وليس فقط اختلاف اللغة.", "We account for market differences — not only language.")}
-              </h2>
-            </motion.div>
-
-            <div className="grid gap-3 sm:grid-cols-2">
-              {markets.map(([code, name], idx) => (
-                <motion.div
-                  key={code}
-                  initial={{ opacity: 0, scale: 0.95 }}
-                  whileInView={{ opacity: 1, scale: 1 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.4, delay: idx * 0.08 }}
-                  whileHover={{ y: -4 }}
-                  className="market-card transition-all duration-200 hover:border-cyan-400/30 hover:bg-white/[0.04]"
-                >
-                  <span>{code}</span>
-                  <strong>{name}</strong>
-                </motion.div>
-              ))}
-            </div>
-          </div>
-
-          <div className="mt-20">
-            <SectionHeading
-              eyebrow={t("ما بنيناه", "What we have worked on")}
-              title={t("خبرة عملية في أنظمة تشغيل وأعمال متنوعة.", "Practical experience across real business systems.")}
-              body={t(
-                "مشاريعنا ليست في قطاع واحد. بنينا وطورنا منتجات تتعامل مع البيع، المخزون، الفوترة، الشحن، الحجوزات، الصلاحيات، التقارير، التحصيلات والتكاملات الخارجية.",
-                "Our work is not limited to one vertical. We have built products handling sales, inventory, invoicing, logistics, bookings, permissions, reporting, collections and external integrations."
-              )}
-            />
-
-            <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {expertise.map(([tag, label], idx) => (
-                <motion.div
-                  key={tag}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.45, delay: idx * 0.06 }}
-                  whileHover={{ y: -4 }}
-                  className="expertise-card transition-all duration-300 hover:border-cyan-400/30 hover:shadow-[0_15px_35px_rgba(0,0,0,0.3)]"
-                >
-                  <span>{tag}</span>
-                  <h3 className="text-white">{label}</h3>
-                </motion.div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="section-space border-y border-white/[.08] bg-[#060919]/70">
-        <div className="container-codely">
-          <SectionHeading
-            eyebrow={t("طريقة التفكير", "How we work")}
-            title={t("الاحتراف يبدأ من القرارات التي لا يراها المستخدم.", "Professional software is defined by the decisions users never see.")}
-            body={t(
-              "الواجهة مهمة، لكن الاستقرار والصلاحيات والبيانات والتعامل مع الحالات الحقيقية هي ما يجعل النظام قابلًا للتشغيل والنمو.",
-              "UI matters, but stability, permissions, data integrity and real-world edge cases are what make software usable and scalable."
-            )}
-          />
-
-          <div className="mt-12 grid gap-px overflow-hidden rounded-[30px] border border-white/10 bg-white/10 md:grid-cols-2">
-            {principles.map(([Icon, a, b]) => (
-              <div
-                key={a}
-                className="group bg-[#070b1c] p-8 transition-colors duration-300 hover:bg-[#0b122e] md:p-9"
-              >
-                <div className="mb-6 grid h-11 w-11 place-items-center rounded-2xl border border-white/10 bg-white/[0.03] text-codely-cyan transition-all duration-300 group-hover:scale-110 group-hover:border-cyan-400/30 group-hover:bg-cyan-400/10">
-                  <Icon className="h-5 w-5" />
+            {[
+              ["15+", t("سنة خبرات مجمعة داخل الفريق", "years of combined team experience")],
+              ["4", t("أسواق عربية عملنا عليها", "regional markets served")],
+              ["13+", t("منتج ونظام منشور في المعرض", "products & systems shipped")],
+            ].map(([num, label]) => (
+              <div key={num} className="rounded-xl border border-[#E2E2DC] bg-white p-7">
+                <div dir="ltr" className="w-fit text-4xl font-bold text-[#0B0F17]">
+                  {num}
                 </div>
-                <h3 className="mt-4 text-xl font-bold text-white transition-colors group-hover:text-cyan-200">
-                  {a}
-                </h3>
-                <p className="mt-3 text-sm leading-7 text-slate-400">
-                  {b}
-                </p>
+                <div className="mt-3 text-sm text-[#525B6C]">{label}</div>
               </div>
             ))}
           </div>
 
-          <div className="mt-10">
-            <Link href="/portfolio" className="button-secondary inline-flex">
-              {t("استكشف معرض الأعمال والدراسات الحية", "Explore our case studies")}
-              <ArrowUpRight className="h-4 w-4" />
+          <div className="mt-16 grid gap-10 lg:grid-cols-[.75fr_1.25fr]">
+            <div>
+              <div className="eyebrow">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#1D4ED8]" />
+                {t("خبرة إقليمية", "Regional experience")}
+              </div>
+              <h2 className="mt-3 text-2xl font-bold text-[#0B0F17] sm:text-3xl">
+                {t("نفهم اختلاف السوق، لا اختلاف اللغة فقط.", "Built for regional business rules, not just localization.")}
+              </h2>
+            </div>
+
+            <div className="grid gap-3 sm:grid-cols-2">
+              {markets.map(([code, name]) => (
+                <div
+                  key={code}
+                  className="flex items-center justify-between rounded-xl border border-[#E2E2DC] bg-white p-5"
+                >
+                  <span className="grid h-10 w-10 place-items-center rounded-lg border border-[#E2E2DC] bg-[#F7F7F4] font-mono text-xs font-bold text-[#0B0F17]">
+                    {code}
+                  </span>
+                  <strong className="text-base text-[#0B0F17]">{name}</strong>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="mt-16">
+            <SectionHeading
+              eyebrow={t("مجالات الخبرة", "What we build")}
+              title={t("خبرة عملية في أنظمة تشغيل وأعمال متنوعة.", "Practical experience across real business systems.")}
+            />
+
+            <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {expertise.map(([tag, label]) => (
+                <div key={tag} className="rounded-xl border border-[#E2E2DC] bg-white p-6">
+                  <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#1D4ED8]">
+                    {tag}
+                  </span>
+                  <h3 className="mt-3 text-base font-bold text-[#0B0F17]">{label}</h3>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="section-space bg-white">
+        <div className="container-codely">
+          <SectionHeading
+            eyebrow={t("طريقة التفكير", "Engineering principles")}
+            title={t("الجودة تبدأ من القرارات التي تحمي التشغيل.", "Software quality starts with operational clarity.")}
+          />
+
+          <div className="mt-10 grid gap-px overflow-hidden rounded-xl border border-[#E2E2DC] bg-[#E2E2DC] md:grid-cols-2">
+            {principles.map(([Icon, a, b]) => (
+              <div key={a} className="bg-white p-7 md:p-8">
+                <div className="mb-5 grid h-10 w-10 place-items-center rounded-lg border border-[#E2E2DC] bg-[#F7F7F4] text-[#0B0F17]">
+                  <Icon className="h-4 w-4" />
+                </div>
+                <h3 className="text-lg font-bold text-[#0B0F17]">{a}</h3>
+                <p className="mt-2.5 text-sm leading-6 text-[#525B6C]">{b}</p>
+              </div>
+            ))}
+          </div>
+
+          <div className="mt-8">
+            <Link href="/portfolio" className="button-secondary group">
+              <span>{t("استعرض الأعمال ودراسات الحالة", "Explore our case studies")}</span>
+              <DirectionalArrow />
             </Link>
           </div>
         </div>

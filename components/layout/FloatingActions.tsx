@@ -1,33 +1,55 @@
 "use client";
 
-import { MessageCircle } from "lucide-react";
-import { motion } from "framer-motion";
+import { MessageCircle, MessageSquarePlus } from "lucide-react";
+import { useLanguage } from "@/lib/context/LanguageContext";
+import { useQuickContact } from "@/lib/context/QuickContactContext";
 import { COMPANY_INFO } from "@/lib/data/initialData";
 
 export function FloatingActions() {
-  if (!COMPANY_INFO.whatsapp) return null;
+  const { t } = useLanguage();
+  const { openModal } = useQuickContact();
 
   return (
-    <motion.div
-      initial={{ opacity: 0, scale: 0.8, y: 20 }}
-      animate={{ opacity: 1, scale: 1, y: 0 }}
-      transition={{ duration: 0.5, delay: 0.6 }}
-      className="fixed bottom-6 end-6 z-40"
-    >
-      <div className="relative group">
-        <span className="absolute -inset-1.5 rounded-full bg-[#25D366]/30 animate-ping pointer-events-none" />
-        <motion.a
-          whileHover={{ scale: 1.1 }}
-          whileTap={{ scale: 0.94 }}
-          href={`https://wa.me/${COMPANY_INFO.whatsapp}`}
-          target="_blank"
-          rel="noreferrer"
-          aria-label="WhatsApp Codely"
-          className="relative flex h-13 w-13 p-3.5 items-center justify-center rounded-full bg-[#25D366] text-white shadow-[0_12px_35px_rgba(37,211,102,0.45)] transition-all duration-300 hover:bg-[#20ba59] hover:shadow-[0_16px_45px_rgba(37,211,102,0.6)]"
-        >
-          <MessageCircle className="h-6 w-6 fill-current text-white" />
-        </motion.a>
+    <>
+      <div className="fixed bottom-5 end-5 z-40 hidden md:flex">
+        {COMPANY_INFO.whatsapp && (
+          <a
+            href={`https://wa.me/${COMPANY_INFO.whatsapp}`}
+            target="_blank"
+            rel="noreferrer"
+            aria-label="WhatsApp Codely"
+            className="focus-ring flex h-11 w-11 items-center justify-center rounded-full border border-[#15803D] bg-[#16A34A] text-white shadow-lg transition-colors duration-150 hover:bg-[#15803D]"
+          >
+            <MessageCircle className="h-5 w-5" />
+          </a>
+        )}
       </div>
-    </motion.div>
+
+      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-[#DFDFD8] bg-white/95 px-4 py-2.5 backdrop-blur-md md:hidden">
+        <div className="mx-auto flex max-w-md items-center gap-2">
+          <button
+            type="button"
+            onClick={() => openModal()}
+            className="focus-ring inline-flex h-10 flex-1 items-center justify-center gap-2 rounded-lg bg-[#0B0F17] px-4 text-xs font-semibold text-white"
+          >
+            <MessageSquarePlus className="h-4 w-4" />
+            <span>{t("احصل على استشارة سريعة", "Quick consultation")}</span>
+          </button>
+
+          {COMPANY_INFO.whatsapp && (
+            <a
+              href={`https://wa.me/${COMPANY_INFO.whatsapp}`}
+              target="_blank"
+              rel="noreferrer"
+              aria-label="WhatsApp Codely"
+              className="focus-ring inline-flex h-10 items-center justify-center gap-1.5 rounded-lg border border-[#15803D] bg-[#16A34A] px-3.5 text-xs font-semibold text-white"
+            >
+              <MessageCircle className="h-4 w-4" />
+              <span>{t("واتساب", "WhatsApp")}</span>
+            </a>
+          )}
+        </div>
+      </div>
+    </>
   );
 }

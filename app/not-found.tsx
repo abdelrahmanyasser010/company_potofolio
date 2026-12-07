@@ -1,2 +1,20 @@
 import Link from "next/link";
-export default function NotFound(){return <section className="container-codely grid min-h-[65vh] place-items-center py-20 text-center"><div><div className="text-xs font-bold tracking-[.25em] text-codely-cyan">404 / CODELY</div><h1 className="mt-5 text-5xl font-bold">This route is not part of the build.</h1><p className="mx-auto mt-4 max-w-lg text-sm leading-7 text-slate-500">The page may have moved while the portfolio was being rebuilt.</p><Link href="/" className="mt-8 inline-block rounded-full bg-white px-6 py-3 text-sm font-bold text-[#070b1f]">Back home</Link></div></section>}
+
+export default function NotFound() {
+  return (
+    <section className="container-codely grid min-h-[65vh] place-items-center py-20 text-center">
+      <div>
+        <div className="text-xs font-bold tracking-[0.2em] text-[#525B6C]">404 / CODELY</div>
+        <h1 className="mt-4 text-4xl font-bold text-[#0B0F17] sm:text-5xl">
+          This route is not part of the build.
+        </h1>
+        <p className="mx-auto mt-4 max-w-lg text-sm leading-7 text-[#525B6C]">
+          The page may have moved while the portfolio was being updated.
+        </p>
+        <Link href="/" className="button-primary mt-8">
+          Back home
+        </Link>
+      </div>
+    </section>
+  );
+}

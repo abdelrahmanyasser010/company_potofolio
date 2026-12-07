@@ -20,13 +20,13 @@ const config: Config = {
       },
       colors: {
         codely: {
-          ink: "#050817",
-          navy: "#090F2B",
-          panel: "#0D1433",
-          cyan: "#2EDCFF",
-          blue: "#4F75FF",
-          violet: "#BB5CFF",
-          muted: "#98A7C5",
+          ink: "#0B0F17",
+          surface: "#FFFFFF",
+          canvas: "#F7F7F4",
+          subtle: "#EFEFE9",
+          border: "#E2E2DC",
+          accent: "#1D4ED8",
+          muted: "#57606F",
         },
       },
       fontFamily: {
