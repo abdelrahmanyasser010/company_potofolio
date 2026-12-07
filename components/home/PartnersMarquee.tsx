@@ -16,19 +16,19 @@ export function PartnersMarquee() {
   const guarantees = [
     [
       t("نطاق ومخرجات مكتوبة", "Written scope before kickoff"),
-      t("اتفاق واضح على المزايا ومواعيد التسليم في كل مرحلة.", "Clear agreement on deliverables and timelines for every milestone."),
+      t("اتفاق واضح على المزايا ومواعيد التسليم في كل مرحلة.", "Clear deliverables and timelines."),
     ],
     [
       t("دفعات مرتبطة بالتسليم", "Milestone-tied payments"),
-      t("لا تدفع ثمن مرحلة قبل أن تراها وتراجعها وهي تعمل.", "Payments follow verified progress you can review and test."),
+      t("لا تدفع ثمن مرحلة قبل أن تراها وتراجعها وهي تعمل.", "Pay per verified milestone."),
     ],
     [
-      t("الكود المصدري لك", "Full source code ownership"),
-      t("تسليم كامل للمستودع والوثائق حتى لا ترتبط بمورّد واحد.", "Complete repository and handoff documentation with zero vendor lock-in."),
+      t("الكود المصدري لك", "Source code ownership"),
+      t("تسليم كامل للمستودع والوثائق حتى لا ترتبط بمورّد واحد.", "Full repository with zero lock-in."),
     ],
     [
-      t("مصارحة تقنية مبكرة", "Early technical honesty"),
-      t("لو هناك تعقيد زائد أو خيار أبسط، نوضحه مبكرًا لتوفير الوقت والتكلفة.", "If a simpler path exists or a requirement introduces risk, we flag it early."),
+      t("مصارحة تقنية مبكرة", "Technical honesty"),
+      t("نوضح أبسط حل وأنسب تكلفة لتوفير وقتك وميزانيتك.", "Straight advice from day one."),
     ],
   ];
 
@@ -40,7 +40,22 @@ export function PartnersMarquee() {
           title={t("عمل منظم وواضح من أول جلسة حتى الإطلاق.", "Predictable execution from scoping to handoff.")}
         />
 
-        <div className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+        {/* Mobile compact timeline (saves ~60% height vs stacked cards) */}
+        <div className="mt-6 space-y-4 border-s-2 border-[#DCE5F0] ps-4 md:hidden">
+          {steps.map(([n, title, desc]) => (
+            <div key={n} className="relative">
+              <span className="absolute -start-[25px] top-0.5 grid h-4 w-4 place-items-center rounded-full bg-[#1D4ED8] text-[9px] font-bold text-white" />
+              <div className="flex items-center gap-2">
+                <span className="font-mono text-xs font-bold text-[#1D4ED8]">{n}</span>
+                <h3 className="text-sm font-bold text-[#0E2346]">{title}</h3>
+              </div>
+              <p className="mt-1 text-xs leading-5 text-[#334155]">{desc}</p>
+            </div>
+          ))}
+        </div>
+
+        {/* Desktop 4-column steps */}
+        <div className="mt-10 hidden gap-4 md:grid md:grid-cols-2 lg:grid-cols-4">
           {steps.map(([n, title, desc]) => (
             <div key={n} className="rounded-xl border border-[#DCE5F0] bg-[#F8FAFC] p-5">
               <div className="font-mono text-xs font-bold text-[#1D4ED8]">{n}</div>
@@ -50,7 +65,17 @@ export function PartnersMarquee() {
           ))}
         </div>
 
-        <div className="mt-6 grid gap-px overflow-hidden rounded-xl border border-[#DCE5F0] bg-[#DCE5F0] md:grid-cols-2 lg:grid-cols-4">
+        {/* Compact 2x2 guarantees on mobile, 4-col bar on desktop */}
+        <div className="mt-6 grid grid-cols-2 gap-2.5 md:hidden">
+          {guarantees.map(([title, desc]) => (
+            <div key={title} className="rounded-xl border border-[#DCE5F0] bg-[#F8FAFC] p-3.5">
+              <h3 className="text-xs font-bold text-[#0E2346]">{title}</h3>
+              <p className="mt-1 text-[11px] leading-5 text-[#334155]">{desc}</p>
+            </div>
+          ))}
+        </div>
+
+        <div className="mt-6 hidden gap-px overflow-hidden rounded-xl border border-[#DCE5F0] bg-[#DCE5F0] md:grid md:grid-cols-2 lg:grid-cols-4">
           {guarantees.map(([title, desc]) => (
             <div key={title} className="bg-white p-5">
               <h3 className="text-sm font-bold text-[#0E2346]">{title}</h3>

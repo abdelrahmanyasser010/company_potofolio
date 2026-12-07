@@ -25,7 +25,7 @@ export function ProjectCard({ project }: { project: PortfolioItem }) {
           <ProjectVisual project={project} compact />
         </div>
 
-        <div className="flex flex-1 flex-col p-5">
+        <div className="flex flex-1 flex-col p-4 md:p-5">
           <div className="flex items-center justify-between gap-2 text-[11px] font-bold">
             <span className="shrink-0 rounded-md bg-[#EFF6FF] px-2 py-0.5 text-[#1D4ED8]">
               {categoryLabel}
@@ -40,26 +40,28 @@ export function ProjectCard({ project }: { project: PortfolioItem }) {
             )}
           </div>
 
-          <h3 className="mt-3 text-lg font-bold text-[#0E2346] transition-colors group-hover:text-[#1D4ED8]">
+          <h3 className="mt-2.5 text-base font-bold text-[#0E2346] transition-colors group-hover:text-[#1D4ED8] md:mt-3 md:text-lg">
             {t(project.title_ar, project.title_en)}
           </h3>
 
-          <p className="mt-2 line-clamp-2 text-[13px] leading-6 text-[#334155]">
+          <p className="mt-1.5 line-clamp-2 text-xs leading-5 text-[#334155] md:mt-2 md:text-[13px] md:leading-6">
             {t(project.summary_ar, project.summary_en)}
           </p>
 
-          <div className="mt-4 flex flex-wrap gap-1.5">
-            {project.technologies.slice(0, 3).map((tech) => (
+          <div className="mt-3 flex flex-wrap gap-1.5 md:mt-4">
+            {project.technologies.slice(0, 3).map((tech, idx) => (
               <span
                 key={tech}
-                className="rounded-md border border-[#E4EAF1] bg-[#F8FAFC] px-2 py-0.5 text-[11px] font-medium text-[#334155]"
+                className={`rounded-md border border-[#E4EAF1] bg-[#F8FAFC] px-2 py-0.5 text-[10px] font-medium text-[#334155] md:text-[11px] ${
+                  idx > 1 ? "hidden sm:inline-flex" : ""
+                }`}
               >
                 {tech}
               </span>
             ))}
           </div>
 
-          <div className="mt-auto flex items-center justify-between border-t border-[#EEF2F7] pt-4 text-xs font-bold">
+          <div className="mt-auto flex items-center justify-between border-t border-[#EEF2F7] pt-3 text-xs font-bold md:pt-4">
             <span className="inline-flex items-center gap-1.5 text-[#0E2346] group-hover:text-[#1D4ED8]">
               <span>{t("تفاصيل المشروع", "Case study")}</span>
               <DirectionalArrow className="h-3.5 w-3.5" />

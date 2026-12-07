@@ -45,7 +45,7 @@ export function CTASection() {
 
   return (
     <section className="section-space bg-white">
-      <div className="container-codely space-y-16">
+      <div className="container-codely space-y-10 md:space-y-16">
         <div className="grid gap-10 lg:grid-cols-[.85fr_1.15fr]">
           <div>
             <div className="eyebrow">

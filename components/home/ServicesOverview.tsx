@@ -130,10 +130,10 @@ export function ServicesOverview() {
             const idx = Math.min(projects.length - 1, Math.max(0, Math.round(Math.abs(track.scrollLeft) / step)));
             if (idx !== mobileIdx) setMobileIdx(idx);
           }}
-          className="scrollbar-none mt-6 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2 md:hidden"
+          className="scrollbar-none mt-5 flex snap-x snap-mandatory gap-3.5 overflow-x-auto pb-2 md:hidden"
         >
           {projects.map((p) => (
-            <div key={p.slug} className="w-[84vw] max-w-[340px] shrink-0 snap-start">
+            <div key={p.slug} className="w-[78vw] max-w-[300px] shrink-0 snap-start">
               <ProjectCard project={p} />
             </div>
           ))}

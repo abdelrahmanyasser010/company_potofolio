@@ -50,15 +50,19 @@ export function QuickConsultForm({
     setSent(true);
   };
 
+  const isInline = variant === "inline";
+
   return (
-    <form onSubmit={handleSubmit} className="space-y-3">
+    <form onSubmit={handleSubmit} className={isInline ? "space-y-2" : "space-y-3"}>
       <div>
-        <label className="mb-1.5 block text-[11px] font-bold text-[#4E5D78]">
-          {t("نوع المشروع", "Project type")}
-        </label>
+        {!isInline && (
+          <label className="mb-1.5 block text-[11px] font-bold text-[#4E5D78]">
+            {t("نوع المشروع", "Project type")}
+          </label>
+        )}
         <ProjectScopeDropdown
           value={scope}
-          variant="compact"
+          variant={isInline ? "compact" : "default"}
           onChange={(next) => {
             setScope(normalizeProjectScope(next));
             setSent(false);
@@ -66,7 +70,7 @@ export function QuickConsultForm({
         />
       </div>
 
-      <div className={variant === "modal" ? "grid gap-3 sm:grid-cols-2" : "space-y-2.5"}>
+      <div className={isInline ? "grid grid-cols-2 gap-2" : "grid gap-3 sm:grid-cols-2"}>
         <input
           type="text"
           value={name}
@@ -77,7 +81,7 @@ export function QuickConsultForm({
           placeholder={t("الاسم", "Your name")}
           required
           aria-label={t("الاسم", "Your name")}
-          className="form-field h-11 py-2 text-xs sm:text-sm"
+          className={`form-field py-2 text-xs sm:text-sm ${isInline ? "h-10" : "h-11"}`}
         />
 
         <input
@@ -88,10 +92,10 @@ export function QuickConsultForm({
             setPhone(e.target.value);
             setSent(false);
           }}
-          placeholder={t("رقم الواتساب (+20... / +966...)", "WhatsApp (+20... / +966...)")}
+          placeholder={isInline ? t("واتساب (+20/+966)", "WhatsApp") : t("رقم الواتساب (+20... / +966...)", "WhatsApp (+20... / +966...)")}
           required
           aria-label={t("رقم الواتساب", "WhatsApp number")}
-          className="form-field h-11 py-2 text-xs sm:text-sm"
+          className={`form-field py-2 text-xs sm:text-sm ${isInline ? "h-10" : "h-11"}`}
         />
       </div>
 
@@ -103,11 +107,11 @@ export function QuickConsultForm({
           setSent(false);
         }}
         placeholder={t(
-          "مجال نشاطك أو المطلوب باختصار (مثال: متجر، موقع شركة، منصة تعليمية)",
-          "Industry or brief note (e.g. online store, company site, academy)"
+          "مجال نشاطك أو المطلوب باختصار (متجر، موقع، تطبيق)",
+          "Industry or brief note (e.g. online store, app)"
         )}
         aria-label={t("مجال نشاطك أو ملخص سريع", "Industry or brief note")}
-        className="form-field h-11 py-2 text-xs sm:text-sm"
+        className={`form-field py-2 text-xs sm:text-sm ${isInline ? "h-10" : "h-11"}`}
       />
 
       {sent && (
@@ -123,7 +127,7 @@ export function QuickConsultForm({
       )}
 
       <div className="flex flex-col gap-2 pt-0.5 sm:flex-row sm:items-center sm:justify-between">
-        <button type="submit" className="button-whatsapp w-full sm:flex-1">
+        <button type="submit" className={`button-whatsapp w-full sm:flex-1 ${isInline ? "h-10 text-xs sm:text-sm" : ""}`}>
           <MessageCircle className="h-4 w-4" />
           <span>{t("احصل على استشارة عبر واتساب", "Get free WhatsApp consultation")}</span>
         </button>

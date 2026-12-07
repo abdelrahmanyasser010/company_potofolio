@@ -85,7 +85,7 @@ export default function PortfolioPage() {
             </p>
           </div>
 
-          <div className="mt-7 flex flex-wrap gap-2">
+          <div className="scrollbar-none mt-6 flex gap-2 overflow-x-auto pb-1 md:flex-wrap md:overflow-visible">
             {filters.map((id) => {
               const active = filter === id;
               const data = getFilterData(id);
@@ -96,7 +96,7 @@ export default function PortfolioPage() {
                   type="button"
                   key={id}
                   onClick={() => handleFilterChange(id)}
-                  className={`focus-ring inline-flex items-center gap-2 rounded-full border px-4 py-2 text-xs font-bold transition-colors duration-150 ${
+                  className={`focus-ring inline-flex shrink-0 items-center gap-2 rounded-full border px-4 py-2 text-xs font-bold transition-colors duration-150 ${
                     active
                       ? "border-[#0E2346] bg-[#0E2346] text-white"
                       : "border-[#D4DCE6] bg-white text-[#334155] hover:border-[#94A3B8] hover:text-[#0E2346]"

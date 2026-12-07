@@ -70,7 +70,7 @@ html[dir="rtl"] body {
 }
 
 .section-space {
-  @apply py-16 md:py-20 lg:py-24;
+  @apply py-10 md:py-16 lg:py-20;
 }
 
 .eyebrow {
@@ -78,7 +78,7 @@ html[dir="rtl"] body {
 }
 
 .display-title {
-  font-size: clamp(2rem, 3.8vw, 3.45rem);
+  font-size: clamp(1.68rem, 3.8vw, 3.35rem);
   line-height: 1.24;
   font-weight: 700;
   letter-spacing: -0.025em;
