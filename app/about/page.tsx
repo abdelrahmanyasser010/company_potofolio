@@ -13,6 +13,7 @@ export default function AboutPage() {
   const markets = [
     ["EG", t("مصر", "Egypt")],
     ["SA", t("السعودية", "Saudi Arabia")],
+    ["KW", t("الكويت", "Kuwait")],
     ["OM", t("عُمان", "Oman")],
     ["JO", t("الأردن", "Jordan")],
   ];
@@ -70,40 +71,40 @@ export default function AboutPage() {
   ] as const;
 
   return (
-    <div className="bg-[#F7F7F4]">
-      <section className="border-b border-[#E2E2DC] bg-white">
+    <div className="bg-[#F6F8FB]">
+      <section className="border-b border-[#E4EAF1] bg-white">
         <div className="container-codely grid items-center gap-12 py-14 md:py-20 lg:grid-cols-[1.08fr_.92fr]">
           <div>
             <div className="eyebrow">
               <span className="h-1.5 w-1.5 rounded-full bg-[#1D4ED8]" />
               ABOUT CODELY
             </div>
-            <h1 className="mt-4 max-w-3xl text-balance text-3xl font-bold text-[#0B0F17] sm:text-4xl md:text-5xl">
+            <h1 className="mt-4 max-w-3xl text-balance text-3xl font-bold text-[#0E2346] sm:text-4xl md:text-5xl">
               {t(
                 "فريق هندسي متكامل بخبرات مجمعة تتجاوز 15 عامًا.",
                 "A full-stack engineering studio with 15+ years of combined experience."
               )}
             </h1>
-            <p className="mt-5 max-w-2xl text-sm leading-7 text-[#525B6C] md:text-base">
+            <p className="mt-5 max-w-2xl text-sm leading-7 text-[#4E5D78] md:text-base">
               {t(
-                "Codely تجمع تخصصات Frontend وBackend وMobile وFull-stack إلى جانب UI/UX وQA وDevOps. بنينا أنظمة ومنتجات في مصر والسعودية وعُمان والأردن عبر قطاعات POS وERP واللوجستيات والحجوزات والتجارة.",
-                "Codely brings together Frontend, Backend, Mobile, and Full-stack engineers alongside UI/UX, QA, and DevOps — building products across Egypt, Saudi Arabia, Oman, and Jordan."
+                "Codely تجمع تخصصات Frontend وBackend وMobile وFull-stack إلى جانب UI/UX وQA وDevOps. بنينا أنظمة ومنتجات في مصر والسعودية والكويت وعُمان والأردن عبر قطاعات POS وERP واللوجستيات والحجوزات والتجارة.",
+                "Codely brings together Frontend, Backend, Mobile, and Full-stack engineers alongside UI/UX, QA, and DevOps — building products across Egypt, Saudi Arabia, Kuwait, Oman, and Jordan."
               )}
             </p>
             <div className="mt-7 flex flex-wrap gap-2">
               {team.map(([Icon, label]) => (
                 <span
                   key={label}
-                  className="inline-flex items-center gap-2 rounded-lg border border-[#E2E2DC] bg-[#F7F7F4] px-3 py-1.5 text-xs font-semibold text-[#0B0F17]"
+                  className="inline-flex items-center gap-2 rounded-lg border border-[#E4EAF1] bg-[#F6F8FB] px-3 py-1.5 text-xs font-semibold text-[#0E2346]"
                 >
-                  <Icon className="h-3.5 w-3.5 text-[#525B6C]" />
+                  <Icon className="h-3.5 w-3.5 text-[#4E5D78]" />
                   {label}
                 </span>
               ))}
             </div>
           </div>
 
-          <div className="relative aspect-square overflow-hidden rounded-2xl border border-[#1D2433] bg-[#0B0F17]">
+          <div className="relative aspect-square overflow-hidden rounded-2xl border border-[#1B355F] bg-[#0E2346]">
             <Image
               src="/codely-logo.jpg"
               alt="Codely — We Build. You Grow."
@@ -116,19 +117,19 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="section-space border-b border-[#E2E2DC] bg-[#F7F7F4]">
+      <section className="section-space border-b border-[#E4EAF1] bg-[#F6F8FB]">
         <div className="container-codely">
           <div className="grid gap-5 md:grid-cols-3">
             {[
               ["15+", t("سنة خبرات مجمعة داخل الفريق", "years of combined team experience")],
-              ["4", t("أسواق عربية عملنا عليها", "regional markets served")],
-              ["13+", t("منتج ونظام منشور في المعرض", "products & systems shipped")],
+              ["5", t("أسواق عربية عملنا عليها", "regional markets served")],
+              ["27+", t("منتج ونظام منشور في المعرض", "products & systems shipped")],
             ].map(([num, label]) => (
-              <div key={num} className="rounded-xl border border-[#E2E2DC] bg-white p-7">
-                <div dir="ltr" className="w-fit text-4xl font-bold text-[#0B0F17]">
+              <div key={num} className="rounded-xl border border-[#E4EAF1] bg-white p-7">
+                <div dir="ltr" className="w-fit text-4xl font-bold text-[#0E2346]">
                   {num}
                 </div>
-                <div className="mt-3 text-sm text-[#525B6C]">{label}</div>
+                <div className="mt-3 text-sm text-[#4E5D78]">{label}</div>
               </div>
             ))}
           </div>
@@ -139,7 +140,7 @@ export default function AboutPage() {
                 <span className="h-1.5 w-1.5 rounded-full bg-[#1D4ED8]" />
                 {t("خبرة إقليمية", "Regional experience")}
               </div>
-              <h2 className="mt-3 text-2xl font-bold text-[#0B0F17] sm:text-3xl">
+              <h2 className="mt-3 text-2xl font-bold text-[#0E2346] sm:text-3xl">
                 {t("نفهم اختلاف السوق، لا اختلاف اللغة فقط.", "Built for regional business rules, not just localization.")}
               </h2>
             </div>
@@ -148,12 +149,12 @@ export default function AboutPage() {
               {markets.map(([code, name]) => (
                 <div
                   key={code}
-                  className="flex items-center justify-between rounded-xl border border-[#E2E2DC] bg-white p-5"
+                  className="flex items-center justify-between rounded-xl border border-[#E4EAF1] bg-white p-5"
                 >
-                  <span className="grid h-10 w-10 place-items-center rounded-lg border border-[#E2E2DC] bg-[#F7F7F4] font-mono text-xs font-bold text-[#0B0F17]">
+                  <span className="grid h-10 w-10 place-items-center rounded-lg border border-[#E4EAF1] bg-[#F6F8FB] font-mono text-xs font-bold text-[#0E2346]">
                     {code}
                   </span>
-                  <strong className="text-base text-[#0B0F17]">{name}</strong>
+                  <strong className="text-base text-[#0E2346]">{name}</strong>
                 </div>
               ))}
             </div>
@@ -167,11 +168,11 @@ export default function AboutPage() {
 
             <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {expertise.map(([tag, label]) => (
-                <div key={tag} className="rounded-xl border border-[#E2E2DC] bg-white p-6">
+                <div key={tag} className="rounded-xl border border-[#E4EAF1] bg-white p-6">
                   <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#1D4ED8]">
                     {tag}
                   </span>
-                  <h3 className="mt-3 text-base font-bold text-[#0B0F17]">{label}</h3>
+                  <h3 className="mt-3 text-base font-bold text-[#0E2346]">{label}</h3>
                 </div>
               ))}
             </div>
@@ -186,14 +187,14 @@ export default function AboutPage() {
             title={t("الجودة تبدأ من القرارات التي تحمي التشغيل.", "Software quality starts with operational clarity.")}
           />
 
-          <div className="mt-10 grid gap-px overflow-hidden rounded-xl border border-[#E2E2DC] bg-[#E2E2DC] md:grid-cols-2">
+          <div className="mt-10 grid gap-px overflow-hidden rounded-xl border border-[#E4EAF1] bg-[#E4EAF1] md:grid-cols-2">
             {principles.map(([Icon, a, b]) => (
               <div key={a} className="bg-white p-7 md:p-8">
-                <div className="mb-5 grid h-10 w-10 place-items-center rounded-lg border border-[#E2E2DC] bg-[#F7F7F4] text-[#0B0F17]">
+                <div className="mb-5 grid h-10 w-10 place-items-center rounded-lg border border-[#E4EAF1] bg-[#F6F8FB] text-[#0E2346]">
                   <Icon className="h-4 w-4" />
                 </div>
-                <h3 className="text-lg font-bold text-[#0B0F17]">{a}</h3>
-                <p className="mt-2.5 text-sm leading-6 text-[#525B6C]">{b}</p>
+                <h3 className="text-lg font-bold text-[#0E2346]">{a}</h3>
+                <p className="mt-2.5 text-sm leading-6 text-[#4E5D78]">{b}</p>
               </div>
             ))}
           </div>

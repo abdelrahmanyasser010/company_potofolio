@@ -3,14 +3,14 @@
 @tailwind utilities;
 
 :root {
-  --bg: #f7f7f4;
+  --bg: #ffffff;
   --surface: #ffffff;
-  --surface-muted: #efefe9;
-  --border: #e2e2dc;
-  --border-strong: #c9c9c1;
-  --ink: #0b0f17;
-  --muted: #525b6c;
-  --subtle: #6e7787;
+  --surface-muted: #f6f8fb;
+  --border: #e4eaf1;
+  --border-strong: #cfd8e4;
+  --ink: #0e2346;
+  --muted: #4e5d78;
+  --subtle: #697892;
   --accent: #1d4ed8;
 }
 
@@ -53,12 +53,12 @@ html[dir="rtl"] body {
   width: 9px;
 }
 ::-webkit-scrollbar-track {
-  background: #efefe9;
+  background: #f1f5f9;
 }
 ::-webkit-scrollbar-thumb {
-  background: #c4c4bc;
+  background: #cbd5e1;
   border-radius: 20px;
-  border: 2px solid #efefe9;
+  border: 2px solid #f1f5f9;
 }
 
 .text-balance {
@@ -104,11 +104,10 @@ html[dir="rtl"] h3 {
   font-weight: 700;
 }
 
-.grid-bg {
-  background-image:
-    linear-gradient(rgba(11, 15, 23, 0.035) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(11, 15, 23, 0.035) 1px, transparent 1px);
-  background-size: 48px 48px;
+.hero-wash {
+  background:
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(29, 78, 216, 0.055), transparent 70%),
+    linear-gradient(180deg, #ffffff 0%, #f8fafd 100%);
 }
 
 .surface-card {
@@ -176,7 +175,7 @@ html[dir="rtl"] h3 {
 
 .form-field {
   width: 100%;
-  border: 1px solid #d5d5cd;
+  border: 1px solid #d4dce6;
   border-radius: 10px;
   background: #ffffff;
   padding: 12px 14px;
@@ -186,11 +185,11 @@ html[dir="rtl"] h3 {
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 .form-field::placeholder {
-  color: #8b93a1;
+  color: #8492a6;
 }
 .form-field:focus {
   border-color: var(--ink);
-  box-shadow: 0 0 0 3px rgba(11, 15, 23, 0.08);
+  box-shadow: 0 0 0 3px rgba(14, 35, 70, 0.08);
 }
 
 .choice-grid {
@@ -204,10 +203,10 @@ html[dir="rtl"] h3 {
 
 .choice-button {
   min-height: 42px;
-  border: 1px solid #d5d5cd;
+  border: 1px solid #d4dce6;
   border-radius: 10px;
   background: #ffffff;
-  color: #4b5563;
+  color: #4e5d78;
   padding: 8px 12px;
   font-size: 12px;
   font-weight: 600;
@@ -215,8 +214,8 @@ html[dir="rtl"] h3 {
 }
 .choice-button:hover {
   color: var(--ink);
-  border-color: #9ca3af;
-  background: #fafaf7;
+  border-color: #94a3b8;
+  background: #f6f8fb;
 }
 .choice-button-active {
   color: #ffffff;

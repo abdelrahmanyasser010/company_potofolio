@@ -1,13 +1,12 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Globe2, Menu, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { useLanguage } from "@/lib/context/LanguageContext";
 import { useQuickContact } from "@/lib/context/QuickContactContext";
-import { DirectionalArrow } from "@/components/common/DirectionalArrow";
+import { BrandLogo } from "@/components/common/BrandLogo";
 
 export function Navbar() {
   const { lang, toggleLanguage, t } = useLanguage();
@@ -27,49 +26,39 @@ export function Navbar() {
 
   const links = [
     ["/", t("الرئيسية", "Home")],
-    ["/services", t("القدرات", "Capabilities")],
-    ["/portfolio", t("الأعمال", "Work")],
-    ["/about", t("عن Codely", "About")],
+    ["/services", t("خدماتنا", "Services")],
+    ["/portfolio", t("أعمالنا", "Portfolio")],
+    ["/about", t("من نحن", "About Us")],
   ] as const;
 
   return (
     <header
       className={`sticky top-0 z-50 border-b transition-colors duration-150 ${
         scrolled
-          ? "border-[#DFDFD8] bg-[#F7F7F4]/95 backdrop-blur-md"
-          : "border-[#E5E5DE] bg-[#F7F7F4]/90 backdrop-blur-sm"
+          ? "border-[#E4EAF1] bg-white/95 backdrop-blur-md"
+          : "border-[#EEF2F7] bg-white/90 backdrop-blur-sm"
       }`}
     >
-      <div className="container-codely flex h-[72px] items-center justify-between gap-5">
-        <Link
-          href="/"
-          className="focus-ring inline-flex items-center rounded-lg bg-[#0B0F17] px-3 py-1.5"
-          aria-label="Codely home"
-        >
-          <Image
-            src="/codely-wordmark-transparent.png"
-            alt="Codely"
-            width={1125}
-            height={390}
-            priority
-            className="h-[30px] w-auto object-contain sm:h-[32px]"
-          />
+      <div className="container-codely flex h-[70px] items-center justify-between gap-4">
+        <Link href="/" className="focus-ring rounded-lg py-1" aria-label="Codely home">
+          <BrandLogo tone="dark" />
         </Link>
 
-        <nav className="hidden items-center gap-1 lg:flex">
+        <nav className="hidden items-center gap-6 lg:flex">
           {links.map(([href, label]) => {
             const active = href === "/" ? pathname === "/" : pathname.startsWith(href);
             return (
               <Link
                 key={href}
                 href={href}
-                className={`focus-ring rounded-lg px-3.5 py-2 text-[13px] font-semibold transition-colors duration-150 ${
-                  active
-                    ? "bg-[#E8E8E1] text-[#0B0F17]"
-                    : "text-[#525B6C] hover:bg-[#EFEFE9] hover:text-[#0B0F17]"
+                className={`focus-ring relative py-1 text-sm font-semibold transition-colors duration-150 ${
+                  active ? "text-[#0E2346]" : "text-[#5B6B85] hover:text-[#0E2346]"
                 }`}
               >
                 {label}
+                {active && (
+                  <span className="absolute inset-x-0 -bottom-[2px] h-[2px] rounded-full bg-[#1D4ED8]" />
+                )}
               </Link>
             );
           })}
@@ -79,18 +68,16 @@ export function Navbar() {
           <button
             type="button"
             onClick={toggleLanguage}
-            className="focus-ring inline-flex h-10 items-center gap-2 rounded-lg border border-[#D4D4CC] bg-white px-3.5 text-xs font-semibold text-[#0B0F17] transition-colors hover:border-[#9CA3AF] hover:bg-[#EFEFE9]"
+            className="focus-ring inline-flex h-9 items-center justify-center rounded-full border border-[#DCE3ED] bg-white px-3.5 text-xs font-semibold text-[#0E2346] transition-colors hover:border-[#94A3B8] hover:bg-[#F6F8FB]"
           >
-            <Globe2 className="h-3.5 w-3.5 text-[#525B6C]" />
             {lang === "ar" ? "EN" : "عربي"}
           </button>
           <button
             type="button"
             onClick={() => openModal()}
-            className="focus-ring group inline-flex h-10 items-center gap-2 rounded-lg bg-[#0B0F17] px-4 text-xs font-semibold text-white transition-colors hover:bg-[#1D2638]"
+            className="focus-ring inline-flex h-10 items-center justify-center rounded-full bg-[#0E2346] px-5 text-xs font-semibold text-white transition-colors hover:bg-[#163466]"
           >
-            <span>{t("استشارة سريعة", "Quick consult")}</span>
-            <DirectionalArrow className="h-3.5 w-3.5" animate={false} />
+            {t("احصل على استشارة", "Get consultation")}
           </button>
         </div>
 
@@ -98,14 +85,14 @@ export function Navbar() {
           <button
             type="button"
             onClick={toggleLanguage}
-            className="focus-ring h-9 rounded-lg border border-[#D4D4CC] bg-white px-3 text-xs font-semibold text-[#0B0F17]"
+            className="focus-ring h-9 rounded-lg border border-[#DCE3ED] bg-white px-3 text-xs font-semibold text-[#0E2346]"
           >
             {lang === "ar" ? "EN" : "AR"}
           </button>
           <button
             type="button"
             onClick={() => setOpen(!open)}
-            className="focus-ring grid h-9 w-9 place-items-center rounded-lg border border-[#D4D4CC] bg-white text-[#0B0F17] transition-colors hover:bg-[#EFEFE9]"
+            className="focus-ring grid h-9 w-9 place-items-center rounded-lg border border-[#DCE3ED] bg-white text-[#0E2346] transition-colors hover:bg-[#F6F8FB]"
             aria-label="Menu"
           >
             {open ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
@@ -114,7 +101,7 @@ export function Navbar() {
       </div>
 
       {open && (
-        <div className="border-t border-[#E2E2DC] bg-[#F7F7F4] px-5 py-4 lg:hidden">
+        <div className="border-t border-[#E4EAF1] bg-white px-5 py-4 lg:hidden">
           <nav className="mx-auto flex max-w-7xl flex-col gap-1.5">
             {links.map(([href, label]) => {
               const active = href === "/" ? pathname === "/" : pathname.startsWith(href);
@@ -122,10 +109,10 @@ export function Navbar() {
                 <Link
                   key={href}
                   href={href}
-                  className={`rounded-lg border px-4 py-3 text-sm font-semibold transition-colors ${
+                  className={`rounded-lg px-4 py-3 text-sm font-semibold transition-colors ${
                     active
-                      ? "border-[#C9C9C1] bg-white text-[#0B0F17]"
-                      : "border-transparent text-[#525B6C] hover:bg-white/70 hover:text-[#0B0F17]"
+                      ? "bg-[#F1F5F9] text-[#0E2346]"
+                      : "text-[#4E5D78] hover:bg-[#F6F8FB] hover:text-[#0E2346]"
                   }`}
                 >
                   {label}
@@ -138,9 +125,9 @@ export function Navbar() {
                 setOpen(false);
                 openModal();
               }}
-              className="mt-2 rounded-lg bg-[#0B0F17] px-4 py-3 text-center text-sm font-semibold text-white"
+              className="mt-2 rounded-lg bg-[#0E2346] px-4 py-3 text-center text-sm font-semibold text-white"
             >
-              {t("استشارة سريعة", "Quick consult")}
+              {t("احصل على استشارة", "Get consultation")}
             </button>
           </nav>
         </div>

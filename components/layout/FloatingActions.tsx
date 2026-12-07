@@ -25,12 +25,12 @@ export function FloatingActions() {
         )}
       </div>
 
-      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-[#DFDFD8] bg-white/95 px-4 py-2.5 backdrop-blur-md md:hidden">
+      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-[#E4EAF1] bg-white/95 px-4 py-2.5 backdrop-blur-md md:hidden">
         <div className="mx-auto flex max-w-md items-center gap-2">
           <button
             type="button"
             onClick={() => openModal()}
-            className="focus-ring inline-flex h-10 flex-1 items-center justify-center gap-2 rounded-lg bg-[#0B0F17] px-4 text-xs font-semibold text-white"
+            className="focus-ring inline-flex h-10 flex-1 items-center justify-center gap-2 rounded-lg bg-[#0E2346] px-4 text-xs font-semibold text-white"
           >
             <MessageSquarePlus className="h-4 w-4" />
             <span>{t("احصل على استشارة سريعة", "Quick consultation")}</span>

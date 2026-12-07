@@ -35,7 +35,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="ar" dir="rtl" className={`${tajawal.variable} ${inter.variable}`}>
-      <body className="min-h-screen bg-[#F7F7F4] text-[#0B0F17] font-sans antialiased">
+      <body className="min-h-screen bg-white text-[#0E2346] font-sans antialiased">
         <LanguageProvider>
           <QuickContactProvider>
             <Navbar />

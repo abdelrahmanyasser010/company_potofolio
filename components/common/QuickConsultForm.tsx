@@ -7,6 +7,7 @@ import { useLanguage } from "@/lib/context/LanguageContext";
 import { COMPANY_INFO } from "@/lib/data/initialData";
 import { normalizeProjectScope, PROJECT_SCOPE_OPTIONS } from "@/lib/data/projectScopes";
 import { DirectionalArrow } from "@/components/common/DirectionalArrow";
+import { ProjectScopeDropdown } from "@/components/common/ProjectScopeDropdown";
 
 export function QuickConsultForm({
   presetType = "store",
@@ -50,33 +51,19 @@ export function QuickConsultForm({
   };
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-3.5">
+    <form onSubmit={handleSubmit} className="space-y-3">
       <div>
-        <div className="mb-1.5 text-[11px] font-bold text-[#525B6C]">
+        <label className="mb-1.5 block text-[11px] font-bold text-[#4E5D78]">
           {t("نوع المشروع", "Project type")}
-        </div>
-        <div className="flex flex-wrap gap-1.5">
-          {PROJECT_SCOPE_OPTIONS.map((chip) => {
-            const active = scope === chip.id;
-            return (
-              <button
-                key={chip.id}
-                type="button"
-                onClick={() => {
-                  setScope(chip.id);
-                  setSent(false);
-                }}
-                className={`focus-ring rounded-lg border px-2.5 py-1.5 text-[11px] font-semibold transition-colors ${
-                  active
-                    ? "border-[#0B0F17] bg-[#0B0F17] text-white"
-                    : "border-[#D5D5CD] bg-[#F7F7F4] text-[#374151] hover:border-[#9CA3AF] hover:text-[#0B0F17]"
-                }`}
-              >
-                {t(chip.ar, chip.en)}
-              </button>
-            );
-          })}
-        </div>
+        </label>
+        <ProjectScopeDropdown
+          value={scope}
+          variant="compact"
+          onChange={(next) => {
+            setScope(normalizeProjectScope(next));
+            setSent(false);
+          }}
+        />
       </div>
 
       <div className={variant === "modal" ? "grid gap-3 sm:grid-cols-2" : "space-y-2.5"}>
@@ -90,7 +77,7 @@ export function QuickConsultForm({
           placeholder={t("الاسم", "Your name")}
           required
           aria-label={t("الاسم", "Your name")}
-          className="form-field h-10 py-2 text-xs sm:text-sm"
+          className="form-field h-11 py-2 text-xs sm:text-sm"
         />
 
         <input
@@ -104,7 +91,7 @@ export function QuickConsultForm({
           placeholder={t("رقم الواتساب (+20... / +966...)", "WhatsApp (+20... / +966...)")}
           required
           aria-label={t("رقم الواتساب", "WhatsApp number")}
-          className="form-field h-10 py-2 text-xs sm:text-sm"
+          className="form-field h-11 py-2 text-xs sm:text-sm"
         />
       </div>
 
@@ -120,7 +107,7 @@ export function QuickConsultForm({
           "Industry or brief note (e.g. online store, company site, academy)"
         )}
         aria-label={t("مجال نشاطك أو ملخص سريع", "Industry or brief note")}
-        className="form-field h-10 py-2 text-xs sm:text-sm"
+        className="form-field h-11 py-2 text-xs sm:text-sm"
       />
 
       {sent && (
@@ -136,10 +123,7 @@ export function QuickConsultForm({
       )}
 
       <div className="flex flex-col gap-2 pt-0.5 sm:flex-row sm:items-center sm:justify-between">
-        <button
-          type="submit"
-          className="button-whatsapp w-full sm:flex-1"
-        >
+        <button type="submit" className="button-whatsapp w-full sm:flex-1">
           <MessageCircle className="h-4 w-4" />
           <span>{t("احصل على استشارة عبر واتساب", "Get free WhatsApp consultation")}</span>
         </button>
@@ -148,7 +132,7 @@ export function QuickConsultForm({
           <Link
             href={`/contact?type=${scope}`}
             onClick={onDone}
-            className="focus-ring inline-flex h-10 items-center justify-center gap-1 rounded-lg px-3 text-xs font-semibold text-[#525B6C] transition-colors hover:bg-[#F7F7F4] hover:text-[#0B0F17]"
+            className="focus-ring inline-flex h-10 items-center justify-center gap-1 rounded-lg px-3 text-xs font-semibold text-[#4E5D78] transition-colors hover:bg-[#F6F8FB] hover:text-[#0E2346]"
           >
             <span>{t("نموذج المشروع المفصّل", "Detailed brief")}</span>
             <DirectionalArrow className="h-3.5 w-3.5" animate={false} />

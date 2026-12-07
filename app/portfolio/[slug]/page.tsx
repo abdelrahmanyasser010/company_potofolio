@@ -37,7 +37,7 @@ export default function ProjectCaseStudyPage() {
   const BackIcon = dir === "rtl" ? ArrowRight : ArrowLeft;
 
   return (
-    <div className="bg-[#F7F7F4]">
+    <div className="bg-[#F6F8FB]">
       {activeImage && (
         <div
           onClick={() => setActiveImage(null)}
@@ -46,7 +46,7 @@ export default function ProjectCaseStudyPage() {
           <button
             type="button"
             onClick={() => setActiveImage(null)}
-            className="focus-ring absolute end-6 top-6 z-50 grid h-11 w-11 place-items-center rounded-lg border border-white/20 bg-[#0B0F17] text-white transition-colors hover:bg-[#1D2638]"
+            className="focus-ring absolute end-6 top-6 z-50 grid h-11 w-11 place-items-center rounded-lg border border-white/20 bg-[#0E2346] text-white transition-colors hover:bg-[#17305A]"
             aria-label="Close preview"
           >
             <X className="h-5 w-5" />
@@ -54,7 +54,7 @@ export default function ProjectCaseStudyPage() {
 
           <div
             onClick={(e) => e.stopPropagation()}
-            className="relative max-h-[90vh] w-full max-w-6xl overflow-hidden rounded-xl border border-[#2D3545] bg-[#0B0F17] text-white shadow-2xl"
+            className="relative max-h-[90vh] w-full max-w-6xl overflow-hidden rounded-xl border border-[#1E3A6A] bg-[#0E2346] text-white shadow-2xl"
           >
             <div className="relative aspect-[16/9] max-h-[72vh] w-full bg-black">
               <Image
@@ -77,11 +77,11 @@ export default function ProjectCaseStudyPage() {
         </div>
       )}
 
-      <section className="border-b border-[#E2E2DC] bg-white">
+      <section className="border-b border-[#E4EAF1] bg-white">
         <div className="container-codely py-12 md:py-16 lg:py-20">
           <Link
             href="/portfolio"
-            className="focus-ring inline-flex items-center gap-2 text-xs font-semibold text-[#525B6C] transition-colors hover:text-[#0B0F17]"
+            className="focus-ring inline-flex items-center gap-2 text-xs font-semibold text-[#4E5D78] transition-colors hover:text-[#0E2346]"
           >
             <BackIcon className="h-4 w-4" />
             {t("كل المشاريع", "All work")}
@@ -93,10 +93,10 @@ export default function ProjectCaseStudyPage() {
                 <span className="h-1.5 w-1.5 rounded-full bg-[#1D4ED8]" />
                 {t(project.eyebrow_ar, project.eyebrow_en)}
               </div>
-              <h1 className="mt-4 text-3xl font-bold text-[#0B0F17] sm:text-4xl md:text-5xl">
+              <h1 className="mt-4 text-3xl font-bold text-[#0E2346] sm:text-4xl md:text-5xl">
                 {t(project.title_ar, project.title_en)}
               </h1>
-              <p className="mt-5 text-sm leading-7 text-[#525B6C] md:text-base">
+              <p className="mt-5 text-sm leading-7 text-[#4E5D78] md:text-base">
                 {t(project.summary_ar, project.summary_en)}
               </p>
 
@@ -104,7 +104,7 @@ export default function ProjectCaseStudyPage() {
                 {project.technologies.map((item) => (
                   <span
                     key={item}
-                    className="rounded-md border border-[#E2E2DC] bg-[#F7F7F4] px-2.5 py-1 text-[11px] font-medium text-[#374151]"
+                    className="rounded-md border border-[#E4EAF1] bg-[#F6F8FB] px-2.5 py-1 text-[11px] font-medium text-[#374151]"
                   >
                     {item}
                   </span>
@@ -164,46 +164,50 @@ export default function ProjectCaseStudyPage() {
               </div>
             </div>
 
-            <div className="overflow-hidden rounded-xl border border-[#D4D4CC] bg-[#0B0F17]">
+            <div
+              className={`overflow-hidden rounded-xl border border-[#DCE5F0] ${
+                project.frameTone === "dark" ? "bg-[#0F172A]" : "bg-[#F3F6FA]"
+              }`}
+            >
               <ProjectVisual project={project} />
             </div>
           </div>
         </div>
       </section>
 
-      <section className="section-space border-b border-[#E2E2DC] bg-[#F7F7F4]">
+      <section className="section-space border-b border-[#E4EAF1] bg-[#F6F8FB]">
         <div className="container-codely grid gap-8 lg:grid-cols-[.42fr_1fr]">
-          <div className="font-mono text-xs font-bold uppercase tracking-[0.14em] text-[#525B6C]">
+          <div className="font-mono text-xs font-bold uppercase tracking-[0.14em] text-[#4E5D78]">
             01 / {t("التحدي", "The challenge")}
           </div>
           <div>
-            <h2 className="text-2xl font-bold text-[#0B0F17] sm:text-3xl">
+            <h2 className="text-2xl font-bold text-[#0E2346] sm:text-3xl">
               {t("ما الذي كان يحتاج حلًا؟", "What needed to be solved?")}
             </h2>
-            <p className="mt-4 max-w-3xl text-sm leading-7 text-[#525B6C] md:text-base">
+            <p className="mt-4 max-w-3xl text-sm leading-7 text-[#4E5D78] md:text-base">
               {t(project.challenge_ar, project.challenge_en)}
             </p>
           </div>
         </div>
       </section>
 
-      <section className="section-space border-b border-[#E2E2DC] bg-white">
+      <section className="section-space border-b border-[#E4EAF1] bg-white">
         <div className="container-codely grid gap-8 lg:grid-cols-[.42fr_1fr]">
-          <div className="font-mono text-xs font-bold uppercase tracking-[0.14em] text-[#525B6C]">
+          <div className="font-mono text-xs font-bold uppercase tracking-[0.14em] text-[#4E5D78]">
             02 / {t("الحل", "The approach")}
           </div>
           <div>
-            <h2 className="text-2xl font-bold text-[#0B0F17] sm:text-3xl">
+            <h2 className="text-2xl font-bold text-[#0E2346] sm:text-3xl">
               {t("كيف تم تنفيذ المنتج؟", "How was the product built?")}
             </h2>
-            <p className="mt-4 max-w-3xl text-sm leading-7 text-[#525B6C] md:text-base">
+            <p className="mt-4 max-w-3xl text-sm leading-7 text-[#4E5D78] md:text-base">
               {t(project.solution_ar, project.solution_en)}
             </p>
             <div className="mt-8 grid gap-3 md:grid-cols-2">
               {t(project.highlights_ar, project.highlights_en).map((item) => (
                 <div
                   key={item}
-                  className="flex items-center gap-3 rounded-lg border border-[#E2E2DC] bg-[#F7F7F4] px-4 py-3 text-xs font-semibold text-[#0B0F17]"
+                  className="flex items-center gap-3 rounded-lg border border-[#E4EAF1] bg-[#F6F8FB] px-4 py-3 text-xs font-semibold text-[#0E2346]"
                 >
                   <Check className="h-4 w-4 shrink-0 text-[#1D4ED8]" />
                   {item}
@@ -215,18 +219,18 @@ export default function ProjectCaseStudyPage() {
       </section>
 
       {project.gallery?.length ? (
-        <section className="section-space border-b border-[#E2E2DC] bg-[#F7F7F4]">
+        <section className="section-space border-b border-[#E4EAF1] bg-[#F6F8FB]">
           <div className="container-codely">
             <div className="grid gap-8 lg:grid-cols-[.42fr_1fr]">
-              <div className="font-mono text-xs font-bold uppercase tracking-[0.14em] text-[#525B6C]">
+              <div className="font-mono text-xs font-bold uppercase tracking-[0.14em] text-[#4E5D78]">
                 03 / {t("داخل المنتج", "Inside the product")}
               </div>
               <div>
-                <h2 className="max-w-3xl text-2xl font-bold text-[#0B0F17] sm:text-3xl">
+                <h2 className="max-w-3xl text-2xl font-bold text-[#0E2346] sm:text-3xl">
                   {t(project.galleryTitle_ar ?? "لقطات من المنتج", project.galleryTitle_en ?? "Product views")}
                 </h2>
                 {(project.galleryIntro_ar || project.galleryIntro_en) && (
-                  <p className="mt-4 max-w-3xl text-sm leading-7 text-[#525B6C] md:text-base">
+                  <p className="mt-4 max-w-3xl text-sm leading-7 text-[#4E5D78] md:text-base">
                     {t(project.galleryIntro_ar ?? "", project.galleryIntro_en ?? "")}
                   </p>
                 )}
@@ -237,7 +241,7 @@ export default function ProjectCaseStudyPage() {
               {project.gallery.map((item, index) => (
                 <figure
                   key={item.src}
-                  className={`group overflow-hidden rounded-xl border border-[#E2E2DC] bg-white transition-colors hover:border-[#B6B6AE] ${
+                  className={`group overflow-hidden rounded-xl border border-[#E4EAF1] bg-white transition-colors hover:border-[#BCC8DA] ${
                     index === 0 || index === 6 ? "md:col-span-2" : ""
                   }`}
                 >
@@ -245,7 +249,9 @@ export default function ProjectCaseStudyPage() {
                     type="button"
                     onClick={() => setActiveImage(item)}
                     aria-label={`${t(item.title_ar, item.title_en)} — ${t("انقر للتكبير والتفاصيل", "Click to enlarge")}`}
-                    className={`focus-ring relative block w-full overflow-hidden bg-[#121722] ${
+                    className={`focus-ring relative block w-full overflow-hidden ${
+                      project.frameTone === "dark" ? "bg-[#0F172A]" : "bg-[#F3F6FA]"
+                    } ${
                       index === 0 || index === 6 ? "aspect-[16/8.5]" : "aspect-[4/3]"
                     }`}
                   >
@@ -258,18 +264,18 @@ export default function ProjectCaseStudyPage() {
                           ? "(max-width: 768px) 100vw, 85vw"
                           : "(max-width: 768px) 100vw, 43vw"
                       }
-                      className="object-contain"
+                      className="object-contain p-2 sm:p-3"
                     />
-                    <span className="absolute bottom-3 end-3 inline-flex items-center gap-1.5 rounded-md border border-white/15 bg-[#0B0F17]/85 px-3 py-1.5 text-[11px] font-semibold text-white">
+                    <span className="absolute bottom-3 end-3 inline-flex items-center gap-1.5 rounded-md border border-[#DCE5F0] bg-white/95 px-3 py-1.5 text-[11px] font-bold text-[#0E2346] shadow-sm">
                       <Maximize2 className="h-3 w-3" />
                       {t("تكبير", "Enlarge")}
                     </span>
                   </button>
-                  <figcaption className="grid gap-2 border-t border-[#E2E2DC] p-5 md:grid-cols-[.45fr_1fr] md:gap-6">
-                    <div className="text-sm font-bold text-[#0B0F17]">
+                  <figcaption className="grid gap-2 border-t border-[#E4EAF1] p-5 md:grid-cols-[.45fr_1fr] md:gap-6">
+                    <div className="text-sm font-bold text-[#0E2346]">
                       {t(item.title_ar, item.title_en)}
                     </div>
-                    <p className="text-xs leading-6 text-[#525B6C]">
+                    <p className="text-xs leading-6 text-[#4E5D78]">
                       {t(item.caption_ar, item.caption_en)}
                     </p>
                   </figcaption>
@@ -280,9 +286,9 @@ export default function ProjectCaseStudyPage() {
         </section>
       ) : null}
 
-      <section className="section-space bg-[#F7F7F4]">
+      <section className="section-space bg-[#F6F8FB]">
         <div className="container-codely">
-          <div className="rounded-2xl border border-[#1D2433] bg-[#0B0F17] p-8 text-white md:p-12">
+          <div className="rounded-2xl border border-[#1B355F] bg-[#0E2346] p-8 text-white md:p-12">
             <div className="text-[11px] font-bold uppercase tracking-[0.16em] text-slate-400">
               {t("مشروع مشابه؟", "Building something similar?")}
             </div>
@@ -295,7 +301,7 @@ export default function ProjectCaseStudyPage() {
               </h2>
               <Link
                 href="/contact"
-                className="focus-ring group inline-flex h-11 shrink-0 items-center gap-2 rounded-lg bg-white px-5 text-sm font-semibold text-[#0B0F17] transition-colors hover:bg-slate-200"
+                className="focus-ring group inline-flex h-11 shrink-0 items-center gap-2 rounded-lg bg-white px-5 text-sm font-semibold text-[#0E2346] transition-colors hover:bg-slate-200"
               >
                 <span>{t("ابدأ مشروعًا", "Start a project")}</span>
                 <DirectionalArrow />

@@ -33,7 +33,7 @@ export function PartnersMarquee() {
   ];
 
   return (
-    <section className="section-space border-b border-[#E2E2DC] bg-white">
+    <section className="section-space border-b border-[#E4EAF1] bg-white">
       <div className="container-codely">
         <SectionHeading
           eyebrow={t("آلية التنفيذ والضمانات", "Process & commitments")}
@@ -42,19 +42,19 @@ export function PartnersMarquee() {
 
         <div className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
           {steps.map(([n, title, desc]) => (
-            <div key={n} className="rounded-xl border border-[#E2E2DC] bg-[#F7F7F4] p-5">
+            <div key={n} className="rounded-xl border border-[#DCE5F0] bg-[#F8FAFC] p-5">
               <div className="font-mono text-xs font-bold text-[#1D4ED8]">{n}</div>
-              <h3 className="mt-3 text-base font-bold text-[#0B0F17]">{title}</h3>
-              <p className="mt-2 text-xs leading-6 text-[#525B6C]">{desc}</p>
+              <h3 className="mt-3 text-base font-bold text-[#0E2346]">{title}</h3>
+              <p className="mt-2 text-xs leading-6 text-[#334155]">{desc}</p>
             </div>
           ))}
         </div>
 
-        <div className="mt-6 grid gap-px overflow-hidden rounded-xl border border-[#E2E2DC] bg-[#E2E2DC] md:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-6 grid gap-px overflow-hidden rounded-xl border border-[#DCE5F0] bg-[#DCE5F0] md:grid-cols-2 lg:grid-cols-4">
           {guarantees.map(([title, desc]) => (
             <div key={title} className="bg-white p-5">
-              <h3 className="text-sm font-bold text-[#0B0F17]">{title}</h3>
-              <p className="mt-2 text-xs leading-6 text-[#525B6C]">{desc}</p>
+              <h3 className="text-sm font-bold text-[#0E2346]">{title}</h3>
+              <p className="mt-2 text-xs leading-6 text-[#334155]">{desc}</p>
             </div>
           ))}
         </div>

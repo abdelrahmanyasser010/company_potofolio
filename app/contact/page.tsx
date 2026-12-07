@@ -5,6 +5,7 @@ import { Check, Copy, Mail, MessageCircle, Phone, Send } from "lucide-react";
 import { useLanguage } from "@/lib/context/LanguageContext";
 import { COMPANY_INFO } from "@/lib/data/initialData";
 import { normalizeProjectScope, PROJECT_SCOPE_OPTIONS, type ProjectScopeId } from "@/lib/data/projectScopes";
+import { ProjectScopeDropdown } from "@/components/common/ProjectScopeDropdown";
 
 const stages = [
   ["idea", "فكرة", "Idea"],
@@ -70,21 +71,21 @@ export default function ContactPage() {
   const valid = Boolean(form.name.trim() && form.email.trim() && form.phone.trim() && form.message.trim());
 
   return (
-    <div className="bg-[#F7F7F4]">
-      <section className="border-b border-[#E2E2DC] bg-white">
+    <div className="bg-[#F6F8FB]">
+      <section className="border-b border-[#E4EAF1] bg-white">
         <div className="container-codely py-14 md:py-20">
           <div className="max-w-3xl">
             <div className="eyebrow">
               <span className="h-1.5 w-1.5 rounded-full bg-[#1D4ED8]" />
               {t("ابدأ مشروعك", "Start a project")}
             </div>
-            <h1 className="mt-4 text-balance text-3xl font-bold text-[#0B0F17] sm:text-4xl md:text-5xl">
+            <h1 className="mt-4 text-balance text-3xl font-bold text-[#0E2346] sm:text-4xl md:text-5xl">
               {t(
                 "شاركنا متطلبات مشروعك، وسنحدد معك النطاق وخطة التنفيذ.",
                 "Share your project requirements, and we will outline the scope and execution plan."
               )}
             </h1>
-            <p className="mt-5 max-w-2xl text-sm leading-7 text-[#525B6C] md:text-base">
+            <p className="mt-5 max-w-2xl text-sm leading-7 text-[#4E5D78] md:text-base">
               {t(
                 "لا يتطلب الأمر تفاصيل مكتملة فورًا؛ يمكنك إرسال ملخص الفكرة أو النظام الحالي وسنراجعه معك بوضوح.",
                 "You do not need finalized specs upfront. Share an idea brief or existing system context and we will review it directly."
@@ -96,12 +97,12 @@ export default function ContactPage() {
 
       <section className="section-space">
         <div className="container-codely grid gap-8 lg:grid-cols-[1.15fr_.85fr]">
-          <form onSubmit={submitEmail} className="rounded-xl border border-[#E2E2DC] bg-white p-6 md:p-8">
+          <form onSubmit={submitEmail} className="rounded-xl border border-[#E4EAF1] bg-white p-6 md:p-8">
             <div className="mb-7">
-              <h2 className="text-xl font-bold text-[#0B0F17] sm:text-2xl">
+              <h2 className="text-xl font-bold text-[#0E2346] sm:text-2xl">
                 {t("تفاصيل التواصل والمشروع", "Contact & project details")}
               </h2>
-              <p className="mt-1.5 text-sm text-[#525B6C]">
+              <p className="mt-1.5 text-sm text-[#4E5D78]">
                 {t(
                   "أدخل البيانات الأساسية لإرسال ملخص الطلب عبر واتساب أو البريد.",
                   "Fill in the essentials to send your project brief via WhatsApp or email."
@@ -157,7 +158,13 @@ export default function ContactPage() {
 
             <fieldset className="mt-7">
               <legend className="form-label mb-3">{t("نوع المشروع", "Project type")}</legend>
-              <div className="choice-grid">
+              <div className="md:hidden">
+                <ProjectScopeDropdown
+                  value={form.type}
+                  onChange={(next) => setForm({ ...form, type: next as ProjectScopeId })}
+                />
+              </div>
+              <div className="choice-grid hidden md:grid">
                 {PROJECT_SCOPE_OPTIONS.map((opt) => (
                   <button
                     type="button"
@@ -226,12 +233,12 @@ export default function ContactPage() {
           </form>
 
           <aside className="space-y-5">
-            <div className="rounded-xl border border-[#E2E2DC] bg-white p-6 md:p-7">
-              <div className="grid h-10 w-10 place-items-center rounded-lg border border-[#E2E2DC] bg-[#F7F7F4] text-[#0B0F17]">
+            <div className="rounded-xl border border-[#E4EAF1] bg-white p-6 md:p-7">
+              <div className="grid h-10 w-10 place-items-center rounded-lg border border-[#E4EAF1] bg-[#F6F8FB] text-[#0E2346]">
                 <Mail className="h-4 w-4" />
               </div>
-              <h2 className="mt-5 text-xl font-bold text-[#0B0F17]">{t("تواصل مباشر", "Direct contact")}</h2>
-              <p className="mt-2.5 text-sm leading-6 text-[#525B6C]">
+              <h2 className="mt-5 text-xl font-bold text-[#0E2346]">{t("تواصل مباشر", "Direct contact")}</h2>
+              <p className="mt-2.5 text-sm leading-6 text-[#4E5D78]">
                 {t(
                   "لو لديك ملفات، لقطات شاشة أو روابط، أرسلها مباشرة وسنبدأ منها.",
                   "If you already have files, screenshots, or links, send them directly."
@@ -239,7 +246,7 @@ export default function ContactPage() {
               </p>
               <a
                 href={`mailto:${COMPANY_INFO.email}`}
-                className="mt-5 block break-all text-base font-bold text-[#0B0F17] transition-colors hover:text-[#1D4ED8]"
+                className="mt-5 block break-all text-base font-bold text-[#0E2346] transition-colors hover:text-[#1D4ED8]"
                 dir="ltr"
               >
                 {COMPANY_INFO.email}
@@ -247,7 +254,7 @@ export default function ContactPage() {
               <button
                 type="button"
                 onClick={copyEmail}
-                className="focus-ring mt-3 inline-flex items-center gap-2 rounded-lg border border-[#D4D4CC] bg-[#F7F7F4] px-3.5 py-1.5 text-xs font-semibold text-[#0B0F17] transition-colors hover:bg-[#EFEFE9]"
+                className="focus-ring mt-3 inline-flex items-center gap-2 rounded-lg border border-[#D4DCE6] bg-[#F6F8FB] px-3.5 py-1.5 text-xs font-semibold text-[#0E2346] transition-colors hover:bg-[#EDF1F7]"
               >
                 {copied ? <Check className="h-3.5 w-3.5 text-emerald-700" /> : <Copy className="h-3.5 w-3.5" />}
                 {copied ? t("تم النسخ", "Copied") : t("نسخ البريد", "Copy email")}
@@ -256,10 +263,10 @@ export default function ContactPage() {
               {COMPANY_INFO.phoneDisplay && (
                 <a
                   href={`tel:${COMPANY_INFO.phoneDisplay.replace(/\s/g, "")}`}
-                  className="mt-5 flex items-center gap-3 rounded-lg border border-[#E2E2DC] bg-[#F7F7F4] p-3.5 text-sm font-semibold text-[#0B0F17] transition-colors hover:border-[#9CA3AF]"
+                  className="mt-5 flex items-center gap-3 rounded-lg border border-[#E4EAF1] bg-[#F6F8FB] p-3.5 text-sm font-semibold text-[#0E2346] transition-colors hover:border-[#9CA3AF]"
                   dir="ltr"
                 >
-                  <Phone className="h-4 w-4 text-[#525B6C]" />
+                  <Phone className="h-4 w-4 text-[#4E5D78]" />
                   {COMPANY_INFO.phoneDisplay}
                 </a>
               )}
@@ -276,8 +283,8 @@ export default function ContactPage() {
               )}
             </div>
 
-            <div className="rounded-xl border border-[#E2E2DC] bg-white p-6 md:p-7">
-              <div className="text-xs font-bold uppercase tracking-[0.14em] text-[#525B6C]">
+            <div className="rounded-xl border border-[#E4EAF1] bg-white p-6 md:p-7">
+              <div className="text-xs font-bold uppercase tracking-[0.14em] text-[#4E5D78]">
                 {t("يفيدنا أن تذكر", "Helpful context")}
               </div>
               <div className="mt-4 space-y-3">

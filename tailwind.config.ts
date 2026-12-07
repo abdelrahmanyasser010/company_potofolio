@@ -20,22 +20,19 @@ const config: Config = {
       },
       colors: {
         codely: {
-          ink: "#0B0F17",
+          ink: "#0E2346",
           surface: "#FFFFFF",
-          canvas: "#F7F7F4",
-          subtle: "#EFEFE9",
-          border: "#E2E2DC",
+          canvas: "#F6F8FB",
+          subtle: "#EEF2F7",
+          border: "#E2E8F0",
           accent: "#1D4ED8",
-          muted: "#57606F",
+          muted: "#4E5D78",
         },
       },
       fontFamily: {
         sans: ["var(--font-ibm)", "var(--font-inter)", "sans-serif"],
         cairo: ["var(--font-ibm)", "sans-serif"],
         inter: ["var(--font-inter)", "sans-serif"],
-      },
-      boxShadow: {
-        glow: "0 0 40px rgba(46, 220, 255, .14)",
       },
     },
   },

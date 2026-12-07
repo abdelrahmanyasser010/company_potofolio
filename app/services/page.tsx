@@ -1,153 +1,190 @@
 "use client";
 
 import Link from "next/link";
-import { Blocks, CheckCircle2, Layers3, RefreshCcw, ServerCog, Smartphone } from "lucide-react";
+import {
+  Building2,
+  CheckCircle2,
+  Globe,
+  GraduationCap,
+  ShoppingBag,
+  Smartphone,
+  Wrench,
+} from "lucide-react";
 import { useLanguage } from "@/lib/context/LanguageContext";
+import { useQuickContact } from "@/lib/context/QuickContactContext";
 import { SectionHeading } from "@/components/common/SectionHeading";
 import { DirectionalArrow } from "@/components/common/DirectionalArrow";
 
 export default function ServicesPage() {
   const { t } = useLanguage();
+  const { openModal } = useQuickContact();
 
   const tracks = [
     {
-      icon: Layers3,
-      title: t("منتج كامل من الفكرة إلى الإطلاق", "End-to-end product development"),
-      text: t(
-        "فريق واحد يمسك المنتج كاملًا: تحليل النطاق، تجربة الاستخدام، الواجهات، الـ Backend، الموبايل، الاختبار والتسليم.",
-        "One cohesive team owning discovery, UX, frontend, backend, mobile, integrations, QA, and handoff."
-      ),
-      bullets: [
-        t("MVP ومنتجات SaaS", "MVP & SaaS products"),
-        t("منصات ويب وتطبيقات موبايل", "Web platforms & mobile apps"),
-        t("تسليم على مراحل ومراجعات واضحة", "Milestone-based delivery"),
-      ],
-    },
-    {
-      icon: Blocks,
-      title: t("أنظمة الأعمال والتشغيل", "Business & operations systems"),
-      text: t(
-        "أنظمة مخصصة تدير التشغيل الحقيقي بدل الاعتماد على ملفات Excel وأدوات متفرقة.",
-        "Custom software built to run real operations instead of fragmented spreadsheets and disconnected tools."
-      ),
-      bullets: [
-        t("POS ومحاسبة ومخزون", "POS, accounting & inventory"),
-        t("ERP وأنظمة إدارة مخصصة", "ERP & custom management systems"),
-        t("Dashboards وتقارير وصلاحيات", "Dashboards, reports & permissions"),
-      ],
-    },
-    {
       icon: Smartphone,
-      title: t("تطبيقات العميل والميدان", "Customer & field applications"),
+      scope: "mobile",
+      title: t("تطوير تطبيقات الجوال (iOS & Android)", "Mobile App Development (iOS & Android)"),
       text: t(
-        "تطبيقات جوال لعملائك أو فرق الميدان مع الخرائط، الإشعارات، وسيناريوهات العمل الواقعية.",
-        "Mobile apps for customers and field teams with maps, notifications, offline support, and reliable workflows."
+        "نطوّر تطبيقات جوال سريعة وعملية بـ Flutter لكل من العملاء ومقدمي الخدمات، بدءاً من تصميم الواجهات حتى الرفع الكامل على Google Play وApp Store.",
+        "We design and build fast Flutter mobile apps for customers and service providers — from UI/UX wireframes through App Store and Google Play launch."
       ),
       bullets: [
-        "Flutter · Android · iOS",
-        t("تطبيقات متعددة الأدوار", "Multi-role apps"),
-        t("خرائط وتتبع وإشعارات", "Maps, tracking & notifications"),
+        t("تطبيقات الحجوزات والتوصيل والخدمات", "Booking, delivery & service apps"),
+        t("إشعارات فورية وتتبع على الخريطة", "Push notifications & live maps"),
+        t("نشر كامل على Apple App Store وGoogle Play", "Full App Store & Google Play publishing"),
       ],
     },
     {
-      icon: ServerCog,
-      title: t("Backend وAPIs والتكاملات", "Backend, APIs & integrations"),
+      icon: ShoppingBag,
+      scope: "store",
+      title: t("تصميم وبرمجة المتاجر الإلكترونية", "Custom E-Commerce Storefronts"),
       text: t(
-        "بنية خلفية منظمة وآمنة تربط المنتج بالدفع والشحن والرسائل والخرائط والأنظمة الخارجية.",
-        "Structured, secure backends connecting products to payments, logistics, messaging, maps, and external APIs."
+        "متاجر إلكترونية مصممة لزيادة المبيعات وتسهيل إتمام الطلب على الموبايل، مع لوحة إدارة للمنتجات والمخزون وربط مباشر مع بوابات الدفع والشحن.",
+        "Conversion-focused e-commerce platforms engineered for mobile shoppers with inventory control, shipping zones, and local payment integrations."
       ),
       bullets: [
-        "Laravel · Node.js · REST APIs",
-        t("صلاحيات وبيانات متعددة الأدوار", "RBAC & multi-role data"),
-        t("تكاملات وخدمات خارجية", "Third-party integrations"),
+        t("ربط بوابات الدفع الإلكتروني والشحن", "Payment & shipping gateway integration"),
+        t("إدارة المنتجات والطلبات والعروض", "Products, orders & coupon management"),
+        t("دعم كامل للعربية والإنجليزية", "Full Arabic & English support"),
       ],
     },
     {
-      icon: RefreshCcw,
-      title: t("تطوير أو إنقاذ مشروع قائم", "Existing product rescue & evolution"),
+      icon: Globe,
+      scope: "website",
+      title: t("مواقع الشركات والمنصات التعريفية", "Corporate & Business Websites"),
       text: t(
-        "نراجع المشروع القائم أولًا ونفصل بين ما يحتاج إصلاحًا مباشرًا وما يستحق إعادة هيكلة دون هدر وقت وميزانية.",
-        "We audit your existing codebase first and separate targeted reliability fixes from areas that genuinely need refactoring."
+        "مواقع احترافية سريعة تعبّر عن حجم شركتك وتعرض خدماتك وأعمالك بوضوح، وتساعدك في جذب عملاء وطلبات تواصل يومية.",
+        "Modern, fast corporate sites structured to build credibility, rank cleanly on Google, and turn visitors into inquiries."
       ),
       bullets: [
-        t("مراجعة بنية وكود", "Code & architecture review"),
-        t("إصلاح تدفقات وأخطاء", "Workflow & reliability fixes"),
-        t("تجهيز للربط أو الإطلاق", "API integration & launch readiness"),
+        t("تصميم متجاوب ومريح على الموبايل", "Mobile-first responsive layouts"),
+        t("سرعة تحميل عالية وتهيئة SEO", "Fast load speed & SEO structure"),
+        t("نماذج استشارة وتواصل فوري عبر واتساب", "Instant inquiry & WhatsApp flows"),
+      ],
+    },
+    {
+      icon: Building2,
+      scope: "pos-erp",
+      title: t("أنظمة إدارة الأعمال (ERP & POS)", "Business Systems (ERP & POS)"),
+      text: t(
+        "أنظمة مخصصة تغنيك عن العمل اليدوي وملفات الإكسل: نقاط بيع سحابية، مستودعات، حسابات، وفواتير إلكترونية معتمدة (ZATCA).",
+        "Tailored operational software replacing spreadsheets: cloud POS terminals, branch inventory, accounting, and ZATCA e-invoicing."
+      ),
+      bullets: [
+        t("نقاط بيع سحابية وعلى الأجهزة الذكية", "Cloud & handheld POS systems"),
+        t("فوترة إلكترونية ZATCA وضريبة VAT", "ZATCA e-invoicing & VAT compliance"),
+        t("إدارة الفروع والمخازن وصلاحيات الفريق", "Multi-branch stock & staff permissions"),
+      ],
+    },
+    {
+      icon: GraduationCap,
+      scope: "education",
+      title: t("المنصات التعليمية ومنصات الحجوزات", "Learning & Booking Platforms"),
+      text: t(
+        "منصات دورات وتدريب أونلاين أو أنظمة حجز مواعيد للعيادات والصالونات ومراكز الصيانة بتجربة بسيطة للعميل والإدارة.",
+        "Online academy portals, school dashboards, and service booking platforms tailored for educators, clinics, and service brands."
+      ),
+      bullets: [
+        t("إدارة الدورات والطلاب والشهادات", "Courses, students & certificates"),
+        t("حجوزات مواعيد وتنبيهات تلقائية", "Scheduling & automated reminders"),
+        t("لوحات تحكم منفصلة لكل دور", "Role-based portals for admins & users"),
+      ],
+    },
+    {
+      icon: Wrench,
+      scope: "existing",
+      title: t("تطوير وصيانة المشاريع القائمة", "Support & Product Modernization"),
+      text: t(
+        "نستلم مشروعك الحالي، نفحصه بهدوء، ونعالج مشاكل الأداء والأعطال أو نضيف المزايا الجديدة التي تحتاجها بدون إعادة البناء من الصفر.",
+        "We audit your existing app or website, fix performance and reliability bottlenecks, refresh the interface, and ship new milestones cleanly."
+      ),
+      bullets: [
+        t("إصلاح الأعطال وتحسين سرعة النظام", "Bug fixes & speed optimization"),
+        t("تحديث التصميم وتجربة المستخدم", "UI/UX modernization"),
+        t("دعم فني مستمر وخطط تطوير", "Ongoing support & feature roadmap"),
       ],
     },
   ];
 
   const domains = [
-    "POS",
-    "ERP",
-    "E-commerce",
-    "Logistics",
-    "Booking",
-    "Marketplaces",
-    "Admin Systems",
-    "Fintech flows",
-    "Reporting",
-    "Inventory",
+    t("التجارة الإلكترونية", "E-Commerce"),
+    t("نقاط البيع POS", "Cloud POS"),
+    t("أنظمة ERP والمحاسبة", "ERP & Accounting"),
+    t("الشحن واللوجستيات", "Logistics & Delivery"),
+    t("الحجوزات والصالونات", "Bookings & Salons"),
+    t("الصيانة والخدمات المنزلية", "Home & Field Services"),
+    t("التعليم والدورات", "Education & LMS"),
+    t("العقارات والتثمين", "Real Estate & Valuation"),
+    t("الاستشارات القانونية", "Legal Tech"),
+    t("الموارد البشرية والمصانع", "HR & Manufacturing"),
   ];
 
   return (
-    <div className="bg-[#F7F7F4]">
-      <section className="border-b border-[#E2E2DC] bg-white">
+    <div className="bg-[#F6F8FB]">
+      <section className="hero-wash border-b border-[#E4EAF1] bg-white">
         <div className="container-codely py-14 md:py-20">
           <div className="max-w-3xl">
             <div className="eyebrow">
               <span className="h-1.5 w-1.5 rounded-full bg-[#1D4ED8]" />
-              {t("القدرات ومسارات العمل", "Capabilities & engagement")}
+              {t("خدماتنا", "Our Services")}
             </div>
-            <h1 className="mt-4 text-balance text-3xl font-bold text-[#0B0F17] sm:text-4xl md:text-5xl">
+            <h1 className="mt-4 text-balance text-3xl font-bold text-[#0E2346] sm:text-4xl md:text-5xl">
               {t(
-                "نشكل الفريق والبنية البرمجية وفق احتياج مشروعك الحقيقي.",
-                "We structure the engineering team and architecture around your actual product requirements."
+                "حلول برمجية واضحة ومصممة لتشغيل ونمو أعمالك.",
+                "Clear software services designed to launch and grow your business."
               )}
             </h1>
-            <p className="mt-5 max-w-2xl text-sm leading-7 text-[#525B6C] md:text-base">
+            <p className="mt-5 max-w-2xl text-sm leading-7 text-[#334155] md:text-base">
               {t(
-                "يمكننا استلام تنفيذ المنتج بالكامل أو التعاون مع فريقك على طبقة محددة، مع نطاق مكتوب ومسؤولية واضحة في كل مرحلة.",
-                "We can own end-to-end delivery or collaborate on a specific layer — with written scope and clear accountability at every milestone."
+                "سواء كنت تبدأ بفكرة تطبيق جوال، متجر إلكتروني، موقع شركة، أو نظام ERP متكامل — نشتغل معك بخطة واضحة، مراحل تسليم محددة، وملكية كاملة للكود.",
+                "Whether you are launching a mobile app, online store, company website, or custom ERP system — we deliver in clear milestones with full source code ownership."
               )}
             </p>
           </div>
         </div>
       </section>
 
-      <section className="section-space border-b border-[#E2E2DC] bg-[#F7F7F4]">
+      <section className="section-space border-b border-[#E4EAF1] bg-[#F6F8FB]">
         <div className="container-codely">
           <SectionHeading
-            eyebrow={t("مسارات العمل", "Engagement tracks")}
-            title={t("ابدأ بالمشكلة التي تريد حلها، لا باسم التقنية.", "Start with the workflow problem, not the buzzword.")}
+            eyebrow={t("ماذا نقدم", "What we deliver")}
+            title={t("اختر الخدمة التي تناسب مشروعك الحالي.", "Choose the service track that fits your goal.")}
           />
 
           <div className="mt-10 grid gap-5 lg:grid-cols-2">
             {tracks.map((item, i) => (
               <article
                 key={item.title}
-                className={`rounded-xl border border-[#E2E2DC] bg-white p-6 md:p-7 ${
-                  i === 0 ? "lg:col-span-2" : ""
-                }`}
+                className="flex flex-col rounded-2xl border border-[#DCE5F0] bg-white p-6 shadow-[0_4px_16px_rgba(15,23,42,0.03)] md:p-7"
               >
                 <div className="flex items-start gap-4">
-                  <div className="grid h-10 w-10 shrink-0 place-items-center rounded-lg border border-[#E2E2DC] bg-[#F7F7F4] text-[#0B0F17]">
-                    <item.icon className="h-4 w-4" />
+                  <div className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-[#DCE5F0] bg-[#F6F8FB] text-[#1D4ED8]">
+                    <item.icon className="h-5 w-5" />
                   </div>
                   <div className="flex-1">
                     <div className="font-mono text-xs font-bold text-[#1D4ED8]">0{i + 1}</div>
-                    <h2 className="mt-1 text-lg font-bold text-[#0B0F17] md:text-xl">{item.title}</h2>
-                    <p className="mt-2 max-w-2xl text-sm leading-6 text-[#525B6C]">{item.text}</p>
+                    <h2 className="mt-1 text-lg font-bold text-[#0E2346] md:text-xl">{item.title}</h2>
+                    <p className="mt-2 text-sm leading-7 text-[#334155]">{item.text}</p>
                     <div className="mt-4 flex flex-wrap gap-2">
                       {item.bullets.map((x) => (
                         <span
                           key={x}
-                          className="inline-flex items-center gap-1.5 rounded-md border border-[#E2E2DC] bg-[#F7F7F4] px-2.5 py-1 text-[11px] font-medium text-[#374151]"
+                          className="inline-flex items-center gap-1.5 rounded-md border border-[#E4EAF1] bg-[#F8FAFC] px-2.5 py-1 text-[11px] font-semibold text-[#334155]"
                         >
                           <CheckCircle2 className="h-3.5 w-3.5 text-[#1D4ED8]" />
                           {x}
                         </span>
                       ))}
+                    </div>
+                    <div className="mt-5">
+                      <button
+                        type="button"
+                        onClick={() => openModal(item.scope)}
+                        className="focus-ring group inline-flex items-center gap-1.5 text-xs font-bold text-[#1D4ED8] hover:text-[#0E2346]"
+                      >
+                        <span>{t("اطلب استشارة مجانية لهذه الخدمة", "Request a free consultation")}</span>
+                        <DirectionalArrow className="h-3.5 w-3.5" />
+                      </button>
                     </div>
                   </div>
                 </div>
@@ -157,20 +194,20 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      <section className="section-space border-b border-[#E2E2DC] bg-white">
+      <section className="section-space border-b border-[#E4EAF1] bg-white">
         <div className="container-codely grid gap-10 lg:grid-cols-[.75fr_1.25fr]">
           <div>
             <div className="eyebrow">
               <span className="h-1.5 w-1.5 rounded-full bg-[#1D4ED8]" />
-              {t("القطاعات", "Domain experience")}
+              {t("القطاعات التي خدمناها", "Industries we serve")}
             </div>
-            <h2 className="mt-3 text-2xl font-bold text-[#0B0F17] sm:text-3xl">
-              {t("خبرة عملية في أنظمة تشغيل وبيانات حقيقية.", "Experience across real business operations.")}
+            <h2 className="mt-3 text-2xl font-bold text-[#0E2346] sm:text-3xl">
+              {t("خبرة عملية في أكثر من 10 قطاعات بالسوق العربي.", "Hands-on experience across 10+ regional sectors.")}
             </h2>
-            <p className="mt-4 text-sm leading-7 text-[#525B6C]">
+            <p className="mt-4 text-sm leading-7 text-[#334155]">
               {t(
-                "عملنا على منتجات المبيعات، المحاسبة، الشحن، الحجوزات، المخزون والتقارير — وهو ما يختصر وقت الفهم في أي مشروع جديد.",
-                "We have shipped systems across retail, accounting, logistics, booking, inventory, and reporting — accelerating discovery on every new build."
+                "عملنا على تطبيقات ومواقع وأنظمة في التجارة، الشحن، الحجوزات، العقارات، التعليم والمحاسبة — مما يختصر وقت الفهم ويسرّع إطلاق مشروعك.",
+                "Our team has launched real products across commerce, shipping, bookings, real estate, education, and accounting — accelerating discovery on every new build."
               )}
             </p>
           </div>
@@ -179,7 +216,7 @@ export default function ServicesPage() {
             {domains.map((x) => (
               <span
                 key={x}
-                className="rounded-lg border border-[#E2E2DC] bg-[#F7F7F4] px-4 py-2.5 text-xs font-bold text-[#0B0F17]"
+                className="rounded-xl border border-[#DCE5F0] bg-[#F6F8FB] px-4 py-2.5 text-xs font-bold text-[#0E2346]"
               >
                 {x}
               </span>
@@ -188,26 +225,26 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      <section className="section-space bg-[#F7F7F4]">
+      <section className="section-space bg-[#F6F8FB]">
         <div className="container-codely">
-          <div className="flex flex-col justify-between gap-6 rounded-2xl border border-[#1D2433] bg-[#0B0F17] p-8 text-white md:flex-row md:items-center md:p-12">
+          <div className="flex flex-col justify-between gap-6 rounded-2xl border border-[#1B355F] bg-[#0E2346] p-8 text-white md:flex-row md:items-center md:p-12">
             <div className="max-w-2xl">
-              <div className="text-[11px] font-bold uppercase tracking-[0.16em] text-slate-400">
-                {t("تريد تقييم مشروعك؟", "Need a scoping review?")}
+              <div className="text-[11px] font-bold uppercase tracking-[0.16em] text-slate-300">
+                {t("تريد تقييم مشروعك؟", "Ready to scope your project?")}
               </div>
               <h2 className="mt-3 text-2xl font-bold text-white sm:text-3xl">
                 {t(
-                  "شاركنا متطلباتك الحالية، ونحدد معك الخطوة الهندسية الأولى.",
-                  "Share your requirements, and we will define the first engineering milestone."
+                  "شاركنا فكرتك أو متطلباتك، ونرتب لك خطة وتكلفة تقديرية واضحة.",
+                  "Share your goals and we will outline a clear scope and timeline."
                 )}
               </h2>
             </div>
 
             <Link
               href="/contact"
-              className="focus-ring group inline-flex h-11 shrink-0 items-center gap-2 rounded-lg bg-white px-5 text-sm font-semibold text-[#0B0F17] transition-colors hover:bg-slate-200"
+              className="focus-ring group inline-flex h-11 shrink-0 items-center gap-2 rounded-lg bg-white px-5 text-sm font-semibold text-[#0E2346] transition-colors hover:bg-slate-200"
             >
-              <span>{t("ناقش مشروعك معنا", "Discuss your project")}</span>
+              <span>{t("احصل على استشارة مجانية", "Get a free consultation")}</span>
               <DirectionalArrow />
             </Link>
           </div>
