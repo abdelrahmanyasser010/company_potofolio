@@ -1,89 +1,102 @@
 "use client";
 
+import React from "react";
 import Link from "next/link";
-import { ExternalLink, MapPin, Smartphone } from "lucide-react";
-import { useLanguage } from "@/lib/context/LanguageContext";
+import { ArrowLeft, ArrowUpLeft, Globe, Smartphone } from "lucide-react";
 import type { PortfolioItem } from "@/lib/data/initialData";
+import { useLanguage } from "@/lib/context/LanguageContext";
 import { ProjectVisual } from "@/components/common/ProjectVisual";
-import { DirectionalArrow } from "@/components/common/DirectionalArrow";
 
-export function ProjectCard({ project }: { project: PortfolioItem }) {
-  const { t } = useLanguage();
+interface ProjectCardProps {
+  project: PortfolioItem;
+  index?: number;
+}
+
+export const ProjectCard: React.FC<ProjectCardProps> = ({ project, index }) => {
+  const { lang } = useLanguage();
+
   const categoryLabel =
-    project.category === "platform" || project.category === "web"
-      ? t("متاجر ومواقع", "Web & E-Commerce")
+    project.category === "mobile"
+      ? lang === "ar"
+        ? "تطبيق جوال"
+        : "Mobile App"
       : project.category === "business"
-        ? t("أنظمة أعمال ERP/POS", "Business System")
-        : t("تطبيق جوال", "Mobile App");
+        ? lang === "ar"
+          ? "نظام أعمال"
+          : "Business System"
+        : lang === "ar"
+          ? "موقع / متجر"
+          : "Web Platform";
 
-  const hasStores = Boolean(project.playStore || project.playStoreCaptain || project.appStore);
+  const platformBadge = (() => {
+    if (project.playStore && project.appStore) return "Google Play · App Store";
+    if (project.playStore) return "Google Play";
+    if (project.appStore) return "App Store";
+    if (project.website) {
+      try {
+        return new URL(project.website).hostname.replace("www.", "");
+      } catch {
+        return lang === "ar" ? "موقع مباشر" : "Live Site";
+      }
+    }
+    return lang === "ar" ? "إطلاق مكتمل" : "Production";
+  })();
 
   return (
-    <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-[#DCE5F0] bg-white shadow-[0_4px_16px_rgba(15,23,42,0.035)] transition-all duration-150 hover:border-[#B6C5D9] hover:shadow-[0_12px_28px_rgba(15,23,42,0.075)]">
-      <Link href={`/portfolio/${project.slug}`} className="focus-ring flex flex-1 flex-col">
-        <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-[#E6EBF2]">
-          <ProjectVisual project={project} compact />
-        </div>
+    <article className="group flex flex-col overflow-hidden rounded-[20px] border border-slate-200/90 bg-white transition hover:border-blue-200 hover:shadow-md">
+      <Link
+        href={`/portfolio/${project.slug}`}
+        className="relative block aspect-[16/10] overflow-hidden bg-[#F3F6FA]"
+      >
+        <ProjectVisual project={project} compact />
 
-        <div className="flex flex-1 flex-col p-4 md:p-5">
-          <div className="flex items-center justify-between gap-2 text-[11px] font-bold">
-            <span className="shrink-0 rounded-md bg-[#EFF6FF] px-2 py-0.5 text-[#1D4ED8]">
-              {categoryLabel}
-            </span>
-            {project.country_ar ? (
-              <span className="inline-flex items-center gap-1 truncate text-[#475569]">
-                <MapPin className="h-3 w-3 shrink-0 text-[#64748B]" />
-                {t(project.country_ar, project.country_en || "")}
-              </span>
-            ) : (
-              <span className="truncate text-[#475569]">{t(project.eyebrow_ar, project.eyebrow_en)}</span>
-            )}
-          </div>
+        {typeof index === "number" && (
+          <span className="absolute top-2.5 start-2.5 rounded-full bg-white/95 px-2.5 py-0.5 text-[10.5px] font-black text-[#0E2346] shadow-xs">
+            {String(index + 1).padStart(2, "0")}
+          </span>
+        )}
 
-          <h3 className="mt-2.5 text-base font-bold text-[#0E2346] transition-colors group-hover:text-[#1D4ED8] md:mt-3 md:text-lg">
-            {t(project.title_ar, project.title_en)}
-          </h3>
-
-          <p className="mt-1.5 line-clamp-2 text-xs leading-5 text-[#334155] md:mt-2 md:text-[13px] md:leading-6">
-            {t(project.summary_ar, project.summary_en)}
-          </p>
-
-          <div className="mt-3 flex flex-wrap gap-1.5 md:mt-4">
-            {project.technologies.slice(0, 3).map((tech, idx) => (
-              <span
-                key={tech}
-                className={`rounded-md border border-[#E4EAF1] bg-[#F8FAFC] px-2 py-0.5 text-[10px] font-medium text-[#334155] md:text-[11px] ${
-                  idx > 1 ? "hidden sm:inline-flex" : ""
-                }`}
-              >
-                {tech}
-              </span>
-            ))}
-          </div>
-
-          <div className="mt-auto flex items-center justify-between border-t border-[#EEF2F7] pt-3 text-xs font-bold md:pt-4">
-            <span className="inline-flex items-center gap-1.5 text-[#0E2346] group-hover:text-[#1D4ED8]">
-              <span>{t("تفاصيل المشروع", "Case study")}</span>
-              <DirectionalArrow className="h-3.5 w-3.5" />
-            </span>
-
-            <div className="flex items-center gap-2.5 text-[11px] font-semibold text-[#475569]">
-              {project.website && (
-                <span className="inline-flex items-center gap-1">
-                  <ExternalLink className="h-3 w-3" />
-                  {t("مباشر", "Live")}
-                </span>
-              )}
-              {hasStores && (
-                <span className="inline-flex items-center gap-1 text-[#0E2346]">
-                  <Smartphone className="h-3 w-3 text-[#1D4ED8]" />
-                  {t("على المتاجر", "On Stores")}
-                </span>
-              )}
-            </div>
-          </div>
-        </div>
+        <span
+          aria-hidden="true"
+          className="absolute top-2.5 end-2.5 inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#0E2346] text-white shadow-sm transition group-hover:bg-[#1D4ED8]"
+        >
+          <ArrowUpLeft className="h-4 w-4" />
+        </span>
       </Link>
+
+      <div className="flex flex-1 flex-col p-4">
+        <div className="flex items-center justify-between gap-2">
+          <h3 className="truncate text-[16px] font-black text-[#0E2346] transition group-hover:text-[#1D4ED8] sm:text-[17px]">
+            {lang === "ar" ? project.title_ar : project.title_en}
+          </h3>
+          <span className="shrink-0 rounded-md border border-slate-200 bg-slate-50 px-2 py-0.5 text-[10.5px] font-bold text-[#526074]">
+            {categoryLabel}
+          </span>
+        </div>
+
+        <p className="mt-1.5 line-clamp-2 flex-1 text-[12.5px] leading-[1.6] font-medium text-[#526074] sm:text-[13px]">
+          {lang === "ar" ? project.summary_ar : project.summary_en}
+        </p>
+
+        <div className="mt-3 flex items-center justify-between gap-2 border-t border-slate-100 pt-2.5">
+          <span className="inline-flex min-w-0 items-center gap-1.5 truncate text-[11px] font-bold text-[#64748B]">
+            {project.category === "mobile" ? (
+              <Smartphone className="h-3.5 w-3.5 shrink-0 text-[#1D4ED8]" />
+            ) : (
+              <Globe className="h-3.5 w-3.5 shrink-0 text-[#1D4ED8]" />
+            )}
+            <span className="truncate">{platformBadge}</span>
+          </span>
+
+          <Link
+            href={`/portfolio/${project.slug}`}
+            className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[#F1F5F9] px-3.5 py-1.5 text-[11.5px] font-extrabold text-[#0E2346] transition group-hover:bg-[#1D4ED8] group-hover:text-white"
+          >
+            <span>{lang === "ar" ? "التفاصيل" : "View"}</span>
+            <ArrowLeft className="h-3 w-3" />
+          </Link>
+        </div>
+      </div>
     </article>
   );
-}
+};

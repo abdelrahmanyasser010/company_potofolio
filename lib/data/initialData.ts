@@ -56,123 +56,123 @@ export interface PortfolioItem {
 
 export const INITIAL_SERVICES: ServiceItem[] = [
   {
-    "id": "web-platforms",
-    "title_ar": "منصات وتطبيقات الويب",
-    "title_en": "Web Platforms",
-    "description_ar": "تصميم وتطوير منصات سحابية ومواقع تفاعلية عالية الأداء، مصممة وفق أحدث المعايير البرمجية لضمان السرعة والتوسع المستقبلي.",
-    "description_en": "From company websites to SaaS products and operational platforms, we build clear experiences on scalable foundations.",
-    "icon": "web",
-    "deliverables_ar": [
-      "مواقع شركات",
-      "منصات SaaS",
-      "بوابات عملاء",
-      "تطبيقات ويب داخلية"
-    ],
-    "deliverables_en": [
-      "Company websites",
-      "SaaS platforms",
-      "Client portals",
-      "Internal web apps"
-    ]
-  },
-  {
     "id": "mobile-apps",
-    "title_ar": "تطبيقات الموبايل",
+    "title_ar": "تطبيقات الجوال",
     "title_en": "Mobile Apps",
-    "description_ar": "تطوير تطبيقات هواتف ذكية (iOS & Android) فائقة السلاسة، متصلة بنظام خلفي متين ومصممة لتوفير تجربة مستخدم استثنائية.",
-    "description_en": "Practical Flutter apps connected to robust backends and designed around real user workflows.",
+    "description_ar": "تطبيقات iOS و Android سريعة ومربوطة بالمتاجر والدفع.",
+    "description_en": "Fast iOS & Android apps ready for App Store and Google Play.",
     "icon": "mobile",
     "deliverables_ar": [
-      "Android و iOS",
-      "Flutter",
-      "Offline-first عند الحاجة",
-      "إشعارات وربط APIs"
+      "iOS & Android",
+      "تتبع فوري",
+      "دفع إلكتروني",
+      "رفع على المتاجر"
     ],
     "deliverables_en": [
-      "Android & iOS",
-      "Flutter",
-      "Offline-first when needed",
-      "Notifications & APIs"
+      "iOS & Android",
+      "Live Tracking",
+      "Payments",
+      "Store Launch"
     ]
   },
   {
-    "id": "dashboards",
-    "title_ar": "لوحات التحكم والتشغيل",
-    "title_en": "Dashboards & Operations",
-    "description_ar": "لوحات تشغيل وإدارة مركزية تمكنك من متابعة العمليات، الصلاحيات، الحسابات والتقارير عبر واجهات منظمة ودقيقة.",
-    "description_en": "Operational dashboards for orders, users, accounting, reports and permissions — built around workflows, not just tables.",
-    "icon": "dashboard",
+    "id": "ecommerce-stores",
+    "title_ar": "المتاجر الإلكترونية",
+    "title_en": "E-Commerce Stores",
+    "description_ar": "متاجر سريعة التحميل ومصممة لرفع المبيعات والتحويلات.",
+    "description_en": "High-speed online stores engineered to maximize sales conversions.",
+    "icon": "web",
     "deliverables_ar": [
-      "RBAC وصلاحيات",
-      "تقارير وفلاتر",
-      "إجراءات جماعية",
-      "حالات تحميل وخطأ واضحة"
+      "بوابات دفع",
+      "ربط الشحن",
+      "سلة سريعة",
+      "لوحة منتجات"
     ],
     "deliverables_en": [
-      "RBAC & permissions",
-      "Reports & filters",
-      "Bulk actions",
-      "Clear loading & error states"
+      "Payment Gateways",
+      "Shipping Sync",
+      "Fast Cart",
+      "Product Admin"
     ]
   },
   {
-    "id": "backend-apis",
-    "title_ar": "Backend و APIs",
-    "title_en": "Backend & APIs",
-    "description_ar": "هندسة وبناء برمجيات خلفية (APIs) متطورة وآمنة تربط التطبيقات والمنصات وتتكامل بسلاسة مع الأنظمة الخارجية.",
-    "description_en": "Structured, secure APIs that connect web and mobile products with permissions, data and external integrations.",
+    "id": "corporate-websites",
+    "title_ar": "مواقع الشركات",
+    "title_en": "Corporate Websites",
+    "description_ar": "مواقع رسمية تعكس قوة علامتك وتجلب عملاء عبر جوجل.",
+    "description_en": "Credible corporate sites built for brand trust and search visibility.",
     "icon": "backend",
     "deliverables_ar": [
-      "Laravel",
-      "REST APIs",
-      "Authentication",
-      "Queues & integrations"
+      "تصميم مخصص",
+      "جاهزية SEO",
+      "متجاوب 100%",
+      "نماذج تواصل"
     ],
     "deliverables_en": [
-      "Laravel",
-      "REST APIs",
-      "Authentication",
-      "Queues & integrations"
+      "Custom Design",
+      "SEO Ready",
+      "100% Responsive",
+      "Lead Capture"
     ]
   },
   {
     "id": "business-systems",
-    "title_ar": "أنظمة الأعمال المخصصة",
-    "title_en": "Custom Business Systems",
-    "description_ar": "أتمتة وحوكمة إجراءات العمل التشغيلية في نظام برمجي موحد يربط المبيعات والمخزون والعمليات الميدانية.",
-    "description_en": "We turn day-to-day operations into focused software for retail, logistics, education, services and internal teams.",
+    "title_ar": "أنظمة الأعمال والـ POS",
+    "title_en": "Business & POS Systems",
+    "description_ar": "أنظمة نقاط بيع، شحن، وحسابات لإدارة فريقك بدقة.",
+    "description_en": "Cloud POS, logistics, and operational dashboards for full control.",
     "icon": "systems",
     "deliverables_ar": [
-      "POS ومخزون",
-      "إدارة عمليات",
-      "أنظمة متعددة الأدوار",
-      "تقارير وطباعات"
+      "نقاط بيع",
+      "فوترة إلكترونية",
+      "صلاحيات فريق",
+      "تقارير فورية"
     ],
     "deliverables_en": [
-      "POS & inventory",
-      "Operations management",
-      "Multi-role systems",
-      "Reports & printing"
+      "Cloud POS",
+      "E-Invoicing",
+      "Role Permissions",
+      "Live Reports"
     ]
   },
   {
-    "id": "existing-products",
-    "title_ar": "تطوير وإنقاذ المشاريع القائمة",
-    "title_en": "Existing Product Rescue",
-    "description_ar": "فحص وتطوير البرمجيات القائمة، إعادة هيكلة البنية البرمجية، رفع مستويات الأمان والأداء، وتحسين تجربة الاستخدام.",
-    "description_en": "We review existing products, clean structure, fix defects, integrate APIs and improve UX without unnecessary rewrites.",
-    "icon": "rescue",
+    "id": "dashboards",
+    "title_ar": "المنصات التعليمية والـ LMS",
+    "title_en": "EdTech & LMS Platforms",
+    "description_ar": "منصات دورات واختبارات متكاملة بإدارة طلاب ومدربين.",
+    "description_en": "Interactive course and assessment portals built for scale.",
+    "icon": "dashboard",
     "deliverables_ar": [
-      "Code review",
-      "إصلاح المشاكل",
-      "Refactoring",
-      "Production hardening"
+      "إدارة طلاب",
+      "اختبارات ذكية",
+      "بث محمي",
+      "شهادات فورية"
     ],
     "deliverables_en": [
-      "Code review",
-      "Bug fixing",
-      "Refactoring",
-      "Production hardening"
+      "Student Hub",
+      "Smart Quizzes",
+      "Protected Media",
+      "Certificates"
+    ]
+  },
+  {
+    "id": "support-upgrade",
+    "title_ar": "تطوير ودعم مستمر",
+    "title_en": "Upgrade & Support",
+    "description_ar": "تحديث الأنظمة القائمة ورفع الأداء واستقرار السيرفرات.",
+    "description_en": "Modernize legacy products, boost speed, and ensure uptime.",
+    "icon": "rescue",
+    "deliverables_ar": [
+      "تحسين السرعة",
+      "إضافة مزايا",
+      "حماية ونسخ",
+      "دعم فني"
+    ],
+    "deliverables_en": [
+      "Speed Boost",
+      "New Features",
+      "Security & Backup",
+      "Tech Support"
     ]
   }
 ];
@@ -182,11 +182,11 @@ export const INITIAL_PORTFOLIO: PortfolioItem[] = [
     "slug": "tog-pos",
     "title_ar": "طوق السحابي (TOG)",
     "title_en": "TOG Cloud",
-    "eyebrow_ar": "نظام محاسبي سحابي ونقاط بيع",
-    "eyebrow_en": "Cloud Accounting & POS System",
+    "eyebrow_ar": "نظام نقاط بيع ومحاسبة سحابي",
+    "eyebrow_en": "Cloud POS & Accounting System",
     "category": "business",
-    "summary_ar": "نظام محاسبي سحابي متكامل للمؤسسات الصغيرة والمتوسطة، يجمع نقاط البيع وإدارة المنتجات والمخزون والمعاملات المالية والفوترة الإلكترونية والتقارير في تجربة واحدة يمكن الوصول إليها من الأجهزة الذكية.",
-    "summary_en": "An integrated cloud accounting system for small and medium businesses, combining point of sale, products, inventory, financial transactions, e-invoicing and reporting in one experience accessible across smart devices.",
+    "summary_ar": "نظام POS وفوترة إلكترونية متكامل للمطاعم والكافيهات والمتاجر في السعودية ومصر.",
+    "summary_en": "All-in-one cloud POS, inventory, and e-invoicing system for retail and hospitality.",
     "challenge_ar": "إدارة المبيعات والمخزون والفواتير والحسابات من أدوات منفصلة تخلق أخطاء وتكرارًا في العمل وتُصعّب على صاحب النشاط معرفة وضعه المالي والتشغيلي بسرعة، خصوصًا مع الحاجة إلى الفوترة الإلكترونية وضريبة القيمة المضافة والطباعة اليومية.",
     "challenge_en": "Running sales, inventory, invoices and accounting across separate tools creates duplicated work and makes it harder for business owners to understand their financial and operational position, especially when e-invoicing, VAT and day-to-day printing are part of the workflow.",
     "solution_ar": "تم بناء طوق كمنظومة موحدة تربط نقطة البيع بالمنتجات والمخزون والملخصات والتقارير والفواتير الإلكترونية والطباعة. الواجهة مصممة لتقليل خطوات التشغيل اليومية، مع وصول سحابي ودعم الأجهزة الذكية وخيارات دفع وباقات تناسب أحجام أعمال مختلفة.",
@@ -330,11 +330,11 @@ export const INITIAL_PORTFOLIO: PortfolioItem[] = [
     "slug": "hogga",
     "title_ar": "حُجّة (Hogga)",
     "title_en": "Hogga",
-    "eyebrow_ar": "تطبيق ومنصة الخدمات والاستشارات القانونية",
-    "eyebrow_en": "Legal Consultations & Case Management App — Oman",
+    "eyebrow_ar": "تطبيق استشارات قانونية ومحاماة",
+    "eyebrow_en": "Legal Consultation & Case App",
     "category": "mobile",
-    "summary_ar": "منصة تطبيقات جوال متكاملة في سلطنة عُمان لربط العملاء بالمحامين المعتمدين، وإدارة الاستشارات القانونية، الطلبات، المحادثات، والمكالمات الصوتية وتنظيم ملفات القضايا.",
-    "summary_en": "Dedicated legal-services mobile platform for the Omani market connecting clients with licensed lawyers for consultations, case requests, audio calls, and structured file tracking.",
+    "summary_ar": "تطبيق يربط العملاء بالمحامين لحجز الاستشارات ومتابعة مراحل القضايا خطوة بخطوة.",
+    "summary_en": "Mobile legal marketplace for instant lawyer consultations and step-by-step case tracking.",
     "challenge_ar": "تنظيم التواصل القانوني والمكالمات والملفات بين العميل والمحامي يتطلب خصوصية عالية وجدولة مواعيد دقيقة تحت إشراف المنصة.",
     "challenge_en": "Connecting clients and lawyers requires structured case intake, privacy-safe voice/chat flows, and administrative oversight.",
     "solution_ar": "تم بناء تطبيق Flutter متكامل يدعم حسابات العملاء وحسابات المحامين، مع شاشات استقبال المكالمات الواردة، متابعة الطلبات، وحفظ تاريخ الاستشارات.",
@@ -403,7 +403,7 @@ export const INITIAL_PORTFOLIO: PortfolioItem[] = [
         "src": "/projects/hogga/screen-3.png",
         "title_ar": "مراحل سير القضية",
         "title_en": "Step-by-Step Tracking",
-        "caption_ar": "تتبع حالة الطلب من الطلب الجديد حتى الاعتماد والاكتامل مع المستندات.",
+        "caption_ar": "تتبع حالة الطلب من الطلب الجديد حتى الاعتماد والاكتمال مع المستندات.",
         "caption_en": "Track every milestone from intake to resolution with uploaded docs."
       },
       {
@@ -419,11 +419,11 @@ export const INITIAL_PORTFOLIO: PortfolioItem[] = [
     "slug": "a2-store",
     "title_ar": "A² Store",
     "title_en": "A² Store",
-    "eyebrow_ar": "متجر أزياء رجالية ثنائي اللغة ولوحة تشغيل",
-    "eyebrow_en": "Bilingual Fashion Storefront & Ops Dashboard",
+    "eyebrow_ar": "متجر أزياء إلكتروني متكامل",
+    "eyebrow_en": "Modern Fashion E-Commerce Store",
     "category": "platform",
-    "summary_ar": "متجر إلكتروني متكامل لبيع الملابس والأزياء الرجالية، مبني بـ Next.js وPostgreSQL وPrisma، مع تسعير ديناميكي للشحن عبر 27 محافظة مصرية ومعالجة ذرية للمخزون والطلبات.",
-    "summary_en": "Full bilingual fashion e-commerce platform powered by Next.js, Prisma, and PostgreSQL, featuring atomic stock control, admin media library, and live shipping across all 27 Egyptian governorates.",
+    "summary_ar": "متجر ملابس متجاوب مع عرض تفاعلي للقطع وتجربة شراء وسلة دفع سريعة.",
+    "summary_en": "Fast-loading fashion storefront with smart sizing and seamless checkout.",
     "challenge_ar": "متاجر الملابس تحتاج تجربة تصفح سريعة تبرز تفاصيل القطع وتمنع أخطاء المخزون أثناء الطلبات المتزامنة مع إدارة مرنة لمناطق الشحن والخصومات.",
     "challenge_en": "Fashion storefronts require crisp mobile browsing paired with race-free inventory locking and flexible regional shipping calculations.",
     "solution_ar": "بنينا الواجهة بأسلوب editorial عصري ثنائي اللغة (عربي/إنجليزي) مع لوحة إدارة متكاملة للطلبات والمتغيرات والمكتبة الإعلامية وإعدادات الشحن.",
@@ -479,11 +479,11 @@ export const INITIAL_PORTFOLIO: PortfolioItem[] = [
     "slug": "bub-book-your-beauty",
     "title_ar": "BUB – Book Your Beauty",
     "title_en": "BUB – Book Your Beauty",
-    "eyebrow_ar": "منصة حجز صالونات وخدمات تجميل",
-    "eyebrow_en": "Beauty Services Booking Platform",
+    "eyebrow_ar": "منصة حجز صالونات وتجميل",
+    "eyebrow_en": "Salon & Beauty Booking App",
     "category": "mobile",
-    "summary_ar": "تطبيق ذكي لحجز صالونات التجميل وخدمات العناية الشخصية في عُمان، يجمع اكتشاف المراكز ومقارنة الخدمات والفلترة والحجز والمتابعة والدفع في تجربة واحدة، مع أدوات تشغيل لمقدمي الخدمات.",
-    "summary_en": "A beauty-services booking app for Oman that brings salon discovery, service comparison, filtering, booking, tracking and payment into one experience, alongside operating tools for service providers.",
+    "summary_ar": "تطبيق لحجز مواعيد الصالونات والعيادات التجميلية مع دفع إلكتروني وتقييمات.",
+    "summary_en": "Mobile app for instant salon appointments, specialist reviews, and digital booking.",
     "challenge_ar": "الوصول إلى مركز تجميل مناسب غالبًا يتطلب مكالمات ورسائل ومقارنة غير منظمة بين الأسعار والمواعيد والخدمات. وفي الجهة الأخرى يحتاج مقدم الخدمة إلى إدارة الموظفين والخدمات والحجوزات بطريقة واضحة بدون الاعتماد على متابعة يدوية متفرقة.",
     "challenge_en": "Finding the right beauty provider often means calls, messages and scattered comparisons across pricing, availability and services. Providers also need a clear way to manage staff, services and bookings without fragmented manual follow-up.",
     "solution_ar": "تم تصميم BUB كمنصة تربط العميل بالمركز من أول البحث والفلترة واختيار الخدمة والموعد، ثم إرسال طلب الحجز وانتظار موافقة المركز قبل الدفع. ويكمل ذلك جانب إداري لمقدمي الخدمات لإدارة الموظفين والخدمات والحجوزات من نفس المنظومة.",
@@ -582,11 +582,11 @@ export const INITIAL_PORTFOLIO: PortfolioItem[] = [
     "slug": "deliver-it",
     "title_ar": "Deliver It",
     "title_en": "Deliver It",
-    "eyebrow_ar": "منصة مؤسسية لإدارة الشحن والعمليات اللوجستية",
-    "eyebrow_en": "Enterprise Logistics & Parcel Delivery Operations Platform",
+    "eyebrow_ar": "إدارة الشحن والتوصيل",
+    "eyebrow_en": "Logistics & Parcel Operations",
     "category": "business",
-    "summary_ar": "منصة تشغيل متكاملة لشركات الشحن وإدارة توصيل الطرود B2B/B2C، تغطي دورة حياة الشحنة من طلبات الاستلام لدى التجار والاستلام بالباركود داخل المخزن، مرورًا بالتوزيع الميداني والتسليم الجزئي، وحتى التحصيلات المالية وتسويات التجار وعهد المناديب.",
-    "summary_en": "An enterprise B2B/B2C logistics operations platform that manages the shipment lifecycle from merchant pickup requests and warehouse barcode intake through field dispatch, partial delivery, COD reconciliation, merchant settlements and driver cash custody.",
+    "summary_ar": "لوحة تحكم لشركات الشحن تدير الطلبات، المناديب، التحصيل والتسوية المالية لحظيًا.",
+    "summary_en": "End-to-end logistics hub managing shipments, couriers, COD, and settlements.",
     "challenge_ar": "عمليات الشحن اليومية تجمع بين التجار والمخازن والمناديب والعملاء والمحاسبة، ومع تعدد حالات الشحنة تصبح الأخطاء التشغيلية والمالية أكثر احتمالًا، خصوصًا في التسليم الجزئي والمرتجعات والتحصيل النقدي واعتماد الحالات الميدانية. المطلوب كان نظامًا يجعل شركة الشحن صاحبة الحالة الرسمية ويجمع التشغيل والمحاسبة والصلاحيات في مسار واحد قابل للمراجعة.",
     "challenge_en": "Daily logistics operations span merchants, warehouses, couriers, recipients and accounting teams. With many shipment states, the risk of operational and financial errors grows around partial delivery, returns, cash collection and field updates. The platform needed to keep the logistics company as the authority over official statuses while connecting operations, accounting and permissions in one auditable workflow.",
     "solution_ar": "تم تصميم لوحة Deliver It كمركز قيادة تشغيلي يربط إدارة الشحنات بمركز العمليات، المندوبين، التجار، المحادثات، التقارير والمحاسبة. يدعم النظام محرك تسليم جزئي يقسم البوليصة عند استلام بعض العناصر ورفض أخرى، ونظام استلام بالباركود، وطباعة مجمعة للملصقات الحرارية وA4، وتسويات التجار وعهد المناديب وقيود مالية، مع RBAC لأدوار الإدارة والعمليات والمحاسبة والدعم.",
@@ -713,11 +713,11 @@ export const INITIAL_PORTFOLIO: PortfolioItem[] = [
     "slug": "muthamin",
     "title_ar": "مُثمّن (Muthamin)",
     "title_en": "Muthamin",
-    "eyebrow_ar": "تطبيق التقييم العقاري والفحص الفني",
-    "eyebrow_en": "Real Estate Appraisal & Inspection App",
+    "eyebrow_ar": "تطبيق تقييم عقاري معتمد",
+    "eyebrow_en": "Certified Real Estate Appraisal",
     "category": "mobile",
-    "summary_ar": "تطبيق متخصص لتقديم وإدارة طلبات التقييم والتثمين العقاري، يربط العملاء والبنوك والشركات بمقيّمين معتمدين مع رفع بيانات العقار ومتابعة إصدار تقارير التقييم.",
-    "summary_en": "Dedicated real-estate valuation platform connecting property owners and institutional clients with certified appraisers for structured inspection intake and valuation report delivery.",
+    "summary_ar": "تطبيق يربط العملاء بشركات التقييم العقاري لطلب المعاينات وإصدار التقارير.",
+    "summary_en": "App connecting property owners and banks with certified appraisers for live reports.",
     "challenge_ar": "طلبات التقييم العقاري تحتاج إدخال بيانات دقيقة لموقع العقار ومستنداته ومتابعة حالة المعاينة حتى صدور التقرير المعتمد.",
     "challenge_en": "Property valuation workflows need accurate asset intake, site inspection checklists, and transparent status updates through report delivery.",
     "solution_ar": "تطبيق Flutter احترافي بهوية كحلية رسمية يدعم رفع طلبات التثمين، متابعة خطوات الفحص، وحفظ التقارير في سجل موحد.",
@@ -801,11 +801,11 @@ export const INITIAL_PORTFOLIO: PortfolioItem[] = [
     "slug": "drralbayan",
     "title_ar": "درر البيان",
     "title_en": "Dorar Al Bayan",
-    "eyebrow_ar": "متجر إلكتروني لبيع اللحوم الطازجة",
-    "eyebrow_en": "Fresh Meat E-commerce Store",
+    "eyebrow_ar": "منصة رقمية ومحتوى تعليمي",
+    "eyebrow_en": "Digital Editorial & Academy Platform",
     "category": "platform",
-    "summary_ar": "منصة تجارة إلكترونية متخصصة في بيع وتوصيل اللحوم الطازجة، مصممة لتوفير تجربة تسوق سلسة من تصفح الأقسام واختيار التقطيعات المناسبة حتى إتمام الطلب ومتابعة التوصيل.",
-    "summary_en": "An e-commerce platform specialized in selling and delivering fresh meat, designed to provide a seamless shopping experience from browsing cuts to checkout and delivery tracking.",
+    "summary_ar": "موقع عربي متكامل لنشر المحتوى والأقسام المعرفية بتصميم سريع وصديق لمحركات البحث.",
+    "summary_en": "Structured Arabic publishing platform optimized for speed, clarity, and SEO.",
     "challenge_ar": "بيع اللحوم عبر الإنترنت يتطلب نظام طلب مرن يسمح للعملاء باختيار التقطيع والتغليف والوزن المناسب، بالإضافة إلى ضرورة بناء ثقة مع العميل من خلال واجهة احترافية ومريحة.",
     "challenge_en": "Selling meat online requires a flexible ordering system that allows customers to choose the cut, packaging, and weight, in addition to building trust through a professional and convenient interface.",
     "solution_ar": "تم بناء متجر متكامل بواجهة مستخدم سهلة لتصفح المنتجات المتنوعة، مع نظام سلة وإتمام طلب مبسط، وتضمين أقسام لضمان الجودة والأسئلة الشائعة لتسهيل قرار الشراء.",
@@ -885,11 +885,11 @@ export const INITIAL_PORTFOLIO: PortfolioItem[] = [
     "slug": "zone-services",
     "title_ar": "Zone",
     "title_en": "Zone",
-    "eyebrow_ar": "سوق خدمات وحجوزات متعددة المجالات",
-    "eyebrow_en": "Multi-category Services Marketplace",
+    "eyebrow_ar": "سوق خدمات وصيانة متكامل",
+    "eyebrow_en": "On-Demand Services Marketplace",
     "category": "mobile",
-    "summary_ar": "منصة رقمية تعمل كوسيط بين المستخدمين ومقدمي الخدمات، وتجمع خدمات مثل قاعات الأفراح ومراكز التجميل والصيانة وغيرها في مكان واحد لاكتشاف الخيارات والتواصل معها وحجزها بسهولة.",
-    "summary_en": "A digital marketplace connecting users with service providers across categories such as wedding venues, beauty centers, maintenance and everyday services, making discovery, contact and booking easier from one place.",
+    "summary_ar": "تطبيق مزدوج للعملاء والفنيين لإدارة الطلبات والتتبع والمستحقات في السوق الخليجي.",
+    "summary_en": "Dual client-provider mobile app for service booking, tracking, and dispatch.",
     "challenge_ar": "تعدد مقدمي الخدمات واختلاف طرق التواصل والحجز يجعل البحث عن خيار مناسب عملية تستغرق وقتًا، كما يحتاج مقدم الخدمة إلى طريقة موحدة لإدارة خدماته وحجوزاته ومواعيده بدل الاعتماد على أدوات منفصلة.",
     "challenge_en": "Scattered providers and inconsistent booking methods make service discovery time-consuming. Providers also need one place to manage their services, bookings and schedules instead of relying on disconnected tools.",
     "solution_ar": "تم بناء Zone كطبقة وسيطة منظمة بين الطرفين: المستخدم يستكشف الخدمات ويحجز ويتابع حالته، بينما يحصل مقدم الخدمة على لوحة تحكم لإدارة الخدمات والجداول والمواعيد والحجوزات والتواصل من داخل نفس المنصة.",
@@ -957,67 +957,14 @@ export const INITIAL_PORTFOLIO: PortfolioItem[] = [
     "appStore": "https://apps.apple.com/sa/app/zone-app/id6782894071"
   },
   {
-    "slug": "aksaty",
-    "title_ar": "أقساطي (Aksaty SaaS)",
-    "title_en": "Aksaty ERP",
-    "eyebrow_ar": "منصة سحابية متكاملة لإدارة المبيعات بالتقسيط",
-    "eyebrow_en": "Multi-Tenant Installment Sales SaaS Platform",
-    "category": "business",
-    "summary_ar": "نظام SaaS متعدد المستأجرين مبني بـ Angular 21 وNode.js/Prisma وSQL Server لإدارة المبيعات بالتقسيط: العملاء، المخزون، جداول الأقساط، التحصيلات، المصروفات، والتدفقات النقدية.",
-    "summary_en": "Production-grade multi-tenant installment sales ERP combining an Angular 21 + PrimeNG RTL frontend with a Node.js + Prisma + SQL Server backend covering customers, schedules, collections, and cash flow.",
-    "challenge_ar": "شركات البيع بالتقسيط تحتاج حسابات دقيقة لجداول الأقساط وتواريخ الاستحقاق والتأخيرات وكشوف العملاء والتقارير النقدية بدون أخطاء أو تداخل حسابات الفروع.",
-    "challenge_en": "Installment merchants require multi-tenant ledger safety for staggered payment schedules, overdue tracking, expenses, and branch cash-flow visibility.",
-    "solution_ar": "هندسة نظام متكامل يفصل قاعدة بيانات/بيئة كل مستأجر مع واجهة عربية متجاوبة، مع حساب تلقائي لجدولة الأقساط، سجل التحصيل، وإغلاق المصروفات.",
-    "solution_en": "Engineered a full Arabic/RTL SaaS platform featuring automated installment schedule calculation, collection logs, expense tracking, and financial reporting.",
-    "highlights_ar": [
-      "نظام متعدد الشركات والمستأجرين (Multi-Tenant)",
-      "جدولة تلقائية للأقساط ومتابعة الاستحقاقات",
-      "إدارة العملاء والمنتجات والمصروفات والنقدية",
-      "واجهة عربية بالكامل بـ Angular 21 + PrimeNG"
-    ],
-    "highlights_en": [
-      "Multi-tenant isolation for merchants & branches",
-      "Automated installment schedules & overdue alerts",
-      "Customer ledger, collections & expense cash flow",
-      "Angular 21 + Node.js + Prisma + SQL Server"
-    ],
-    "technologies": [
-      "Angular 21",
-      "PrimeNG",
-      "Node.js",
-      "TypeScript",
-      "Prisma",
-      "SQL Server"
-    ],
-    "accent": "indigo",
-    "visual": "erp",
-    "frameTone": "light",
-    "country_ar": "مصر والخليج",
-    "country_en": "Egypt & Gulf",
-    "brandColor": "#0E2346",
-    "uiModules_ar": [
-      "جداول الأقساط والاستحقاق",
-      "تحصيلات النقدية اليومية",
-      "ملفات العملاء والضامنين",
-      "تقارير المبيعات والأرباح"
-    ],
-    "uiModules_en": [
-      "Installment Schedules",
-      "Daily Cash Collections",
-      "Customer Ledgers",
-      "Profitability Reports"
-    ],
-    "coverImage": "/projects/aksaty/cover.png"
-  },
-  {
     "slug": "my-fanni",
     "title_ar": "ماي فني",
     "title_en": "My Fanni",
-    "eyebrow_ar": "منصة حجز خدمات صيانة وفنيين",
-    "eyebrow_en": "Maintenance & Technician Booking Platform",
+    "eyebrow_ar": "تطبيق طلب فنيين وصيانة",
+    "eyebrow_en": "Verified Home Technicians App",
     "category": "mobile",
-    "summary_ar": "منصة تساعد المستخدم على الوصول إلى فنيين لخدمات الصيانة المختلفة، مع حجز الموعد المناسب، متابعة الخدمة، الاطلاع على التقييمات، والتحقق من بيانات الفنيين لتقديم تجربة أكثر ثقة وتنظيمًا.",
-    "summary_en": "A maintenance-services platform that helps users reach technicians, book suitable appointments, track service progress, review ratings and rely on verified technician information for a more organized and trusted experience.",
+    "summary_ar": "تطبيق iOS يسهل طلب فنيي الصيانة المنزلية مع تسعير مسبق وضمان الخدمة.",
+    "summary_en": "iOS home maintenance app matching homeowners with verified skilled technicians.",
     "challenge_ar": "طلب خدمات الصيانة غالبًا يبدأ بمشكلة ثقة: من الفني المناسب؟ هل سيصل في الموعد؟ وما مستوى جودة عمله؟ كما أن الاعتماد على المكالمات فقط يجعل الحجز والمتابعة والتقييم غير منظمين.",
     "challenge_en": "Home maintenance starts with a trust problem: finding the right technician, knowing when they will arrive and judging service quality. Phone-only coordination also makes booking, tracking and feedback fragmented.",
     "solution_ar": "ماي فني يجمع رحلة الخدمة في تطبيق واحد: اختيار نوع الصيانة، تحديد الموعد، التعامل مع فنيين موثقين، متابعة الفني والخدمة، ثم الاستفادة من التقييمات والمراجعات. ويضيف النظام عناصر ثقة مثل الكفالة وخيارات الدفع الآمنة وخدمة العملاء.",
@@ -1087,11 +1034,11 @@ export const INITIAL_PORTFOLIO: PortfolioItem[] = [
     "slug": "dion-derma",
     "title_ar": "ديون ديرما",
     "title_en": "Dion Derma",
-    "eyebrow_ar": "متجر إلكتروني متقدم لمستحضرات التجميل والعناية بالبشرة",
-    "eyebrow_en": "Advanced Cosmetics & Skincare Platform",
+    "eyebrow_ar": "متجر مستحضرات تجميل وعناية",
+    "eyebrow_en": "Skincare E-Commerce Store",
     "category": "platform",
-    "summary_ar": "منصة تجارة إلكترونية متطورة لمنتجات التجميل والعناية بالبشرة، تجمع بين الموثوقية السريرية وتجربة التسوق الفاخرة مع سرعة استجابة فائقة وتحديث لحظي لسلة الشراء.",
-    "summary_en": "A cutting-edge skincare and cosmetics e-commerce platform combining clinical trust with luxury UX, real-time cart interactions, and swift checkout.",
+    "summary_ar": "متجر إلكتروني ثنائي اللغة لمنتجات العناية بالبشرة مع سلة وتصنيفات ذكية.",
+    "summary_en": "Bilingual skincare e-commerce storefront with fast filtering and checkout.",
     "challenge_ar": "كان التحدي يتمثل في إنشاء واجهة متجر رقمية تعكس كلاً من الموثوقية السريرية والجمال الفاخر، مع التعامل مع سمات المنتجات المعقدة (نوع البشرة، المكونات، الاستخدام) وتوفير تجربة تصفح سريعة كالبرق عبر جميع الأجهزة خصوصاً الهواتف المحمولة.",
     "challenge_en": "The challenge was to create a digital storefront reflecting clinical trustworthiness and luxury aesthetics, handling complex product attributes (skin type, active ingredients, regimens) with lightning-fast mobile responsiveness.",
     "solution_ar": "باستخدام Laravel و Next.js و Blade، قمنا ببناء محرك تجارة إلكترونية محسّن للغاية، مع دمج تقنية Ajax لتصفية المنتجات وتحديثات سلة التسوق في الوقت الفعلي لضمان تفاعل خالي من التأخير، ولوحة تحكم مخصصة لفريق ديون ديرما لإدارة المخزون والطلبات آلياً.",
@@ -1161,11 +1108,11 @@ export const INITIAL_PORTFOLIO: PortfolioItem[] = [
     "slug": "medskai",
     "title_ar": "MedSkAi",
     "title_en": "MedSkAi",
-    "eyebrow_ar": "منصة تعليمية ومجتمع مهني للعلوم الطبية والصحية التطبيقية",
-    "eyebrow_en": "Digital Learning & Career Platform for Applied Medical & Health Sciences",
+    "eyebrow_ar": "منصة تعليم وتدريب طبي",
+    "eyebrow_en": "Medical EdTech Mobile App",
     "category": "mobile",
-    "summary_ar": "منصة رقمية مخصصة لطلاب وخريجي وممارسي العلوم الطبية والصحية التطبيقية في مصر والشرق الأوسط، تجمع بين الدورات التدريبية التخصصية، مجتمعات التخصص المباشرة، شهادات الكفاءة الموثقة، وفرص التوظيف والتدريب العملي.",
-    "summary_en": "A digital learning and career platform built specifically for Applied Medical and Health Sciences students, graduates, and professionals in Egypt and the MENA region, integrating specialized courses, specialty communities, verified certificates, and career opportunities.",
+    "summary_ar": "تطبيق اختبارات ومحتوى تعليمي للأطباء والطلاب بمتابعة فورية لمستوى التقدم.",
+    "summary_en": "Mobile medical learning app featuring structured modules and diagnostic quizzes.",
     "challenge_ar": "تنشأ في مجال العلوم الطبية التطبيقية فجوة بين الدراسة النظرية والتطبيق الكلينيكي والميداني في المستشفيات والمعامل. ويواجه الطلاب والممارسون صعوبة في الوصول لمحتوى عملي متخصص، الحصول على شهادات مرتبطة بتقييمات حقيقية، وبناء ملف شخصي يبرز كفاءاتهم لدى المؤسسات الطبية وسوق العمل.",
     "challenge_en": "Applied medical and health science professionals face a gap between academic theory and practical clinical/laboratory practice. Students and practitioners struggle to find structured continuing education, earn performance-tied certificates, and showcase verified skills to healthcare employers.",
     "solution_ar": "تم تطوير تطبيق MedSkAi لتوفير بيئة تعليمية هاتفية متكاملة تشمل دورات تخصصية يقدمها خبراء وممارسون في 12+ تخصصاً طبياً (مثل الأشعة، التخدير والرعاية المركزة، المختبرات، الأجهزة الطبية)، مع تقييمات واختبارات قياس الكفاءة، وشهادات موثقة، ومجتمعات لمناقشة الحالات الكلينيكية، ومحرك وظائف وتدريب يعتمد عليه أكثر من 1,200 طالب وخريج عبر 17+ جامعة.",
@@ -1244,11 +1191,11 @@ export const INITIAL_PORTFOLIO: PortfolioItem[] = [
     "slug": "gear",
     "title_ar": "Gear",
     "title_en": "Gear",
-    "eyebrow_ar": "منصة نقل وطلب رحلات متعددة الخدمات",
-    "eyebrow_en": "Multi-service Transportation Platform",
+    "eyebrow_ar": "سوق إلكتروني لخدمات السيارات",
+    "eyebrow_en": "Auto Services Marketplace App",
     "category": "mobile",
-    "summary_ar": "منصة نقل تجمع تطبيق الراكب وتطبيق الكابتن في تجربة واحدة، وتغطي الحجز الفوري، الرحلات داخل المدينة وخارجها، التأجير بالساعة، التوصيل، متابعة الرحلة، الأرباح والمحفظة والتقييمات.",
-    "summary_en": "A transportation platform combining the rider app and the captain app in one experience, covering instant booking, in-city and outstation trips, hourly rental, delivery, trip tracking, earnings, wallet flows and ratings.",
+    "summary_ar": "تطبيق يربط أصحاب السيارات بمراكز الصيانة والونش وقطع الغيار بسرعة.",
+    "summary_en": "Mobile app connecting drivers with workshops, roadside rescue, and spare parts.",
     "challenge_ar": "تطبيقات النقل لا تعتمد فقط على الخريطة؛ بل على تدفق متكامل يربط البحث عن الرحلة، التسعير، اختيار نوع الخدمة، إدارة الطلبات، سجل الرحلات، المحفظة، التقييمات وتجربة السائق والراكب بشكل متناسق وسهل الاستخدام.",
     "challenge_en": "Mobility products are not just about maps. They depend on a coherent flow connecting trip search, pricing, service types, order handling, trip history, wallet flows, ratings and a smooth experience for both riders and captains.",
     "solution_ar": "تم تقديم Gear كمنظومة تشغيل واضحة: تطبيق للراكب يركز على سهولة الحجز واختيار الخدمة والتسعير الشفاف ومتابعة المسار، وتطبيق للكابتن يركز على استقبال الطلبات وإدارة الرحلات والأرباح والمحفظة والحساب الشخصي، مع دعم أنواع متعددة من الرحلات والخدمات.",
@@ -1326,11 +1273,11 @@ export const INITIAL_PORTFOLIO: PortfolioItem[] = [
     "slug": "fix365-kuwait",
     "title_ar": "FIX 365 الكويت",
     "title_en": "FIX 365 Kuwait",
-    "eyebrow_ar": "منصة حجز خدمات صيانة الأجهزة المنزلية 24 ساعة",
-    "eyebrow_en": "24/7 Home Appliance Maintenance Platform — Kuwait",
+    "eyebrow_ar": "موقع شركة صيانة بالكويت",
+    "eyebrow_en": "24/7 Kuwait Appliance Repair Site",
     "category": "web",
-    "summary_ar": "منصة خدمات سريعة لطلب فنيي تصليح وصيانة الغسالات والتكييفات والطباخات والثلاجات في جميع مناطق الكويت مع تواصل فوري عبر الهاتف وواتساب.",
-    "summary_en": "Conversion-ready maintenance landing portal for booking certified appliance repair technicians across all Kuwait governorates with instant hotline and WhatsApp dispatch.",
+    "summary_ar": "موقع تعريفي وخدمي سريع يرفع طلبات الصيانة الفورية عبر الهاتف والواتساب.",
+    "summary_en": "High-converting Kuwait service website engineered for instant booking leads.",
     "challenge_ar": "عميل الصيانة المنزلية يبحث عن استجابة فورية من الهاتف مع وضوح التغطية الجغرافية والكفالة في أقل عدد نقرات.",
     "challenge_en": "Homeowners dealing with appliance breakdowns need 1-tap call/WhatsApp dispatch and immediate coverage reassurance on mobile.",
     "solution_ar": "بنينا صفحة هبوط خفيفة فائقة السرعة متوافقة مع الجوال ومهيأة لمحركات البحث المحلية في الكويت مع مسارات طلب خدمة سريعة.",
@@ -1362,66 +1309,14 @@ export const INITIAL_PORTFOLIO: PortfolioItem[] = [
     "coverImage": "/projects/fix365-kuwait/cover.png"
   },
   {
-    "slug": "jahez-erp",
-    "title_ar": "نظام ERP جاهز",
-    "title_en": "Jahez ERP System",
-    "eyebrow_ar": "نظام تخطيط موارد المؤسسات لقطاعات التجزئة والخدمات",
-    "eyebrow_en": "Enterprise ERP & POS Accounting System",
-    "category": "business",
-    "summary_ar": "نظام محاسبي وإداري متكامل للشركات والمؤسسات يدعم الفواتير الإلكترونية المعتمدة، إدارة المستودعات، نقاط البيع السحابية، والتقارير المالية والضريبية بدقة متناهية.",
-    "summary_en": "A robust enterprise ERP system powering multi-branch accounting, Zatca electronic invoicing, warehouse management, and real-time financial reporting.",
-    "challenge_ar": "بناء نظام محاسبي سحابي فائق الاستقرار يدعم الفواتير الإلكترونية المعتمدة ومتعدد الفروع والشركات بذكاء، مع ضمان حماية استثنائية وسلامة للبيانات والعمليات المالية الضخمة.",
-    "challenge_en": "Architecting a multi-tenant cloud ERP handling accredited e-invoicing, distributed branch synchronization, and large-scale transactional integrity without failure.",
-    "solution_ar": "صممنا قاعدة بيانات متقدمة تدعم التراجع الآمن عن المعاملات وحواجز تحقق صارمة، مع نظام POS للويب تم بناؤه لتنفيذ عمليات الدفع السريع الكثيفة وتتبع المخزون اللحظي وإصدار الإقرارات الضريبية بضغطة زر.",
-    "solution_en": "Engineered high-throughput ACID database architecture with fail-safe rollback mechanisms, rapid web POS engine, automated tax reporting, and live multi-warehouse sync.",
-    "highlights_ar": [
-      "دعم كامل للفاتورة الإلكترونية والربط المعتمد",
-      "إدارة متعددة الفروع والشركات والمستودعات",
-      "نقاط بيع سحابية POS فائقة السرعة",
-      "تقارير مالية وتحليلات أرباح تفاعلية لحظية"
-    ],
-    "highlights_en": [
-      "Accredited compliant e-invoicing integration",
-      "Multi-branch, multi-company & warehouse management",
-      "High-speed cloud POS terminals",
-      "Real-time dynamic financial analytics & P&L reports"
-    ],
-    "technologies": [
-      "Node.js",
-      "PostgreSQL",
-      "React",
-      "Next.js",
-      "Docker",
-      "Tailwind CSS"
-    ],
-    "accent": "violet",
-    "visual": "pos",
-    "frameTone": "light",
-    "country_ar": "مصر والخليج",
-    "country_en": "Egypt & Gulf",
-    "uiModules_ar": [
-      "نقاط البيع السحابية POS",
-      "إدارة المستودعات",
-      "الفواتير الإلكترونية",
-      "تقارير الأرباح والضرائب"
-    ],
-    "uiModules_en": [
-      "Cloud POS terminals",
-      "Warehouse stock control",
-      "E-invoicing compliance",
-      "Live P&L & tax reports"
-    ],
-    "coverImage": "/projects/jahez-erp/cover.png"
-  },
-  {
     "slug": "zdraft",
     "title_ar": "Z DRAFT",
     "title_en": "Z DRAFT",
-    "eyebrow_ar": "منصة ذكية للعقود القانونية",
-    "eyebrow_en": "Smart Legal Contracts Platform",
+    "eyebrow_ar": "منصة صياغة العقود الذكية",
+    "eyebrow_en": "Smart Legal Contract Drafting",
     "category": "platform",
-    "summary_ar": "منصة ذكية متخصصة في إعداد وصياغة العقود القانونية الذكية ومراجعة العقود القائمة. تتيح للمستخدمين صياغة عقودهم بأنفسهم بخطوات سهلة، أو طلب إعدادها ومراجعتها بواسطة محامين مختصين، مع لوحة تحكم متكاملة لإدارة الطلبات والمدفوعات.",
-    "summary_en": "A specialized smart platform for drafting legal contracts and reviewing existing ones. It allows users to draft their own contracts through easy steps, or request preparation and review by specialized lawyers, featuring a comprehensive dashboard for request and payment management.",
+    "summary_ar": "منصة ويب ذكية لبناء ومراجعة العقود التجارية والقانونية بخطوات موجهة.",
+    "summary_en": "Guided legal-tech platform automating compliant Arabic and bilingual contract drafting.",
     "challenge_ar": "صياغة العقود القانونية الموثوقة تتطلب دقة وتكلفة عالية وتستغرق وقتاً طويلاً. الحاجة لمنصة تبسط هذه العملية وتوفر قوالب معتمدة أو وصولاً سريعاً لمحامين بتجربة رقمية سهلة.",
     "challenge_en": "Drafting reliable legal contracts requires high precision, cost, and time. There is a need for a platform that simplifies this process, providing certified templates and quick access to lawyers through an easy digital experience.",
     "solution_ar": "تم تطوير Z DRAFT لتوفير نماذج عقود ذكية (مثل عقود الإيجار والبيع) مع معالج إلكتروني يسهل تعبئتها واعتمادها، بالإضافة لنظام لطلب التدقيق القانوني وإدارة حساب العميل بشكل رقمي بالكامل.",
@@ -1501,11 +1396,11 @@ export const INITIAL_PORTFOLIO: PortfolioItem[] = [
     "slug": "edubridge",
     "title_ar": "EduBridge",
     "title_en": "EduBridge",
-    "eyebrow_ar": "نظام إدارة المدارس المتكامل",
-    "eyebrow_en": "Integrated School Management System",
+    "eyebrow_ar": "نظام إدارة تعليمي متكامل",
+    "eyebrow_en": "Academic & Grading LMS",
     "category": "business",
-    "summary_ar": "نظام سحابي متكامل لإدارة المدارس والعمليات التعليمية، يربط بين الإدارة، المعلمين، الطلاب، وأولياء الأمور في بيئة رقمية موحدة لتبسيط المهام اليومية ومتابعة الأداء التعليمي.",
-    "summary_en": "An integrated cloud-based school management system that connects administration, teachers, students, and parents in a unified digital environment to streamline daily operations and track educational performance.",
+    "summary_ar": "لوحة تحكم لإدارة الطلاب، الدرجات، الحضور، والتقارير الأكاديمية بوضوح.",
+    "summary_en": "Comprehensive academic dashboard managing students, grading, and attendance.",
     "challenge_ar": "تعدد الأنظمة وتشتت البيانات بين الإدارة المدرسية وشؤون الطلاب والمعلمين والمالية يؤدي إلى إهدار الوقت وصعوبة اتخاذ القرارات. المدارس بحاجة لنظام مركزي يربط كافة الأطراف بفعالية.",
     "challenge_en": "Scattered data across school administration, student affairs, teachers, and finance leads to wasted time and poor decision-making. Schools need a centralized system that effectively connects all parties.",
     "solution_ar": "تم تطوير EduBridge ليكون لوحة تحكم وتشغيل متكاملة للمدارس، تشمل إدارة الفصول، الطلاب، الحضور، الدرجات، والمصروفات، مع واجهات مخصصة تضمن سهولة الوصول للمعلومات لكل دور من أدوار النظام.",
@@ -1618,11 +1513,11 @@ export const INITIAL_PORTFOLIO: PortfolioItem[] = [
     "slug": "hiring-cnc",
     "title_ar": "CNC Hirex",
     "title_en": "CNC Hirex",
-    "eyebrow_ar": "منصة توظيف فنيي ومبرمجي ماكينات CNC",
-    "eyebrow_en": "Industrial CNC Talent & Factory Hiring Platform",
+    "eyebrow_ar": "منصة توظيف صناعي متخصصة",
+    "eyebrow_en": "Industrial CNC Recruitment Portal",
     "category": "platform",
-    "summary_ar": "منظومة توظيف صناعية تربط فنيي ومبرمجي ماكينات CNC (فرايز، مخارط، 5 محاور، Mastercam & Fanuc) بكبرى المصانع والورش الإنتاجية في المناطق الصناعية بمصر.",
-    "summary_en": "Specialized industrial recruitment platform connecting verified CNC machinists, CAD/CAM programmers, and multi-axis operators with factories across major industrial zones in Egypt.",
+    "summary_ar": "بوابة ربط فنيي ومبرمجي CNC بالمصانع مع ملفات خبرة وفحص فني منظم.",
+    "summary_en": "Specialized industrial hiring platform linking CNC technicians with factories.",
     "challenge_ar": "قطاع التصنيع والورش يفتقد منصة تقنية تفهم فروق الكنترولات الهندسية (Fanuc, Siemens, G-code) وتسمح بتصنيف الكفاءات قبل المقابلة.",
     "challenge_en": "Industrial hiring lacks structured filtering for controller families (Fanuc, Siemens, Mastercam) and verifiable pre-interview technical screening.",
     "solution_ar": "تم تصميم المنصة مع قاعدة كفاءات قابلة للفلترة حسب نوع الماكينة والمنطقة الصناعية (العاشر من رمضان، 6 أكتوبر، برج العرب) بجانب لوحة إعلان وظائف المصانع.",
@@ -1657,11 +1552,11 @@ export const INITIAL_PORTFOLIO: PortfolioItem[] = [
     "slug": "innobridge",
     "title_ar": "إينوبريدج (Innobridge)",
     "title_en": "Innobridge",
-    "eyebrow_ar": "الاستشارات الاستراتيجية العالمية والتحول الرقمي",
-    "eyebrow_en": "Strategic Consulting & Digital Transformation",
+    "eyebrow_ar": "موقع شركة استشارات تقنية",
+    "eyebrow_en": "Tech Consultancy Corporate Site",
     "category": "platform",
-    "summary_ar": "منصة استشارية مؤسسية عالمية تجمع الخدمات الاستراتيجية وقصص النجاح الدولية للشركة في تجربة تفاعلية ثنائية اللغة مع لوحة قياس الأثر الرقمي.",
-    "summary_en": "An enterprise consulting platform consolidating global advisory services and impact metrics into a bilingual modular experience.",
+    "summary_ar": "هوية رقمية وموقع تعريفي احترافي ثنائي اللغة يعرض الخدمات واستقطاب الشركاء.",
+    "summary_en": "Clean bilingual corporate presence built for enterprise credibility and lead capture.",
     "challenge_ar": "كانت إينوبريدج بحاجة إلى توحيد مجموعتها الواسعة من الخدمات الاستشارية وقصص النجاح العالمية في منصة رقمية موحدة يمكن الوصول إليها، وتقديم المفاهيم المعقدة (مثل التكامل الذكي والتخطيط الاستراتيجي) بتنسيق جذاب وسهل الهضم.",
     "challenge_en": "Innobridge needed to unify its wide array of strategic services and international success stories into an accessible portal, communicating complex concepts with clarity.",
     "solution_ar": "قمنا بتطوير موقع ويب مؤسسي عالي الأداء بنظام تصميم نمطي (Modular)، مع لوحة معلومات تفاعلية 'التأثير بالأرقام'، وتقديم محتوى مترجم بالكامل (عربي/إنجليزي) مع سرعة تحميل فائقة وتوافق كامل لمحركات البحث العالمية.",
@@ -1705,401 +1600,9 @@ export const INITIAL_PORTFOLIO: PortfolioItem[] = [
         "caption_en": "High-level enterprise design presenting global consulting capabilities."
       }
     ]
-  },
-  {
-    "slug": "roadik",
-    "title_ar": "روديك (Roadik)",
-    "title_en": "Roadik",
-    "eyebrow_ar": "منظومة وتطبيق خدمات السيارات والوكلاء",
-    "eyebrow_en": "Automotive Services & Dealership Ecosystem App",
-    "category": "mobile",
-    "summary_ar": "تطبيق جوال شامل لعالم السيارات والوكلاء ومراكز الصيانة: استعراض الماركات والخدمات، فيديوهات وريلز تعريفية، محادثة فورية، تقييمات، ولوحة لإدارة النشاط وتعزيز الحساب.",
-    "summary_en": "Comprehensive automotive mobile ecosystem connecting car owners with dealers and service centers via make-filtered discovery, reels feed, live chat, ratings, and store promotion tools.",
-    "challenge_ar": "تشتت أصحاب السيارات بين صفحات التواصل للبحث عن مركز صيانة أو وكيل موثوق أو مقارنة التقييمات قبل التوجه للورشة.",
-    "challenge_en": "Car owners rely on scattered social pages to discover trusted workshops, browse real video showcases, and compare dealer reviews.",
-    "solution_ar": "تطبيق Flutter متعدد الأوضاع يجمع التصفح حسب الماركة (Vehicle Makes)، خلاصة الفيديوهات القصيرة، الدردشة الفورية مع الوكلاء، وإدارة ملفات الأنشطة التجارية.",
-    "solution_en": "Built a Flutter marketplace featuring brand-specific catalogs, short reels feeds, direct chat with businesses, and verified profile management.",
-    "highlights_ar": [
-      "تصنيف متقدم حسب ماركات وموديلات السيارات",
-      "خلاصة فيديوهات وريلز تفاعلية للمراكز والوكلاء",
-      "محادثة مباشرة وتقييمات موثقة",
-      "أدوات إدارة الأنشطة وتعزيز الظهور"
-    ],
-    "highlights_en": [
-      "Vehicle make and service discovery filters",
-      "Integrated business reels and showcase videos",
-      "In-app chat & verified workshop ratings",
-      "Business profile controls and visibility boosts"
-    ],
-    "technologies": [
-      "Flutter",
-      "Dart",
-      "Cubit / Bloc",
-      "Media Feed",
-      "Chat & Ratings"
-    ],
-    "accent": "indigo",
-    "visual": "mobile-showcase",
-    "frameTone": "light",
-    "country_ar": "مصر والخليج",
-    "country_en": "Egypt & Gulf",
-    "iconImage": "/projects/roadik/icon.png",
-    "brandColor": "#0E2346",
-    "uiModules_ar": [
-      "دليل السيارات والوكلاء",
-      "ريلز ومقاطع تعريفية",
-      "محادثة فورية",
-      "تقييمات وتعزيز النشاط"
-    ],
-    "uiModules_en": [
-      "Makes & Dealerships",
-      "Video Reels Feed",
-      "Direct Dealer Chat",
-      "Ratings & Business Hub"
-    ],
-    "coverImage": "/projects/roadik/cover.png"
-  },
-  {
-    "slug": "factory-hr",
-    "title_ar": "Factory HR",
-    "title_en": "Factory HR",
-    "eyebrow_ar": "نظام Mini-ERP لإدارة عمالة المصانع والمصروفات",
-    "eyebrow_en": "Offline Mini-ERP for Factory Workforce & Expenses",
-    "category": "business",
-    "summary_ar": "نظام إدارة تشغيلية للمصانع يعمل محليًا بدون اشتراط اتصال دائم بالإنترنت، يغطي شؤون العمال والأقسام (تشطيب، تفصيل، ميكانيكا، تعبئة)، الحضور والانصراف، والمصروفات التشغيلية.",
-    "summary_en": "Offline-capable factory operations ERP tracking department rosters (finishing, stitching, mechanics, packaging), daily attendance shifts, advances, and plant maintenance expenses.",
-    "challenge_ar": "المصانع والورش الإنتاجية داخل المناطق الصناعية تحتاج أداة سريعة تعمل بكفاءة حتى عند ضعف الشبكة لتسجيل حضور العمال وحساب المصروفات والصيانة اليومية.",
-    "challenge_en": "Manufacturing floors need reliable zero-latency attendance, shift logs, and maintenance expense ledgers independent of constant internet.",
-    "solution_ar": "تطوير تطبيق Flutter / Web متكامل بقاعدة بيانات محلية منظمة تدعم تصفية الأقسام، حساب اليوميات، ومراجعة مصروفات الصيانة والنقل والمرافق.",
-    "solution_en": "Built an offline-first ERP client featuring department tabs, shift attendance checklists, worker payroll logs, and categorized plant expenses.",
-    "highlights_ar": [
-      "يعمل محليًا بدون انقطاع (Offline Mini-ERP)",
-      "تقسيم العمال حسب أقسام وخطوط الإنتاج",
-      "رصد الحضور اليومي والأجور والسلف",
-      "تسجيل مصروفات الصيانة والخامات والمرافق"
-    ],
-    "highlights_en": [
-      "Reliable offline-first factory data engine",
-      "Department-level workforce management",
-      "Daily attendance, shifts & payroll logs",
-      "Structured plant maintenance & expense ledger"
-    ],
-    "technologies": [
-      "Flutter",
-      "Offline Storage",
-      "Workforce ERP",
-      "Expense Ledger"
-    ],
-    "accent": "blue",
-    "visual": "erp",
-    "frameTone": "light",
-    "country_ar": "مصر",
-    "country_en": "Egypt",
-    "iconImage": "/projects/factory-hr/icon.png",
-    "brandColor": "#1E293B",
-    "uiModules_ar": [
-      "سجل الأقسام والعمال",
-      "الحضور والانصراف",
-      "اليوميات والسلف",
-      "مصروفات المصنع والصيانة"
-    ],
-    "uiModules_en": [
-      "Floor Departments",
-      "Shift Attendance",
-      "Daily Payroll & Advances",
-      "Plant Expense Ledger"
-    ],
-    "coverImage": "/projects/factory-hr/cover.png"
-  },
-  {
-    "slug": "fi-alkhair",
-    "title_ar": "فيك الخير (Feek Alkhair)",
-    "title_en": "Feek Alkhair",
-    "eyebrow_ar": "تطبيق التنقل المجتمعي ولوحة الإدارة — مصر",
-    "eyebrow_en": "Community Ride-Sharing App & Admin Dashboard — Egypt",
-    "category": "mobile",
-    "summary_ar": "تطبيق تنقل مجتمعي يغطي جمهورية مصر العربية بحساب موحد (يمكن للمستخدم طلب مساعدة أو تقديم توصيلة)، مع توثيق الهوية والسيارة وفلاتر «سيدات فقط» ولوحة إدارة مستقلة بـ Next.js.",
-    "summary_en": "Nationwide community ride-sharing platform across Egypt with a unified account model for riders and volunteer drivers, ID/vehicle verification, women-only safety mode, and a Next.js Admin Dashboard.",
-    "challenge_ar": "بناء منظومة مشاركة مشاوير آمنة في مصر تتطلب فصلًا دقيقًا لحالات المطابقة والرحلة والتحقق من التوثيق بدون تعقيد على المستخدم.",
-    "challenge_en": "Community mobility in Egypt requires strict verification gates, dual-mode rider/driver state separation, and clean dispatch matching.",
-    "solution_ar": "تم تطوير تطبيق Flutter مع معمارية Cubit وRepository فصلت `HelpRequest` عن `RequestMatch` لضمان موثوقية الرحلات بجانب لوحة إدارة مستقلة لإدارة التوثيق والطلبات.",
-    "solution_en": "Architected a Flutter + Cubit client cleanly decoupling help requests from matches alongside an independent Next.js admin operations portal.",
-    "highlights_ar": [
-      "حساب واحد لطلب المساعدة أو تقديم التوصيلة في مصر",
-      "توثيق الهوية والسيارة ومسارات «سيدات فقط»",
-      "فصل معماري لحالة المطابقة وتتبع الرحلة",
-      "لوحة إدارة ومراقبة مستقلة بـ Next.js"
-    ],
-    "highlights_en": [
-      "Unified passenger & helper roles across Egypt",
-      "Verified ID, car registration & women-only filter",
-      "Clean Cubit & Repository state separation",
-      "Dedicated Next.js Admin Portal"
-    ],
-    "technologies": [
-      "Flutter",
-      "Cubit",
-      "Next.js Admin",
-      "TypeScript",
-      "Geolocation"
-    ],
-    "accent": "teal",
-    "visual": "mobile-showcase",
-    "frameTone": "light",
-    "country_ar": "مصر",
-    "country_en": "Egypt",
-    "iconImage": "/projects/fi-alkhair/icon.png",
-    "brandColor": "#15806B",
-    "uiModules_ar": [
-      "طلب / تقديم مشوار",
-      "توثيق الهوية والسيارة",
-      "تفضيل سيدات فقط",
-      "لوحة إدارة Next.js"
-    ],
-    "uiModules_en": [
-      "Ride & Volunteer Modes",
-      "ID Verification",
-      "Women-Only Safety",
-      "Next.js Admin Portal"
-    ],
-    "coverImage": "/projects/fi-alkhair/cover.png"
-  },
-  {
-    "slug": "fatoora-lite",
-    "title_ar": "فاتورة لايت (Fatoora Lite)",
-    "title_en": "Fatoora Lite",
-    "eyebrow_ar": "تطبيق نقاط البيع والفوترة والمخزون السريع",
-    "eyebrow_en": "Lightweight POS, Invoicing & Stock App",
-    "category": "business",
-    "summary_ar": "تطبيق نقاط بيع وفوترة عملي وسريع للمحلات والأنشطة التجارية، يشمل سلة البيع المباشر، إدارة الفئات والمنتجات، متابعة المخزون والمرتجعات، وتقارير المبيعات اليومية.",
-    "summary_en": "Fast, streamlined point-of-sale application for retail counters covering quick checkout cart, category & SKU stock control, returns tracking, and sales reports.",
-    "challenge_ar": "المحلات والمتاجر الصغيرة والمتوسطة تحتاج كاشير سريع يعمل فورًا على الهاتف أو التابلت بدون تعقيدات أنظمة المحاسبة الثقيلة.",
-    "challenge_en": "Small and mid-sized retailers need instant tablet/phone POS checkout, stock alerts, and returns tracking without enterprise ERP overhead.",
-    "solution_ar": "بناء واجهة عربية سلسة في Flutter مع فصل واضح لشاشات الكاشير والسلة والفئات والمرتجعات وتقارير الإغلاق.",
-    "solution_en": "Developed an intuitive Arabic POS application separating fast catalog search, cart calculation, returns handling, and daily summaries.",
-    "highlights_ar": [
-      "نقطة بيع وسلة فاتورة سريعة الاستجابة",
-      "إدارة الفئات والمنتجات والكميات بالمخزون",
-      "تسجيل المرتجعات وإدارة الفواتير",
-      "تقارير مبيعات واضحة لصاحب النشاط"
-    ],
-    "highlights_en": [
-      "Rapid POS checkout & cart calculator",
-      "Category, product SKU & stock management",
-      "Returns logging & receipt history",
-      "Concise daily revenue summaries"
-    ],
-    "technologies": [
-      "Flutter",
-      "POS Engine",
-      "Inventory",
-      "Invoices & Returns"
-    ],
-    "accent": "blue",
-    "visual": "pos",
-    "frameTone": "light",
-    "country_ar": "مصر والخليج",
-    "country_en": "Egypt & Gulf",
-    "iconImage": "/projects/fatoora-lite/icon.png",
-    "brandColor": "#1D4ED8",
-    "uiModules_ar": [
-      "نقطة البيع السريعة",
-      "إدارة المخزون والفئات",
-      "سجل المبيعات والمرتجعات",
-      "تقارير الكاشير اليومية"
-    ],
-    "uiModules_en": [
-      "Fast POS Terminal",
-      "Stock & Categories",
-      "Sales & Returns Log",
-      "Daily Summary Reports"
-    ],
-    "coverImage": "/projects/fatoora-lite/cover.png"
-  },
-  {
-    "slug": "akar-bns",
-    "title_ar": "عقار BNS (تطبيق + لوحة إدارة)",
-    "title_en": "Akar BNS",
-    "eyebrow_ar": "منصة وتطبيق العقارات والسكن — مصر",
-    "eyebrow_en": "Real Estate & Student Housing App + Next.js Admin",
-    "category": "mobile",
-    "summary_ar": "تطبيق جوال لاكتشاف العقارات والشقق والسكن الطلابي في مصر (بأدوار العميل ومقدم العقار في نفس التطبيق)، مع لوحة إدارة مستقلة مبنية بـ Next.js لإدارة الإعلانات والملاك والطلبات.",
-    "summary_en": "Dual-role real estate discovery mobile application supporting apartment & student housing listings, backed by a standalone Next.js administrative dashboard and automated API contract suite.",
-    "challenge_ar": "تنظيم عرض الشقق والسكن المغترب والطالبي مع ربطه بلوحة إدارة تراجع المعلنين وتمنع تكرار العقارات غير المتاحة.",
-    "challenge_en": "Managing rapid turnover in student housing and local rentals requires fast listing moderation and clear role separation between seeker and owner.",
-    "solution_ar": "بناء تطبيق Flutter سريع مع لوحة تحكم Next.js مستقلة متصلة بواجهات برمجية ومختبرة أوتوماتيكيًا لسلامة العقود والعمليات.",
-    "solution_en": "Delivered a Flutter app for seekers & property owners paired with a Next.js admin workspace protected by contract & API integration checks.",
-    "highlights_ar": [
-      "بحث وتصفح عقارات وسكن طلابي وتصفية بالمناطق",
-      "دوران متكاملان (مستأجر ومالك) في نفس التطبيق",
-      "لوحة إدارة مستقلة بـ Next.js لمراجعة الإعلانات",
-      "تكامل API موثق ومختبر بالكامل"
-    ],
-    "highlights_en": [
-      "Property & student housing discovery with smart filters",
-      "Unified seeker and property owner workspaces",
-      "Standalone Next.js administrative review dashboard",
-      "Tested backend API contracts"
-    ],
-    "technologies": [
-      "Flutter",
-      "Next.js Admin",
-      "TypeScript",
-      "REST APIs",
-      "API Testing"
-    ],
-    "accent": "blue",
-    "visual": "mobile-showcase",
-    "frameTone": "light",
-    "country_ar": "مصر",
-    "country_en": "Egypt",
-    "iconImage": "/projects/akar-bns/icon.png",
-    "brandColor": "#075985",
-    "uiModules_ar": [
-      "استكشاف الشقق والسكن",
-      "إدارة عقارات المالك",
-      "لوحة Next.js للإدارة",
-      "مراجعة الطلبات والحجز"
-    ],
-    "uiModules_en": [
-      "Housing Discovery",
-      "Owner Listings",
-      "Next.js Admin Control",
-      "Booking Moderation"
-    ],
-    "coverImage": "/projects/akar-bns/cover.png"
-  },
-  {
-    "slug": "manarat-elasr",
-    "title_ar": "مؤسسة منارات العصر",
-    "title_en": "Manarat Elasr Portal",
-    "eyebrow_ar": "بوابة عرض خطط وحلول الأنظمة التجارية",
-    "eyebrow_en": "Enterprise Product Plans & Solutions Portal",
-    "category": "platform",
-    "summary_ar": "بوابة تنظيمية تعرض منظومة منتجات طوق (طوق الأونلاين، طوق المحلي، ومتاجر طوق) مع تفاصيل الباقات، خرائط المراحل، وجداول التسليم الزمنية.",
-    "summary_en": "Structured executive portal presenting Manarat Elasr software initiatives (TOG Cloud, TOG Offline POS, and Tawq Stores) with clear stage roadmaps and delivery milestones.",
-    "challenge_ar": "تجميع عدة مسارات تطويرية (سحابي، أوفلاين، ومتاجر White-Label) في مرجع واحد واضح للإدارة والعملاء لمتابعة التقدم والنطاق.",
-    "challenge_en": "Consolidating parallel product tracks—cloud SaaS, offline POS, and white-label stores—into one transparent project governance interface.",
-    "solution_ar": "بوابة ويب خفيفة تفصل كل منتج ومراحله وميزانيته ونسبة الإنجاز مع صفحة تفاصيل لكل مسار.",
-    "solution_en": "Designed a clear portal categorizing each system, milestone budget, status badge, and release drill-down.",
-    "highlights_ar": [
-      "عرض منظم لمسارات طوق الأونلاين والمحلي والمتاجر",
-      "متابعة حالة التطوير والميزانيات والمواعيد",
-      "تصفح سريع للمواصفات والإصدارات",
-      "واجهة عربية نظيفة وخفيفة"
-    ],
-    "highlights_en": [
-      "Side-by-side visibility into Cloud, Offline POS & Store apps",
-      "Clear stage, timeline, and release tracking",
-      "Clean Arabic portal layout",
-      "Dedicated project breakdown views"
-    ],
-    "technologies": [
-      "HTML5",
-      "Tailwind / CSS",
-      "JavaScript",
-      "Portal UI"
-    ],
-    "accent": "amber",
-    "visual": "pos",
-    "frameTone": "light",
-    "country_ar": "السعودية",
-    "country_en": "Saudi Arabia",
-    "coverImage": "/projects/manarat-elasr/cover.png"
-  },
-  {
-    "slug": "thiyab",
-    "title_ar": "ثياب (Thiyab)",
-    "title_en": "Thiyab",
-    "eyebrow_ar": "تطبيق تفصيل الأزياء الرجالية والأقمشة",
-    "eyebrow_en": "Custom Menswear & Tailoring E-Commerce App",
-    "category": "mobile",
-    "summary_ar": "تطبيق تجارة إلكترونية وتفصيل ملابس رجالية بتجربة مستخدم عربية مصممة بعناية لاختيار الأقمشة، تفاصيل التفصيل والمقاسات، ومتابعة حالة الطلب من التجهيز حتى التوصيل.",
-    "summary_en": "Bespoke tailoring and menswear mobile commerce application allowing customers to browse fabrics, configure garment details, manage measurements, and track order fulfillment.",
-    "challenge_ar": "بيع الأثواب والتفصيل أونلاين يتطلب جمع مواصفات القماش والقصة والمقاسات بسلاسة داخل الجوال دون تشتيت العميل.",
-    "challenge_en": "Online custom tailoring demands intuitive measurement capture and fabric configuration without overwhelming mobile shoppers.",
-    "solution_ar": "تطوير تطبيق Flutter بهوية بصرية دافئة وأنيقة تدعم تصفح الكتالوج والفيديو التعريفي، سلة التفصيل، ومتابعة الطلبات خطوة بخطوة.",
-    "solution_en": "Built a polished Flutter commerce app supporting curated fabric discovery, custom order parameters, cart flows, and status tracking.",
-    "highlights_ar": [
-      "استعراض الأقمشة والتصاميم بجودة عالية",
-      "تتبع الطلبات من التأكيد حتى التسليم",
-      "دعم الفيديو التعريفي بالمنتجات",
-      "تجربة تسوق عربية مصقولة على الجوال"
-    ],
-    "highlights_en": [
-      "High-clarity fabric & style browsing",
-      "Order progress tracking from tailoring to delivery",
-      "Product showcase video integration",
-      "Tailored Arabic RTL mobile UX"
-    ],
-    "technologies": [
-      "Flutter",
-      "E-Commerce",
-      "REST APIs",
-      "Order Tracking"
-    ],
-    "accent": "amber",
-    "visual": "mobile-showcase",
-    "frameTone": "light",
-    "country_ar": "الخليج",
-    "country_en": "Gulf",
-    "iconImage": "/projects/thiyab/icon.png",
-    "brandColor": "#1E293B",
-    "uiModules_ar": [
-      "كتالوج الأقمشة والتفصيل",
-      "تخصيص الطلب والمقاسات",
-      "متابعة حالة التجهيز",
-      "السلة والدفع الآمن"
-    ],
-    "uiModules_en": [
-      "Fabric & Cut Catalog",
-      "Custom Fit Options",
-      "Tailoring Status",
-      "Mobile Checkout"
-    ],
-    "coverImage": "/projects/thiyab/cover.png"
-  },
-  {
-    "slug": "cv-studio",
-    "title_ar": "CV Studio",
-    "title_en": "CV Studio",
-    "eyebrow_ar": "منصة إنشاء السير الذاتية وفحص التوافق ATS",
-    "eyebrow_en": "Bilingual Local-First Resume & ATS Builder",
-    "category": "platform",
-    "summary_ar": "تطبيق ويب متكامل لبناء السير الذاتية باللغتين العربية والإنجليزية مع معاينة فورية للطباعة بصيغة A4 وإرشادات توافق ATS مع خصوصية كاملة للمستخدم.",
-    "summary_en": "Production-hardened bilingual resume studio featuring guided career tracks, live A4 print preview, transparent ATS readiness checks, and local-first browser privacy.",
-    "challenge_ar": "أدوات السير الذاتية التقليدية إما تفرض نماذج ضعيفة بالعربي أو ترسل بيانات المستخدم الخاصة لخوادم خارجية.",
-    "challenge_en": "Most resume builders break RTL Arabic typography or send sensitive personal data externally without clear transparency.",
-    "solution_ar": "تطوير معالج ذكي بوضعين (خطوة بخطوة أو مسار سريع) وحفظ محلي على المتصفح مع استيراد وتصدير نسخ احتياطية وإخراج نظيف للطباعة.",
-    "solution_en": "Built dual guided onboarding tracks with local browser persistence, JSON backup import/export, and crisp Arabic/English A4 templates.",
-    "highlights_ar": [
-      "مساران للإنشاء (مبتدئ خطوة بخطوة / صاحب خبرة)",
-      "قوالب A4 مضبوطة للغتين العربية والإنجليزية",
-      "فحص شفاف لمؤشرات ATS قبل التقديم",
-      "حفظ محلي آمن بدون تسريب البيانات"
-    ],
-    "highlights_en": [
-      "Dual guided & fast-track resume workflows",
-      "Print-ready bilingual A4 resume templates",
-      "Transparent ATS-readiness scoring",
-      "Local-first persistence with backup export"
-    ],
-    "technologies": [
-      "JavaScript",
-      "HTML5",
-      "CSS3",
-      "ATS Engine",
-      "Node.js",
-      "i18n"
-    ],
-    "accent": "blue",
-    "visual": "cv",
-    "frameTone": "light",
-    "country_ar": "مصر والعالم العربي",
-    "country_en": "Egypt & Arab World",
-    "coverImage": "/projects/cv-studio/cover.png"
   }
 ];
+
 
 export const COMPANY_INFO = {
   name: "Codely",

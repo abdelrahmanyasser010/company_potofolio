@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Tajawal, Inter } from "next/font/google";
 import "./globals.css";
 import { LanguageProvider } from "@/lib/context/LanguageContext";
@@ -21,6 +21,11 @@ const inter = Inter({
   display: "swap",
 });
 
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+};
+
 export const metadata: Metadata = {
   title: { default: "Codely — Software Studio", template: "%s | Codely" },
   description: "Codely builds web platforms, mobile apps, dashboards, APIs, POS, ERP and custom business software across Egypt, Saudi Arabia, Oman and Jordan.",
@@ -39,7 +44,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <LanguageProvider>
           <QuickContactProvider>
             <Navbar />
-            <main>{children}</main>
+            <main className="overflow-x-clip">{children}</main>
             <Footer />
             <FloatingActions />
             <QuickContactModal />

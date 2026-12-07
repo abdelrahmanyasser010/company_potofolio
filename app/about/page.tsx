@@ -123,7 +123,7 @@ export default function AboutPage() {
             {[
               ["15+", t("سنة خبرات مجمعة داخل الفريق", "years of combined team experience")],
               ["5", t("أسواق عربية عملنا عليها", "regional markets served")],
-              ["27+", t("منتج ونظام منشور في المعرض", "products & systems shipped")],
+              ["4", t("مسارات: تطبيقات، مواقع، متاجر، وأنظمة", "pillars: apps, web, stores, and systems")],
             ].map(([num, label]) => (
               <div key={num} className="rounded-xl border border-[#E4EAF1] bg-white p-7">
                 <div dir="ltr" className="w-fit text-4xl font-bold text-[#0E2346]">

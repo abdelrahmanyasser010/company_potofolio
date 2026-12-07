@@ -1,82 +1,92 @@
 "use client";
 
-import { useMemo, useRef, useState } from "react";
+import React, { useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ArrowLeft, ArrowUpLeft, Globe, Smartphone } from "lucide-react";
 import { useLanguage } from "@/lib/context/LanguageContext";
 import { INITIAL_PORTFOLIO } from "@/lib/data/initialData";
-import { ProjectCard } from "@/components/common/ProjectCard";
-import { SectionHeading } from "@/components/common/SectionHeading";
-import { DirectionalArrow } from "@/components/common/DirectionalArrow";
+import { ProjectVisual } from "@/components/common/ProjectVisual";
 import { scrollCardInTrack } from "@/lib/utils/scrollCard";
 
 type HomeTab = "all" | "mobile" | "web" | "business";
 
-const TAB_SLUGS: Record<HomeTab, string[]> = {
-  all: ["muthamin", "roadik", "fix365-kuwait", "aksaty", "medskai", "drralbayan"],
-  mobile: ["hogga", "muthamin", "bub-book-your-beauty", "zone-services", "my-fanni", "roadik"],
-  web: ["a2-store", "drralbayan", "dion-derma", "fix365-kuwait", "hiring-cnc", "innobridge"],
-  business: ["tog-pos", "deliver-it", "aksaty", "jahez-erp", "factory-hr", "fatoora-lite"],
-};
-
-export function ServicesOverview() {
-  const { dir, t } = useLanguage();
-  const trackRef = useRef<HTMLDivElement>(null);
+export const ServicesOverview: React.FC = () => {
+  const { lang, dir } = useLanguage();
+  const items = INITIAL_PORTFOLIO;
   const [activeTab, setActiveTab] = useState<HomeTab>("all");
-  const [mobileIdx, setMobileIdx] = useState(0);
+  const [activeSlide, setActiveSlide] = useState(0);
+  const trackRef = useRef<HTMLDivElement>(null);
 
-  const tabs: { id: HomeTab; label: string }[] = [
-    { id: "all", label: t("مختارات متنوعة", "Highlights") },
-    { id: "mobile", label: t("تطبيقات الجوال", "Mobile Apps") },
-    { id: "web", label: t("المتاجر والمواقع", "Stores & Web") },
-    { id: "business", label: t("أنظمة ERP وPOS", "ERP & POS") },
+  const tabs: { id: HomeTab; labelAr: string; labelEn: string }[] = [
+    { id: "all", labelAr: "الكل", labelEn: "All" },
+    { id: "mobile", labelAr: "تطبيقات الجوال", labelEn: "Mobile Apps" },
+    { id: "web", labelAr: "المتاجر والمواقع", labelEn: "Web & Stores" },
+    { id: "business", labelAr: "أنظمة الأعمال", labelEn: "Systems" },
   ];
 
-  const projects = useMemo(
-    () =>
-      TAB_SLUGS[activeTab]
-        .map((slug) => INITIAL_PORTFOLIO.find((item) => item.slug === slug))
-        .filter((item): item is NonNullable<typeof item> => Boolean(item)),
-    [activeTab]
-  );
+  const featuredProjects = useMemo(() => {
+    if (activeTab === "mobile") return items.filter((p) => p.category === "mobile");
+    if (activeTab === "web") return items.filter((p) => p.category === "web" || p.category === "platform");
+    if (activeTab === "business") return items.filter((p) => p.category === "business");
+    return items;
+  }, [activeTab, items]);
 
-  const selectTab = (tab: HomeTab) => {
-    setActiveTab(tab);
-    setMobileIdx(0);
-    if (trackRef.current) trackRef.current.scrollLeft = 0;
+  const handleScroll = () => {
+    const el = trackRef.current;
+    if (!el || featuredProjects.length === 0) return;
+    const cardW = el.firstElementChild?.getBoundingClientRect().width || 300;
+    const raw = Math.abs(el.scrollLeft) / (cardW + 14);
+    setActiveSlide(Math.min(featuredProjects.length - 1, Math.max(0, Math.round(raw))));
   };
 
-  const slideMobile = (next: number) => {
-    const bounded = (next + projects.length) % projects.length;
-    setMobileIdx(bounded);
-    scrollCardInTrack(trackRef.current, bounded, dir);
+  const selectTab = (id: HomeTab) => {
+    setActiveTab(id);
+    setActiveSlide(0);
+    if (trackRef.current) {
+      trackRef.current.scrollTo({ left: 0, behavior: "smooth" });
+    }
   };
 
-  const PrevIcon = dir === "rtl" ? ChevronRight : ChevronLeft;
-  const NextIcon = dir === "rtl" ? ChevronLeft : ChevronRight;
+  const getCategoryTag = (cat: string) => {
+    if (cat === "mobile") return lang === "ar" ? "تطبيق جوال" : "Mobile App";
+    if (cat === "business") return lang === "ar" ? "نظام أعمال" : "System";
+    return lang === "ar" ? "موقع / متجر" : "Web Platform";
+  };
+
+  const getMetaBadge = (project: (typeof items)[number]) => {
+    if (project.playStore && project.appStore) return "Google Play · App Store";
+    if (project.playStore) return "Google Play";
+    if (project.appStore) return "App Store";
+    if (project.website) {
+      try {
+        return new URL(project.website).hostname.replace("www.", "");
+      } catch {
+        return lang === "ar" ? "موقع مباشر" : "Live Site";
+      }
+    }
+    return lang === "ar" ? "إطلاق مكتمل" : "Production Ready";
+  };
+
+  const progressPct =
+    featuredProjects.length > 0 ? ((activeSlide + 1) / featuredProjects.length) * 100 : 100;
 
   return (
-    <section className="section-space border-b border-[#E4EAF1] bg-[#F6F8FB]">
+    <section id="portfolio" className="overflow-x-clip border-t border-slate-100 bg-white py-9 sm:py-16">
       <div className="container-codely">
-        <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-          <SectionHeading
-            eyebrow={t("أعمالنا حسب التخصص", "Work by category")}
-            title={t("معرض مشاريع منظم لكل قطاع.", "Organized portfolio across mobile, web, and enterprise.")}
-            body={t(
-              "اختر القسم الأقرب لمشروعك لمشاهدة تطبيقات الجوال المنشورة على المتاجر، المتاجر الإلكترونية، وأنظمة الإدارة.",
-              "Filter by product track to explore our live store apps, e-commerce websites, and cloud operations platforms."
-            )}
-          />
+        {/* Compact Header + Clean Category Tabs (No numeric totals) */}
+        <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+          <div>
+            <h2 className="text-[24px] leading-tight font-black tracking-[-0.02em] text-[#0E2346] sm:text-[32px]">
+              {lang === "ar" ? "أعمالنا المنفذة" : "Shipped Work"}
+            </h2>
+            <p className="mt-1 text-[13.5px] font-medium text-[#526074] sm:text-[15px]">
+              {lang === "ar"
+                ? "مشاريع حقيقية منشورة على المتاجر والويب."
+                : "Verified products live on App Store, Google Play & the web."}
+            </p>
+          </div>
 
-          <Link href="/portfolio" className="button-secondary group shrink-0">
-            <span>{t(`كل الأعمال (${INITIAL_PORTFOLIO.length})`, `All projects (${INITIAL_PORTFOLIO.length})`)}</span>
-            <DirectionalArrow />
-          </Link>
-        </div>
-
-        {/* Clean category tabs + mobile arrows */}
-        <div className="mt-7 flex flex-wrap items-center justify-between gap-3">
-          <div className="scrollbar-none flex items-center gap-2 overflow-x-auto pb-1">
+          <div className="flex items-center gap-1.5 overflow-x-auto pb-1 no-scrollbar">
             {tabs.map((tab) => {
               const active = activeTab === tab.id;
               return (
@@ -84,68 +94,172 @@ export function ServicesOverview() {
                   key={tab.id}
                   type="button"
                   onClick={() => selectTab(tab.id)}
-                  className={`focus-ring shrink-0 rounded-full px-4 py-2 text-xs font-bold transition-colors ${
+                  className={`inline-flex shrink-0 items-center rounded-full px-4 py-1.5 text-[12.5px] font-bold transition ${
                     active
-                      ? "bg-[#0E2346] text-white shadow-sm"
-                      : "border border-[#D4DCE6] bg-white text-[#334155] hover:border-[#94A3B8] hover:text-[#0E2346]"
+                      ? "bg-[#0E2346] text-white shadow-xs"
+                      : "border border-slate-200 bg-[#F8FAFC] text-[#526074] hover:border-slate-300 hover:text-[#0E2346]"
                   }`}
                 >
-                  {tab.label}
+                  {lang === "ar" ? tab.labelAr : tab.labelEn}
                 </button>
               );
             })}
           </div>
+        </div>
 
-          <div className="flex items-center gap-1.5 md:hidden">
+        {/* Mobile: DigitFans-style Horizontal Visual Showcase Carousel */}
+        <div className="mt-5 md:hidden">
+          <div
+            ref={trackRef}
+            onScroll={handleScroll}
+            className="-mx-4 flex snap-x snap-mandatory gap-3.5 overflow-x-auto px-4 pb-2 no-scrollbar"
+          >
+            {featuredProjects.map((project, idx) => (
+              <article
+                key={project.slug}
+                className="flex w-[83vw] max-w-[330px] shrink-0 snap-center flex-col overflow-hidden rounded-[20px] border border-slate-200/90 bg-white shadow-sm"
+              >
+                <Link href={`/portfolio/${project.slug}`} className="relative block aspect-[16/10] bg-[#F3F6FA]">
+                  <ProjectVisual project={project} compact />
+                  <span className="absolute top-2.5 start-2.5 rounded-full bg-white/95 px-2.5 py-0.5 text-[10.5px] font-black text-[#0E2346] shadow-xs">
+                    {String(idx + 1).padStart(2, "0")}
+                  </span>
+                  <span
+                    aria-hidden="true"
+                    className="absolute top-2.5 end-2.5 inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#0E2346] text-white shadow-sm"
+                  >
+                    <ArrowUpLeft className="h-4 w-4" />
+                  </span>
+                </Link>
+
+                <div className="flex flex-1 flex-col p-3.5">
+                  <div className="flex items-center justify-between gap-2">
+                    <h3 className="truncate text-[16px] font-black text-[#0E2346]">
+                      {lang === "ar" ? project.title_ar : project.title_en}
+                    </h3>
+                    <span className="shrink-0 rounded-md border border-slate-200 bg-slate-50 px-2 py-0.5 text-[10.5px] font-bold text-[#526074]">
+                      {getCategoryTag(project.category)}
+                    </span>
+                  </div>
+
+                  <p className="mt-1.5 line-clamp-1 text-[12.5px] font-medium text-[#526074]">
+                    {lang === "ar" ? project.summary_ar : project.summary_en}
+                  </p>
+
+                  <div className="mt-3 flex items-center justify-between gap-2 border-t border-slate-100 pt-2.5">
+                    <span className="inline-flex min-w-0 items-center gap-1 truncate text-[11px] font-bold text-[#64748B]">
+                      {project.category === "mobile" ? (
+                        <Smartphone className="h-3.5 w-3.5 shrink-0 text-[#1D4ED8]" />
+                      ) : (
+                        <Globe className="h-3.5 w-3.5 shrink-0 text-[#1D4ED8]" />
+                      )}
+                      <span className="truncate">{getMetaBadge(project)}</span>
+                    </span>
+
+                    <Link
+                      href={`/portfolio/${project.slug}`}
+                      className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[#1D4ED8] px-3.5 py-1.5 text-[11.5px] font-bold text-white"
+                    >
+                      <span>{lang === "ar" ? "التفاصيل" : "View"}</span>
+                      <ArrowLeft className="h-3 w-3" />
+                    </Link>
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+
+          {/* Smooth Progress Bar + Open Gallery Link */}
+          <div className="mt-3 flex items-center justify-between gap-4">
+            <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-slate-200">
+              <div
+                className="h-full rounded-full bg-[#1D4ED8] transition-all duration-300"
+                style={{ width: `${progressPct}%` }}
+              />
+            </div>
+
             <button
               type="button"
-              onClick={() => slideMobile(mobileIdx - 1)}
-              aria-label={t("المشروع السابق", "Previous project")}
-              className="focus-ring grid h-9 w-9 place-items-center rounded-lg border border-[#D4DCE6] bg-white text-[#0E2346]"
+              onClick={() => {
+                const next = (activeSlide + 1) % featuredProjects.length;
+                setActiveSlide(next);
+                scrollCardInTrack(trackRef.current, next, dir);
+              }}
+              className="shrink-0 rounded-full border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-extrabold text-[#0E2346]"
             >
-              <PrevIcon className="h-4 w-4" />
+              {lang === "ar" ? "التالي" : "Next"}
             </button>
-            <span dir="ltr" className="min-w-[42px] text-center font-mono text-xs font-bold text-[#334155]">
-              {String(mobileIdx + 1).padStart(2, "0")}/{String(projects.length).padStart(2, "0")}
-            </span>
-            <button
-              type="button"
-              onClick={() => slideMobile(mobileIdx + 1)}
-              aria-label={t("المشروع التالي", "Next project")}
-              className="focus-ring grid h-9 w-9 place-items-center rounded-lg border border-[#D4DCE6] bg-white text-[#0E2346]"
+
+            <Link
+              href="/portfolio"
+              className="shrink-0 text-[12px] font-extrabold text-[#1D4ED8]"
             >
-              <NextIcon className="h-4 w-4" />
-            </button>
+              {lang === "ar" ? "معرض الأعمال" : "Full Gallery"}
+            </Link>
           </div>
         </div>
 
-        {/* Mobile horizontal swipe slider */}
-        <div
-          ref={trackRef}
-          onScroll={() => {
-            const track = trackRef.current;
-            const first = track?.firstElementChild as HTMLElement | null;
-            if (!track || !first) return;
-            const step = first.offsetWidth + 16;
-            const idx = Math.min(projects.length - 1, Math.max(0, Math.round(Math.abs(track.scrollLeft) / step)));
-            if (idx !== mobileIdx) setMobileIdx(idx);
-          }}
-          className="scrollbar-none mt-5 flex snap-x snap-mandatory gap-3.5 overflow-x-auto pb-2 md:hidden"
-        >
-          {projects.map((p) => (
-            <div key={p.slug} className="w-[78vw] max-w-[300px] shrink-0 snap-start">
-              <ProjectCard project={p} />
-            </div>
+        {/* Desktop: Balanced 3-Column Visual Grid (9 rich cards per view) */}
+        <div className="mt-7 hidden gap-5 md:grid md:grid-cols-2 lg:grid-cols-3">
+          {featuredProjects.slice(0, 9).map((project, idx) => (
+            <article
+              key={project.slug}
+              className="group flex flex-col overflow-hidden rounded-[20px] border border-slate-200 bg-white transition hover:border-blue-200 hover:shadow-md"
+            >
+              <Link href={`/portfolio/${project.slug}`} className="relative block aspect-[16/10] bg-[#F3F6FA]">
+                <ProjectVisual project={project} compact />
+                <span className="absolute top-3 start-3 rounded-full bg-white/95 px-2.5 py-0.5 text-[11px] font-black text-[#0E2346] shadow-xs">
+                  {String(idx + 1).padStart(2, "0")}
+                </span>
+                <span className="absolute top-3 end-3 inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#0E2346] text-white transition group-hover:bg-[#1D4ED8]">
+                  <ArrowUpLeft className="h-4 w-4" />
+                </span>
+              </Link>
+
+              <div className="flex flex-1 flex-col p-4">
+                <div className="flex items-center justify-between gap-2">
+                  <h3 className="truncate text-[17px] font-black text-[#0E2346] transition group-hover:text-[#1D4ED8]">
+                    {lang === "ar" ? project.title_ar : project.title_en}
+                  </h3>
+                  <span className="shrink-0 rounded-md border border-slate-200 bg-slate-50 px-2 py-0.5 text-[11px] font-bold text-[#526074]">
+                    {getCategoryTag(project.category)}
+                  </span>
+                </div>
+
+                <p className="mt-1.5 line-clamp-1 text-[13px] font-medium text-[#526074]">
+                  {lang === "ar" ? project.summary_ar : project.summary_en}
+                </p>
+
+                <div className="mt-3.5 flex items-center justify-between gap-2 border-t border-slate-100 pt-3">
+                  <span className="inline-flex min-w-0 items-center gap-1.5 truncate text-[11.5px] font-bold text-[#64748B]">
+                    {project.category === "mobile" ? (
+                      <Smartphone className="h-3.5 w-3.5 shrink-0 text-[#1D4ED8]" />
+                    ) : (
+                      <Globe className="h-3.5 w-3.5 shrink-0 text-[#1D4ED8]" />
+                    )}
+                    <span className="truncate">{getMetaBadge(project)}</span>
+                  </span>
+
+                  <Link
+                    href={`/portfolio/${project.slug}`}
+                    className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[#F1F5F9] px-3.5 py-1.5 text-[12px] font-extrabold text-[#0E2346] transition group-hover:bg-[#1D4ED8] group-hover:text-white"
+                  >
+                    <span>{lang === "ar" ? "التفاصيل" : "View"}</span>
+                    <ArrowLeft className="h-3.5 w-3.5" />
+                  </Link>
+                </div>
+              </div>
+            </article>
           ))}
         </div>
 
-        {/* Desktop & tablet balanced 3x2 grid */}
-        <div className="mt-8 hidden gap-5 md:grid md:grid-cols-2 lg:grid-cols-3">
-          {projects.map((p) => (
-            <ProjectCard key={p.slug} project={p} />
-          ))}
+        <div className="mt-7 hidden justify-center md:flex">
+          <Link href="/portfolio" className="button-secondary">
+            <span>{lang === "ar" ? "استعرض المزيد في معرض الأعمال" : "Explore Full Portfolio"}</span>
+            <ArrowLeft className="h-4 w-4" />
+          </Link>
         </div>
       </div>
     </section>
   );
-}
+};
