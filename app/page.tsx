@@ -10,8 +10,8 @@ export default function HomePage() {
   return (
     <div className="bg-white">
       <HeroSection />
-      <TrustMetrics />
       <FeaturedShowcaseSlider />
+      <TrustMetrics />
       <IntroServices />
       <PartnersMarquee />
       <CTASection />

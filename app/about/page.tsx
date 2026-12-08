@@ -6,8 +6,8 @@ import { Blocks, Braces, Layers3, MessageSquareMore, ServerCog, ShieldCheck, Sma
 import { useLanguage } from "@/lib/context/LanguageContext";
 import { SectionHeading } from "@/components/common/SectionHeading";
 import { DirectionalArrow } from "@/components/common/DirectionalArrow";
-import { COMPANY_MARKETS } from "@/lib/data/companyProfile";
-import { INITIAL_PORTFOLIO, INITIAL_SERVICES } from "@/lib/data/initialData";
+import { COMPANY_MARKETS, PROJECTS_DELIVERED } from "@/lib/data/companyProfile";
+import { INITIAL_SERVICES } from "@/lib/data/initialData";
 
 export default function AboutPage() {
   const { t } = useLanguage();
@@ -117,7 +117,7 @@ export default function AboutPage() {
         <div className="container-codely">
           <div className="grid gap-5 md:grid-cols-3">
             {[
-              [String(INITIAL_PORTFOLIO.length), t("مشروع معروض في ملف الأعمال", "projects showcased in the portfolio")],
+              [PROJECTS_DELIVERED, t("مشروع منفذ", "projects delivered")],
               [String(COMPANY_MARKETS.length), t("أسواق ضمن نطاق الخدمة", "regional target markets")],
               [String(INITIAL_SERVICES.length), t("مجالات خدمة", "service lines")],
             ].map(([num, label]) => (

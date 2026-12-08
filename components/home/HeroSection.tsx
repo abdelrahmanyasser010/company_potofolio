@@ -1,9 +1,9 @@
 "use client";
 
 import React from "react";
-import { ArrowUpLeft } from "lucide-react";
+import Link from "next/link";
+import { ArrowUpLeft, MessageCircle } from "lucide-react";
 import { useLanguage } from "@/lib/context/LanguageContext";
-import { QuickConsultForm } from "@/components/common/QuickConsultForm";
 
 export const HeroSection: React.FC = () => {
   const { lang } = useLanguage();
@@ -30,15 +30,15 @@ export const HeroSection: React.FC = () => {
               <span className="inline-block rounded-xl bg-[#1D4ED8] px-2.5 py-0.5 text-white">
                 تطبيقات ومواقع
               </span>{" "}
-              تشتغل لبيزنسك.
+              وأنظمة تخدم شغلك.
             </>
           ) : (
             <>
               We build{" "}
               <span className="inline-block rounded-xl bg-[#1D4ED8] px-2.5 py-0.5 text-white">
-                apps & platforms
+                apps, websites
               </span>{" "}
-              that grow your business.
+              & systems that power your business.
             </>
           )}
         </h1>
@@ -50,20 +50,18 @@ export const HeroSection: React.FC = () => {
             : "From concept to store launch — custom UI, fast engineering, and ongoing support."}
         </p>
 
-        {/* Direct Quick Consult Box (Hero Primary Conversion) */}
-        <div className="mt-4 w-full sm:mt-6">
-          <QuickConsultForm />
-        </div>
-
-        {/* Direct path to selected work */}
-        <div className="mt-4 flex flex-wrap items-center justify-center gap-2 text-[11.5px] font-bold text-[#526074] sm:mt-5 sm:gap-3 sm:text-[13px]">
+        <div className="mt-5 flex flex-wrap items-center justify-center gap-2.5 sm:mt-6 sm:gap-3">
           <a
             href="#portfolio"
-            className="inline-flex items-center gap-1.5 rounded-full bg-blue-50 px-3 py-1 text-[#1D4ED8] transition hover:bg-blue-100"
+            className="button-primary"
           >
-            <span>{lang === "ar" ? "استعرض دراسات الحالة" : "Explore selected case studies"}</span>
-            <ArrowUpLeft className="h-3.5 w-3.5" />
+            <span>{lang === "ar" ? "استعرض مشاريعنا" : "Explore our work"}</span>
+            <ArrowUpLeft className="h-4 w-4" />
           </a>
+          <Link href="/contact" className="button-secondary">
+            <MessageCircle className="h-4 w-4" />
+            <span>{lang === "ar" ? "ابدأ مشروعك" : "Start a project"}</span>
+          </Link>
         </div>
       </div>
     </section>

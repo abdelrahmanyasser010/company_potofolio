@@ -13,7 +13,8 @@ const flagshipSlugs = [
   "tog-pos",
   "hogga",
   "deliver-it",
-  "a2-store",
+  "drralbayan",
+  "gear",
   "bub-book-your-beauty",
 ];
 
@@ -28,6 +29,21 @@ export function FeaturedShowcaseSlider() {
 
   const current = items[index] ?? items[0];
   if (!current) return null;
+
+  const getExternalLinks = (item: (typeof items)[number]) => [
+    ...(item.website
+      ? [{ key: "website", href: item.website, label: t("الموقع", "Website"), Icon: ExternalLink }]
+      : []),
+    ...(item.playStore
+      ? [{ key: "playStore", href: item.playStore, label: "Google Play", Icon: Smartphone }]
+      : []),
+    ...(item.playStoreCaptain
+      ? [{ key: "playStoreCaptain", href: item.playStoreCaptain, label: t("تطبيق السائق", "Driver app"), Icon: Smartphone }]
+      : []),
+    ...(item.appStore
+      ? [{ key: "appStore", href: item.appStore, label: "App Store", Icon: Smartphone }]
+      : []),
+  ];
 
   const PrevIcon = dir === "rtl" ? ChevronRight : ChevronLeft;
   const NextIcon = dir === "rtl" ? ChevronLeft : ChevronRight;
@@ -134,37 +150,24 @@ export function FeaturedShowcaseSlider() {
                   </p>
                 </div>
 
-                <div className="mt-auto flex items-center gap-2 pt-4">
+                <div className="mt-auto flex flex-wrap items-center gap-2 pt-4">
                   <Link href={`/portfolio/${item.slug}`} className="button-primary h-9 flex-1 px-3 text-xs">
                     <span>{t("التفاصيل", "Details")}</span>
                     <DirectionalArrow className="h-3.5 w-3.5" />
                   </Link>
-
-                  {item.website && (
+                  {getExternalLinks(item).map(({ key, href, label, Icon }) => (
                     <a
-                      href={item.website}
+                      key={key}
+                      href={href}
                       target="_blank"
                       rel="noreferrer"
-                      aria-label={t("زيارة الموقع", "Visit site")}
+                      aria-label={label}
                       className="button-secondary h-9 px-3 text-xs"
                     >
-                      <ExternalLink className="h-3.5 w-3.5" />
-                      <span>{t("الموقع", "Site")}</span>
+                      <Icon className="h-3.5 w-3.5" />
+                      <span>{label}</span>
                     </a>
-                  )}
-
-                  {(item.playStore || item.appStore) && !item.website && (
-                    <a
-                      href={item.playStore || item.appStore}
-                      target="_blank"
-                      rel="noreferrer"
-                      aria-label={t("المتجر", "Store")}
-                      className="button-secondary h-9 px-3 text-xs"
-                    >
-                      <Smartphone className="h-3.5 w-3.5" />
-                      <span>{t("المتجر", "Store")}</span>
-                    </a>
-                  )}
+                  ))}
                 </div>
               </div>
             </article>
@@ -243,26 +246,12 @@ export function FeaturedShowcaseSlider() {
                     <DirectionalArrow />
                   </Link>
 
-                  {current.website && (
-                    <a href={current.website} target="_blank" rel="noreferrer" className="button-secondary">
-                      <ExternalLink className="h-4 w-4" />
-                      <span>{t("زيارة الموقع", "Live site")}</span>
+                  {getExternalLinks(current).map(({ key, href, label, Icon }) => (
+                    <a key={key} href={href} target="_blank" rel="noreferrer" className="button-secondary">
+                      <Icon className="h-4 w-4" />
+                      <span>{label}</span>
                     </a>
-                  )}
-
-                  {current.playStore && (
-                    <a href={current.playStore} target="_blank" rel="noreferrer" className="button-secondary">
-                      <Smartphone className="h-4 w-4" />
-                      <span>Google Play</span>
-                    </a>
-                  )}
-
-                  {current.appStore && (
-                    <a href={current.appStore} target="_blank" rel="noreferrer" className="button-secondary">
-                      <Smartphone className="h-4 w-4" />
-                      <span>App Store</span>
-                    </a>
-                  )}
+                  ))}
                 </div>
               </div>
             </div>

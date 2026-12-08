@@ -1,17 +1,17 @@
 "use client";
 
 import { useLanguage } from "@/lib/context/LanguageContext";
-import { COMPANY_MARKETS, DELIVERY_STEPS } from "@/lib/data/companyProfile";
-import { INITIAL_PORTFOLIO, INITIAL_SERVICES } from "@/lib/data/initialData";
+import { COMPANY_MARKETS, DELIVERY_STEPS, PROJECTS_DELIVERED } from "@/lib/data/companyProfile";
+import { INITIAL_SERVICES } from "@/lib/data/initialData";
 
 export function TrustMetrics() {
   const { t } = useLanguage();
 
   const metrics = [
     {
-      value: INITIAL_PORTFOLIO.length,
-      labelAr: "مشروع معروض في معرض الأعمال",
-      labelEn: "Projects showcased",
+      value: PROJECTS_DELIVERED,
+      labelAr: "مشروع منفذ",
+      labelEn: "Projects delivered",
     },
     {
       value: COMPANY_MARKETS.length,

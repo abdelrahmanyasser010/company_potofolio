@@ -1,3 +1,5 @@
+export const PROJECTS_DELIVERED = "25+";
+
 export const COMPANY_MARKETS = [
   { id: "egypt", code: "EG", ar: "مصر", en: "Egypt" },
   { id: "saudi", code: "SA", ar: "السعودية", en: "Saudi Arabia" },
