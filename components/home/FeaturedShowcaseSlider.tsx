@@ -39,17 +39,23 @@ export function FeaturedShowcaseSlider() {
   };
 
   return (
-    <section className="section-space border-b border-[#E4EAF1] bg-white">
+    <section id="portfolio" className="section-space border-b border-[#E4EAF1] bg-white">
       <div className="container-codely">
         <div className="mb-6 flex flex-col items-start justify-between gap-4 md:mb-10 md:flex-row md:items-end">
           <div>
             <div className="eyebrow">
               <span className="h-1.5 w-1.5 rounded-full bg-[#1D4ED8]" />
-              {t("مشاريع نعتز بها", "Featured launches")}
+              {t("نماذج مختارة من أعمالنا", "Selected case studies")}
             </div>
             <h2 className="mt-2 text-2xl font-bold text-[#0E2346] sm:text-3xl md:text-4xl">
-              {t("منتجات حيّة تعمل في الأسواق العربية.", "Live apps and systems across Egypt & the Gulf.")}
+              {t("مشروعات حقيقية، من التحدي إلى الحل.", "Real projects, from challenge to solution.")}
             </h2>
+            <p className="mt-2 max-w-2xl text-sm leading-6 text-[#526074]">
+              {t(
+                "دي عينة مختارة من دراسات الحالة. تقدر تشوف باقي المشروعات المعروضة في ملف الأعمال.",
+                "A selection of case studies. Browse the full portfolio to see all projects currently showcased."
+              )}
+            </p>
           </div>
 
           <div className="flex shrink-0 items-center gap-2">
@@ -75,7 +81,7 @@ export function FeaturedShowcaseSlider() {
           </div>
         </div>
 
-        {/* Mobile horizontal peeking slider (DigitFans-style visual swipe experience) */}
+        {/* Mobile horizontal case study slider */}
         <div
           ref={trackRef}
           onScroll={() => {
@@ -116,6 +122,17 @@ export function FeaturedShowcaseSlider() {
                 <p className="mt-1.5 line-clamp-2 text-xs leading-5 text-[#334155]">
                   {t(item.summary_ar, item.summary_en)}
                 </p>
+
+                <div className="mt-3 space-y-2 border-t border-[#EEF2F7] pt-3">
+                  <p className="line-clamp-2 text-[11px] leading-5 text-[#475569]">
+                    <span className="font-bold text-[#0E2346]">{t("التحدي: ", "Challenge: ")}</span>
+                    {t(item.challenge_ar, item.challenge_en)}
+                  </p>
+                  <p className="line-clamp-2 text-[11px] leading-5 text-[#475569]">
+                    <span className="font-bold text-[#0E2346]">{t("الحل: ", "Solution: ")}</span>
+                    {t(item.solution_ar, item.solution_en)}
+                  </p>
+                </div>
 
                 <div className="mt-auto flex items-center gap-2 pt-4">
                   <Link href={`/portfolio/${item.slug}`} className="button-primary h-9 flex-1 px-3 text-xs">
@@ -175,6 +192,19 @@ export function FeaturedShowcaseSlider() {
                 <p className="mt-4 text-sm leading-7 text-[#334155] md:text-[15px]">
                   {t(current.summary_ar, current.summary_en)}
                 </p>
+
+                <div className="mt-4 grid gap-3 rounded-xl border border-[#E4EAF1] bg-[#F8FAFC] p-4 text-xs leading-6 text-[#475569] sm:grid-cols-2">
+                  <p>
+                    <span className="font-bold text-[#0E2346]">{t("التحدي", "Challenge")}</span>
+                    <br />
+                    {t(current.challenge_ar, current.challenge_en)}
+                  </p>
+                  <p>
+                    <span className="font-bold text-[#0E2346]">{t("ما بنيناه", "What we built")}</span>
+                    <br />
+                    {t(current.solution_ar, current.solution_en)}
+                  </p>
+                </div>
 
                 <div className="mt-5 grid grid-cols-2 gap-3 rounded-xl border border-[#E4EAF1] bg-[#F8FAFC] p-3.5 text-xs">
                   <div>
@@ -253,6 +283,17 @@ export function FeaturedShowcaseSlider() {
                 {t(item.title_ar, item.title_en)}
               </button>
             ))}
+          </div>
+          <div className="mt-5 text-center">
+            <Link href="/portfolio" className="button-secondary">
+              <span>
+                {t(
+                  `اعرض كل المشروعات المعروضة (${INITIAL_PORTFOLIO.length})`,
+                  `Browse all ${INITIAL_PORTFOLIO.length} showcased projects`
+                )}
+              </span>
+              <DirectionalArrow />
+            </Link>
           </div>
         </div>
       </div>

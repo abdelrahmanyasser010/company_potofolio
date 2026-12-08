@@ -55,21 +55,15 @@ export const HeroSection: React.FC = () => {
           <QuickConsultForm />
         </div>
 
-        {/* Compact Action + Trust Strip */}
+        {/* Direct path to selected work */}
         <div className="mt-4 flex flex-wrap items-center justify-center gap-2 text-[11.5px] font-bold text-[#526074] sm:mt-5 sm:gap-3 sm:text-[13px]">
           <a
             href="#portfolio"
             className="inline-flex items-center gap-1.5 rounded-full bg-blue-50 px-3 py-1 text-[#1D4ED8] transition hover:bg-blue-100"
           >
-            <span>{lang === "ar" ? "استعرض نماذج أعمالنا" : "Explore Our Live Work"}</span>
+            <span>{lang === "ar" ? "استعرض دراسات الحالة" : "Explore selected case studies"}</span>
             <ArrowUpLeft className="h-3.5 w-3.5" />
           </a>
-          <span className="rounded-full bg-slate-100 px-3 py-1">
-            {lang === "ar" ? "5 أسواق عربية" : "5 Regional Markets"}
-          </span>
-          <span className="rounded-full bg-slate-100 px-3 py-1">
-            {lang === "ar" ? "تسليم مرحلي واضح" : "Clear Milestones"}
-          </span>
         </div>
       </div>
     </section>

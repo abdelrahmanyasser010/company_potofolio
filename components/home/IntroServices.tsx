@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Link from "next/link";
 import {
   ArrowUpLeft,
   Code2,
@@ -20,47 +21,47 @@ const SERVICE_TILES = [
     titleAr: "تطبيقات الجوال",
     titleEn: "Mobile Apps",
     lineAr: "iOS و Android سريعة ومربوطة بالمتاجر.",
-    lineEn: "Fast iOS & Android apps published on stores.",
+    lineEn: "iOS and Android apps built around your product needs.",
   },
   {
-    scope: "ecommerce",
+    scope: "store",
     icon: ShoppingBag,
     titleAr: "متاجر إلكترونية",
     titleEn: "Online Stores",
-    lineAr: "متاجر تبيع بسهولة مع دفع وشحن فوري.",
-    lineEn: "Stores built for higher checkout conversion.",
+    lineAr: "نظّم المنتجات والدفع والشحن في رحلة شراء سهلة.",
+    lineEn: "Online stores with product, checkout, and payment flows.",
   },
   {
-    scope: "corporate",
+    scope: "website",
     icon: Code2,
     titleAr: "مواقع الشركات",
     titleEn: "Corporate Sites",
-    lineAr: "مواقع احترافية سريعة وصديقة لجوجل.",
-    lineEn: "Fast, credible business sites optimized for SEO.",
+    lineAr: "موقع سريع يوضح خدمات شركتك ويسهّل التواصل.",
+    lineEn: "Company websites that clarify services and make contact easy.",
   },
   {
-    scope: "systems",
+    scope: "pos-erp",
     icon: Cpu,
     titleAr: "أنظمة POS والـ ERP",
     titleEn: "POS & ERP Systems",
-    lineAr: "نقاط بيع ومخازن وحسابات في لوحة واحدة.",
+    lineAr: "تابع المبيعات والمخزون والفواتير من نظام واحد.",
     lineEn: "Cloud POS, stock, and finance dashboards.",
   },
   {
-    scope: "edtech",
+    scope: "education",
     icon: GraduationCap,
     titleAr: "منصات تعليمية",
     titleEn: "EdTech & LMS",
-    lineAr: "كورسات، اختبارات محمية، ومتابعة طلاب.",
+    lineAr: "أدِر التعلم والاختبارات وتقدم الطلاب في مكان واحد.",
     lineEn: "Courses, quizzes, and student management.",
   },
   {
-    scope: "upgrade",
+    scope: "existing",
     icon: Wrench,
     titleAr: "تطوير ودعم مستمر",
     titleEn: "Ongoing Support",
-    lineAr: "تحديث الأنظمة القائمة ورفع سرعتها.",
-    lineEn: "Upgrade legacy systems and scale performance.",
+    lineAr: "حسّن نظامك الحالي وأضف مزايا بدون إعادة بنائه.",
+    lineEn: "Updates, fixes, and planned features for existing systems.",
   },
 ];
 
@@ -71,7 +72,7 @@ export const IntroServices: React.FC = () => {
   return (
     <section id="services" className="border-t border-slate-100 bg-[#F8FAFC] py-9 sm:py-14">
       <div className="container-codely">
-        <div className="flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
+        <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <h2 className="text-[22px] font-black tracking-[-0.02em] text-[#0E2346] sm:text-[30px]">
               {lang === "ar" ? "خدماتنا" : "Services"}
@@ -82,6 +83,13 @@ export const IntroServices: React.FC = () => {
                 : "Pick what you need to launch fast."}
             </p>
           </div>
+          <Link
+            href="/services"
+            className="focus-ring inline-flex items-center gap-1.5 self-start rounded-lg px-2 py-1.5 text-xs font-bold text-[#1D4ED8] transition-colors hover:bg-blue-50 sm:self-auto"
+          >
+            <span>{lang === "ar" ? "تفاصيل كل الخدمات" : "Explore all services"}</span>
+            <ArrowUpLeft className="h-3.5 w-3.5" />
+          </Link>
         </div>
 
         {/* Ultra-compact 2x3 Tile Grid on Mobile / 3x2 on Desktop — Zero Scroll Bloat */}

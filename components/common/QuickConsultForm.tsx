@@ -1,16 +1,17 @@
 "use client";
 
-import { FormEvent, useEffect, useState } from "react";
+import { FormEvent, useEffect, useId, useState } from "react";
 import Link from "next/link";
-import { CheckCircle2, MessageCircle } from "lucide-react";
+import { CheckCircle2, ChevronDown, MessageCircle } from "lucide-react";
 import { useLanguage } from "@/lib/context/LanguageContext";
 import { COMPANY_INFO } from "@/lib/data/initialData";
+import { PROJECT_MARKET_OPTIONS } from "@/lib/data/companyProfile";
 import { normalizeProjectScope, PROJECT_SCOPE_OPTIONS } from "@/lib/data/projectScopes";
 import { DirectionalArrow } from "@/components/common/DirectionalArrow";
 import { ProjectScopeDropdown } from "@/components/common/ProjectScopeDropdown";
 
 export function QuickConsultForm({
-  presetType = "store",
+  presetType = "not-sure",
   variant = "modal",
   onDone,
 }: {
@@ -19,10 +20,14 @@ export function QuickConsultForm({
   onDone?: () => void;
 }) {
   const { lang, t } = useLanguage();
+  const optionalDetailsId = useId();
   const [scope, setScope] = useState(() => normalizeProjectScope(presetType));
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
+  const [market, setMarket] = useState("");
+  const [budget, setBudget] = useState("");
   const [note, setNote] = useState("");
+  const [showOptionalDetails, setShowOptionalDetails] = useState(false);
   const [sent, setSent] = useState(false);
 
   useEffect(() => {
@@ -37,10 +42,18 @@ export function QuickConsultForm({
 
     const selected = PROJECT_SCOPE_OPTIONS.find((c) => c.id === scope);
     const scopeLabel = selected ? (lang === "ar" ? selected.ar : selected.en) : scope;
+    const selectedMarket = PROJECT_MARKET_OPTIONS.find((option) => option.id === market);
+    const marketLabel = selectedMarket
+      ? lang === "ar"
+        ? selectedMarket.ar
+        : selectedMarket.en
+      : lang === "ar"
+        ? "غير محدد"
+        : "Not specified";
     const text =
       lang === "ar"
-        ? `مرحبًا Codely — طلب استشارة سريعة\n\nالاسم: ${name.trim()}\nرقم الواتساب: ${phone.trim()}\nنوع المشروع: ${scopeLabel}\nالنشاط / التفاصيل: ${note.trim() || "غير محدد"}`
-        : `Hello Codely — Quick Project Consultation\n\nName: ${name.trim()}\nWhatsApp: ${phone.trim()}\nProject Type: ${scopeLabel}\nDetails: ${note.trim() || "Not specified"}`;
+        ? `مرحبًا Codely — طلب استشارة سريعة\n\nالاسم: ${name.trim()}\nرقم الواتساب: ${phone.trim()}\nنوع المشروع: ${scopeLabel}\nالسوق: ${marketLabel}\nالميزانية التقريبية: ${budget.trim() || "غير محددة"}\nالنشاط / التفاصيل: ${note.trim() || "غير محدد"}`
+        : `Hello Codely — Quick Project Consultation\n\nName: ${name.trim()}\nWhatsApp: ${phone.trim()}\nProject Type: ${scopeLabel}\nMarket: ${marketLabel}\nApproximate budget: ${budget.trim() || "Not specified"}\nDetails: ${note.trim() || "Not specified"}`;
 
     window.open(
       `https://wa.me/${COMPANY_INFO.whatsapp}?text=${encodeURIComponent(text)}`,
@@ -99,20 +112,81 @@ export function QuickConsultForm({
         />
       </div>
 
-      <input
-        type="text"
-        value={note}
-        onChange={(e) => {
-          setNote(e.target.value);
-          setSent(false);
-        }}
-        placeholder={t(
-          "مجال نشاطك أو المطلوب باختصار (متجر، موقع، تطبيق)",
-          "Industry or brief note (e.g. online store, app)"
+      <div>
+        <button
+          type="button"
+          aria-expanded={showOptionalDetails}
+          aria-controls={`${optionalDetailsId}-fields`}
+          onClick={() => setShowOptionalDetails((value) => !value)}
+          className="focus-ring inline-flex min-h-9 items-center gap-1.5 rounded-lg px-2 text-xs font-semibold text-[#526074] transition-colors hover:bg-slate-100 hover:text-[#0E2346]"
+        >
+          <span>
+            {showOptionalDetails
+              ? t("إخفاء التفاصيل الاختيارية", "Hide optional details")
+              : t("أضف السوق والميزانية أو تفاصيل أخرى (اختياري)", "Add market, budget or other details (optional)")}
+          </span>
+          <ChevronDown className={`h-3.5 w-3.5 transition-transform ${showOptionalDetails ? "rotate-180" : ""}`} />
+        </button>
+
+        {showOptionalDetails && (
+          <div id={`${optionalDetailsId}-fields`} className="mt-2 space-y-2">
+            <div className="grid gap-2 sm:grid-cols-2">
+              <label className="sr-only" htmlFor={`${optionalDetailsId}-market`}>
+                {t("دولة المشروع (اختياري)", "Project country (optional)")}
+              </label>
+              <select
+                id={`${optionalDetailsId}-market`}
+                value={market}
+                onChange={(e) => {
+                  setMarket(e.target.value);
+                  setSent(false);
+                }}
+                className="form-field h-10 py-2 text-xs sm:text-sm"
+              >
+                <option value="">{t("دولة المشروع (اختياري)", "Project country (optional)")}</option>
+                {PROJECT_MARKET_OPTIONS.map((option) => (
+                  <option key={option.id} value={option.id}>
+                    {t(option.ar, option.en)}
+                  </option>
+                ))}
+              </select>
+
+              <label className="sr-only" htmlFor={`${optionalDetailsId}-budget`}>
+                {t("ميزانية تقريبية والعملة (اختياري)", "Approximate budget and currency (optional)")}
+              </label>
+              <input
+                id={`${optionalDetailsId}-budget`}
+                type="text"
+                value={budget}
+                onChange={(e) => {
+                  setBudget(e.target.value);
+                  setSent(false);
+                }}
+                placeholder={t("ميزانية تقريبية والعملة (اختياري)", "Approximate budget and currency (optional)")}
+                className="form-field h-10 py-2 text-xs sm:text-sm"
+              />
+            </div>
+
+            <label className="sr-only" htmlFor={`${optionalDetailsId}-note`}>
+              {t("مجال نشاطك أو ملخص سريع", "Industry or brief note")}
+            </label>
+            <textarea
+              id={`${optionalDetailsId}-note`}
+              value={note}
+              onChange={(e) => {
+                setNote(e.target.value);
+                setSent(false);
+              }}
+              rows={2}
+              placeholder={t(
+                "مجال نشاطك أو المطلوب باختصار (اختياري)",
+                "Industry or a short project brief (optional)"
+              )}
+              className="form-field resize-y py-2 text-xs sm:text-sm"
+            />
+          </div>
         )}
-        aria-label={t("مجال نشاطك أو ملخص سريع", "Industry or brief note")}
-        className={`form-field py-2 text-xs sm:text-sm ${isInline ? "h-10" : "h-11"}`}
-      />
+      </div>
 
       {sent && (
         <div className="flex items-center gap-2 rounded-lg border border-[#BBF7D0] bg-[#F0FDF4] px-3 py-2 text-xs font-medium text-[#166534]">
@@ -143,6 +217,11 @@ export function QuickConsultForm({
           </Link>
         )}
       </div>
+      {isInline && (
+        <p className="text-center text-[10px] leading-5 text-[#64748B]">
+          {t("ستراجع الرسالة في واتساب قبل إرسالها.", "Review the prepared message in WhatsApp before sending it.")}
+        </p>
+      )}
     </form>
   );
 }

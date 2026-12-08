@@ -6,17 +6,13 @@ import { Blocks, Braces, Layers3, MessageSquareMore, ServerCog, ShieldCheck, Sma
 import { useLanguage } from "@/lib/context/LanguageContext";
 import { SectionHeading } from "@/components/common/SectionHeading";
 import { DirectionalArrow } from "@/components/common/DirectionalArrow";
+import { COMPANY_MARKETS } from "@/lib/data/companyProfile";
+import { INITIAL_PORTFOLIO, INITIAL_SERVICES } from "@/lib/data/initialData";
 
 export default function AboutPage() {
   const { t } = useLanguage();
 
-  const markets = [
-    ["EG", t("مصر", "Egypt")],
-    ["SA", t("السعودية", "Saudi Arabia")],
-    ["KW", t("الكويت", "Kuwait")],
-    ["OM", t("عُمان", "Oman")],
-    ["JO", t("الأردن", "Jordan")],
-  ];
+  const markets = COMPANY_MARKETS.map(({ code, ar, en }) => [code, t(ar, en)] as const);
 
   const expertise = [
     ["POS", t("أنظمة نقاط البيع والمحاسبة", "POS & accounting systems")],
@@ -81,8 +77,8 @@ export default function AboutPage() {
             </div>
             <h1 className="mt-4 max-w-3xl text-balance text-3xl font-bold text-[#0E2346] sm:text-4xl md:text-5xl">
               {t(
-                "فريق هندسي متكامل بخبرات مجمعة تتجاوز 15 عامًا.",
-                "A full-stack engineering studio with 15+ years of combined experience."
+                "فريق هندسي متكامل لتصميم وبناء المنتجات الرقمية.",
+                "An engineering studio for designing and building digital products."
               )}
             </h1>
             <p className="mt-5 max-w-2xl text-sm leading-7 text-[#4E5D78] md:text-base">
@@ -121,9 +117,9 @@ export default function AboutPage() {
         <div className="container-codely">
           <div className="grid gap-5 md:grid-cols-3">
             {[
-              ["15+", t("سنة خبرات مجمعة داخل الفريق", "years of combined team experience")],
-              ["5", t("أسواق عربية عملنا عليها", "regional markets served")],
-              ["4", t("مسارات: تطبيقات، مواقع، متاجر، وأنظمة", "pillars: apps, web, stores, and systems")],
+              [String(INITIAL_PORTFOLIO.length), t("مشروع معروض في ملف الأعمال", "projects showcased in the portfolio")],
+              [String(COMPANY_MARKETS.length), t("أسواق ضمن نطاق الخدمة", "regional target markets")],
+              [String(INITIAL_SERVICES.length), t("مجالات خدمة", "service lines")],
             ].map(([num, label]) => (
               <div key={num} className="rounded-xl border border-[#E4EAF1] bg-white p-7">
                 <div dir="ltr" className="w-fit text-4xl font-bold text-[#0E2346]">

@@ -4,6 +4,7 @@ import { FormEvent, useEffect, useMemo, useState } from "react";
 import { Check, Copy, Mail, MessageCircle, Phone, Send } from "lucide-react";
 import { useLanguage } from "@/lib/context/LanguageContext";
 import { COMPANY_INFO } from "@/lib/data/initialData";
+import { PROJECT_MARKET_OPTIONS } from "@/lib/data/companyProfile";
 import { normalizeProjectScope, PROJECT_SCOPE_OPTIONS, type ProjectScopeId } from "@/lib/data/projectScopes";
 import { ProjectScopeDropdown } from "@/components/common/ProjectScopeDropdown";
 
@@ -24,6 +25,8 @@ export default function ContactPage() {
     email: string;
     phone: string;
     type: ProjectScopeId;
+    market: string;
+    budget: string;
     stage: string;
     message: string;
   }>({
@@ -31,7 +34,9 @@ export default function ContactPage() {
     company: "",
     email: "",
     phone: "",
-    type: "store",
+    type: "not-sure",
+    market: "",
+    budget: "",
     stage: "idea",
     message: "",
   });
@@ -48,7 +53,9 @@ export default function ContactPage() {
     const stage = stages.find((x) => x[0] === form.stage);
     const typeLabel = type ? (lang === "ar" ? type.ar : type.en) : form.type;
     const stageLabel = stage ? stage[lang === "ar" ? 1 : 2] : form.stage;
-    return `Codely Project Inquiry\n\nName: ${form.name}\nCompany: ${form.company || "-"}\nEmail: ${form.email}\nPhone / WhatsApp: ${form.phone}\nProject type: ${typeLabel}\nCurrent stage: ${stageLabel}\n\nProject details:\n${form.message}`;
+    const market = PROJECT_MARKET_OPTIONS.find((option) => option.id === form.market);
+    const marketLabel = market ? (lang === "ar" ? market.ar : market.en) : "-";
+    return `Codely Project Inquiry\n\nName: ${form.name}\nCompany: ${form.company || "-"}\nEmail: ${form.email}\nPhone / WhatsApp: ${form.phone}\nProject type: ${typeLabel}\nProject market: ${marketLabel}\nApproximate budget: ${form.budget || "-"}\nCurrent stage: ${stageLabel}\n\nProject details:\n${form.message}`;
   }, [form, lang]);
 
   const submitEmail = (e?: FormEvent) => {
@@ -152,6 +159,30 @@ export default function ContactPage() {
                   className="form-field"
                   placeholder={t("مثال: +20 102 381 7658", "Example: +20 102 381 7658")}
                   dir="ltr"
+                />
+              </label>
+              <label className="form-label">
+                <span>{t("سوق المشروع (اختياري)", "Project market (optional)")}</span>
+                <select
+                  value={form.market}
+                  onChange={(e) => setForm({ ...form, market: e.target.value })}
+                  className="form-field"
+                >
+                  <option value="">{t("اختار الدولة لو محددة", "Select a country if known")}</option>
+                  {PROJECT_MARKET_OPTIONS.map((option) => (
+                    <option key={option.id} value={option.id}>
+                      {t(option.ar, option.en)}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <label className="form-label">
+                <span>{t("ميزانية تقريبية والعملة (اختياري)", "Approximate budget and currency (optional)")}</span>
+                <input
+                  value={form.budget}
+                  onChange={(e) => setForm({ ...form, budget: e.target.value })}
+                  className="form-field"
+                  placeholder={t("مثال: ٥٠٬٠٠٠ جنيه", "Example: EGP 50,000")}
                 />
               </label>
             </div>
