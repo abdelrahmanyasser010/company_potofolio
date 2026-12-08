@@ -4,6 +4,7 @@ import "./globals.css";
 import { LanguageProvider } from "@/lib/context/LanguageContext";
 import { QuickContactProvider } from "@/lib/context/QuickContactContext";
 import { Navbar } from "@/components/layout/Navbar";
+import { ScrollRevealObserver } from "@/components/layout/ScrollRevealObserver";
 import { Footer } from "@/components/layout/Footer";
 import { FloatingActions } from "@/components/layout/FloatingActions";
 import { QuickContactModal } from "@/components/common/QuickContactModal";
@@ -44,6 +45,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <LanguageProvider>
           <QuickContactProvider>
             <Navbar />
+            <ScrollRevealObserver />
             <main className="overflow-x-clip">{children}</main>
             <Footer />
             <FloatingActions />

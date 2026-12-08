@@ -55,7 +55,7 @@ export function FeaturedShowcaseSlider() {
   };
 
   return (
-    <section id="portfolio" className="section-space border-b border-[#E4EAF1] bg-white">
+    <section id="portfolio" data-reveal className="section-space scroll-reveal border-b-2 border-[#211A2E] bg-[#FFF9E9]">
       <div className="container-codely">
         <div className="mb-6 flex flex-col items-start justify-between gap-4 md:mb-10 md:flex-row md:items-end">
           <div>
@@ -79,7 +79,7 @@ export function FeaturedShowcaseSlider() {
               type="button"
               onClick={() => goTo(index - 1)}
               aria-label={t("المشروع السابق", "Previous showcase")}
-              className="focus-ring grid h-9 w-9 place-items-center rounded-full border border-[#D4DCE6] bg-white text-[#0E2346] transition-colors hover:border-[#94A3B8] hover:bg-[#F6F8FB] md:h-10 md:w-10"
+              className="focus-ring grid h-9 w-9 place-items-center rounded-full border-2 border-[#211A2E] bg-white text-[#211A2E] shadow-[0_2px_0_#211a2e] transition-all hover:-translate-y-0.5 hover:bg-[#D7FF59] hover:shadow-[0_3px_0_#211a2e] md:h-10 md:w-10"
             >
               <PrevIcon className="h-4 w-4" />
             </button>
@@ -90,7 +90,7 @@ export function FeaturedShowcaseSlider() {
               type="button"
               onClick={() => goTo(index + 1)}
               aria-label={t("المشروع التالي", "Next showcase")}
-              className="focus-ring grid h-9 w-9 place-items-center rounded-full border border-[#D4DCE6] bg-white text-[#0E2346] transition-colors hover:border-[#94A3B8] hover:bg-[#F6F8FB] md:h-10 md:w-10"
+              className="focus-ring grid h-9 w-9 place-items-center rounded-full border-2 border-[#211A2E] bg-white text-[#211A2E] shadow-[0_2px_0_#211a2e] transition-all hover:-translate-y-0.5 hover:bg-[#D7FF59] hover:shadow-[0_3px_0_#211a2e] md:h-10 md:w-10"
             >
               <NextIcon className="h-4 w-4" />
             </button>
@@ -113,13 +113,13 @@ export function FeaturedShowcaseSlider() {
           {items.map((item, idx) => (
             <article
               key={item.slug}
-              className="flex w-[84vw] max-w-[325px] shrink-0 snap-start flex-col overflow-hidden rounded-2xl border border-[#DCE5F0] bg-white shadow-[0_6px_20px_rgba(15,23,42,0.05)]"
+              className="flex w-full max-w-none shrink-0 snap-start flex-col overflow-hidden rounded-2xl border-2 border-[#211A2E] bg-white shadow-[5px_5px_0_#211a2e]"
             >
-              <Link href={`/portfolio/${item.slug}`} className="focus-ring relative aspect-[16/10] w-full overflow-hidden border-b border-[#E6EBF2]">
+              <Link href={`/portfolio/${item.slug}`} className="focus-ring relative aspect-[16/10] w-full overflow-hidden border-b-2 border-[#211A2E]">
                 <ProjectVisual project={item} compact />
                 <span
                   dir="ltr"
-                  className="pointer-events-none absolute top-3 start-3 rounded-full bg-[#0E2346]/85 px-2.5 py-0.5 font-mono text-[10px] font-bold text-white"
+                  className="pointer-events-none absolute top-3 start-3 rounded-full border-2 border-[#211A2E] bg-[#D7FF59] px-2.5 py-0.5 font-mono text-[10px] font-black text-[#211A2E] shadow-[2px_2px_0_#211a2e]"
                 >
                   {String(idx + 1).padStart(2, "0")} / {String(items.length).padStart(2, "0")}
                 </span>
@@ -139,7 +139,7 @@ export function FeaturedShowcaseSlider() {
                   {t(item.summary_ar, item.summary_en)}
                 </p>
 
-                <div className="mt-3 space-y-2 border-t border-[#EEF2F7] pt-3">
+                <div className="mt-3 space-y-2 border-t-2 border-[#211A2E]/15 pt-3">
                   <p className="line-clamp-2 text-[11px] leading-5 text-[#475569]">
                     <span className="font-bold text-[#0E2346]">{t("التحدي: ", "Challenge: ")}</span>
                     {t(item.challenge_ar, item.challenge_en)}
@@ -176,9 +176,9 @@ export function FeaturedShowcaseSlider() {
 
         {/* Desktop split editorial card */}
         <div className="hidden md:block">
-          <article className="overflow-hidden rounded-3xl border border-[#DCE5F0] bg-white p-8 shadow-[0_12px_36px_rgba(15,23,42,0.05)] lg:p-10">
+          <article className="overflow-hidden rounded-3xl border-2 border-[#211A2E] bg-white p-8 shadow-[8px_8px_0_#211a2e] lg:p-10">
             <div className="grid items-center gap-8 lg:grid-cols-[1.08fr_.92fr] lg:gap-10">
-              <div className="aspect-[16/10] overflow-hidden rounded-2xl border border-[#E4EAF1]">
+              <div className="aspect-[16/10] overflow-hidden rounded-2xl border-2 border-[#211A2E] shadow-[4px_4px_0_#211a2e]">
                 <ProjectVisual project={current} />
               </div>
 
@@ -196,7 +196,7 @@ export function FeaturedShowcaseSlider() {
                   {t(current.summary_ar, current.summary_en)}
                 </p>
 
-                <div className="mt-4 grid gap-3 rounded-xl border border-[#E4EAF1] bg-[#F8FAFC] p-4 text-xs leading-6 text-[#475569] sm:grid-cols-2">
+                <div className="mt-4 grid gap-3 rounded-xl border-2 border-[#211A2E] bg-[#EEE5FF] p-4 text-xs leading-6 text-[#475569] sm:grid-cols-2">
                   <p>
                     <span className="font-bold text-[#0E2346]">{t("التحدي", "Challenge")}</span>
                     <br />
@@ -209,7 +209,7 @@ export function FeaturedShowcaseSlider() {
                   </p>
                 </div>
 
-                <div className="mt-5 grid grid-cols-2 gap-3 rounded-xl border border-[#E4EAF1] bg-[#F8FAFC] p-3.5 text-xs">
+                <div className="mt-5 grid grid-cols-2 gap-3 rounded-xl border-2 border-[#211A2E] bg-[#C9EBFF] p-3.5 text-xs">
                   <div>
                     <div className="text-[11px] font-medium text-[#475569]">{t("السوق / الدولة", "Market")}</div>
                     <div className="mt-1 inline-flex items-center gap-1 font-bold text-[#0E2346]">
@@ -233,7 +233,7 @@ export function FeaturedShowcaseSlider() {
                   {current.technologies.slice(0, 4).map((tech) => (
                     <span
                       key={tech}
-                      className="rounded-md border border-[#E4EAF1] bg-white px-2.5 py-1 text-[11px] font-semibold text-[#334155]"
+                      className="rounded-full border border-[#211A2E] bg-[#FFF0A6] px-2.5 py-1 text-[11px] font-bold text-[#211A2E]"
                     >
                       {tech}
                     </span>
@@ -263,10 +263,10 @@ export function FeaturedShowcaseSlider() {
                 key={item.slug}
                 type="button"
                 onClick={() => goTo(idx)}
-                className={`focus-ring shrink-0 rounded-full px-3.5 py-1.5 text-xs font-bold transition-colors ${
+                className={`focus-ring shrink-0 rounded-full border-2 px-3.5 py-1.5 text-xs font-black shadow-[0_2px_0_#211a2e] transition-all ${
                   idx === index
-                    ? "bg-[#0E2346] text-white"
-                    : "border border-[#DCE3ED] bg-white text-[#334155] hover:border-[#94A3B8] hover:text-[#0E2346]"
+                    ? "border-[#211A2E] bg-[#D7FF59] text-[#211A2E]"
+                    : "border-[#211A2E] bg-white text-[#5E576E] hover:-translate-y-0.5 hover:bg-[#EEE5FF]"
                 }`}
               >
                 {t(item.title_ar, item.title_en)}

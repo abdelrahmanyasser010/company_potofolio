@@ -28,19 +28,19 @@ export function SectorMarqueeBand() {
   return (
     <section
       aria-label={t("أنظمة وقطاعات العمل", "Systems and industries")}
-      className="marquee-wrapper relative overflow-hidden border-b border-[#E4EAF1] bg-[#F6F8FB] py-6"
+      className="marquee-wrapper relative overflow-hidden border-b-2 border-[#211A2E] bg-[#EEE5FF] py-6"
     >
-      <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-10 bg-gradient-to-r from-[#F6F8FB] to-transparent sm:w-20" />
-      <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-10 bg-gradient-to-l from-[#F6F8FB] to-transparent sm:w-20" />
+      <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-10 bg-gradient-to-r from-[#EEE5FF] to-transparent sm:w-20" />
+      <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-10 bg-gradient-to-l from-[#EEE5FF] to-transparent sm:w-20" />
 
       <div dir="ltr" className="space-y-2.5">
         <div className="marquee-track-ltr gap-2.5">
           {[...topBand, ...topBand].map((item, index) => (
             <div
               key={`${item.en}-top-${index}`}
-              className="flex shrink-0 items-center gap-2 rounded-full border border-[#DCE5F0] bg-white px-4 py-2 text-xs font-bold text-[#0E2346]"
+              className="flex shrink-0 items-center gap-2 rounded-full border-2 border-[#211A2E] bg-[#D7FF59] px-4 py-2 text-xs font-black text-[#211A2E] shadow-[2px_2px_0_#211a2e]"
             >
-              <span className="h-1.5 w-1.5 rounded-full bg-[#1D4ED8]" />
+              <span className="h-1.5 w-1.5 rounded-full border border-[#211A2E] bg-[#FFD5E9]" />
               <span>{t(item.ar, item.en)}</span>
             </div>
           ))}
@@ -50,9 +50,9 @@ export function SectorMarqueeBand() {
           {[...bottomBand, ...bottomBand].map((item, index) => (
             <div
               key={`${item.en}-btm-${index}`}
-              className="flex shrink-0 items-center gap-2 rounded-full border border-[#DCE5F0] bg-white px-4 py-2 text-xs font-semibold text-[#334155]"
+              className="flex shrink-0 items-center gap-2 rounded-full border-2 border-[#211A2E] bg-white px-4 py-2 text-xs font-bold text-[#211A2E] shadow-[2px_2px_0_#211a2e]"
             >
-              <span className="h-1 w-1 rounded-full bg-[#64748B]" />
+              <span className="h-1.5 w-1.5 rounded-full border border-[#211A2E] bg-[#C9EBFF]" />
               <span>{t(item.ar, item.en)}</span>
             </div>
           ))}

@@ -28,7 +28,7 @@ export const PartnersMarquee: React.FC = () => {
   const { lang } = useLanguage();
 
   return (
-    <section className="overflow-x-clip border-t border-slate-100 bg-white py-9 sm:py-16">
+    <section data-reveal className="scroll-reveal overflow-x-clip border-y-2 border-[#211A2E] bg-white py-9 sm:py-16">
       <div className="container-codely">
         <div className="grid gap-8 lg:grid-cols-2 lg:items-start lg:gap-12">
           <div className="min-w-0">
@@ -42,12 +42,12 @@ export const PartnersMarquee: React.FC = () => {
             </p>
 
             <div className="mt-4 space-y-2">
-              {EXPECTATIONS.map((item) => (
+              {EXPECTATIONS.map((item, index) => (
                 <div
                   key={item.en}
-                  className="flex items-start gap-2.5 rounded-xl border border-blue-100 bg-blue-50/40 px-3.5 py-2.5 text-[13px] font-bold text-[#0E2346]"
+                  className={`flex items-start gap-2.5 rounded-xl border-2 border-[#211A2E] px-3.5 py-2.5 text-[13px] font-bold text-[#211A2E] shadow-[3px_3px_0_#211a2e] ${["bg-[#EEE5FF]", "bg-[#D7FF59]", "bg-[#C9EBFF]", "bg-[#FFD5E9]"][index]}`}
                 >
-                  <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#1D4ED8] text-white">
+                  <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full border-2 border-[#211A2E] bg-white text-[#211A2E]">
                     <Check className="h-3 w-3" />
                   </span>
                   <span>{lang === "ar" ? item.ar : item.en}</span>
@@ -64,13 +64,13 @@ export const PartnersMarquee: React.FC = () => {
               {lang === "ar" ? "من فهم الفكرة إلى الإطلاق والدعم." : "From understanding the brief to launch and support."}
             </p>
 
-            <div className="-mx-4 mt-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-2 no-scrollbar sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 sm:pb-0">
-              {DELIVERY_STEPS.map((step) => (
+            <div className="mt-4 grid grid-cols-2 gap-3">
+              {DELIVERY_STEPS.map((step, index) => (
                 <div
                   key={step.num}
-                  className="w-[62vw] max-w-[230px] shrink-0 snap-start rounded-[16px] border border-slate-200 bg-[#F8FAFC] p-4 sm:w-auto sm:max-w-none"
+                  className={`w-auto max-w-none rounded-[18px] border-2 border-[#211A2E] p-4 shadow-[4px_4px_0_#211a2e] ${["bg-[#D7FF59]", "bg-[#EEE5FF]", "bg-[#C9EBFF]", "bg-[#FFD5E9]"][index]}`}
                 >
-                  <span className="text-[18px] font-black text-[#1D4ED8]">{step.num}</span>
+                  <span className="inline-flex rounded-full border-2 border-[#211A2E] bg-white px-2 py-0.5 text-[13px] font-black text-[#7651ED]">{step.num}</span>
                   <h4 className="mt-1.5 text-[14.5px] font-black text-[#0E2346]">
                     {lang === "ar" ? step.arTitle : step.enTitle}
                   </h4>

@@ -5,13 +5,18 @@
 :root {
   --bg: #ffffff;
   --surface: #ffffff;
-  --surface-muted: #f6f8fb;
-  --border: #e4eaf1;
-  --border-strong: #cfd8e4;
-  --ink: #0e2346;
-  --muted: #4e5d78;
-  --subtle: #697892;
-  --accent: #1d4ed8;
+  --surface-muted: #f6f0ff;
+  --border: #e5deef;
+  --border-strong: #261e32;
+  --ink: #211a2e;
+  --muted: #5e576e;
+  --subtle: #777087;
+  --accent: #7651ed;
+  --accent-lime: #d7ff59;
+  --accent-lavender: #eee5ff;
+  --accent-pink: #ffd5e9;
+  --accent-sky: #c9ebff;
+  --accent-butter: #fff0a6;
 }
 
 * {
@@ -47,7 +52,7 @@ html[dir="rtl"] body {
 }
 
 ::selection {
-  background: rgba(29, 78, 216, 0.14);
+  background: var(--accent-lime);
   color: var(--ink);
 }
 
@@ -55,12 +60,12 @@ html[dir="rtl"] body {
   width: 9px;
 }
 ::-webkit-scrollbar-track {
-  background: #f1f5f9;
+  background: #f2ecfa;
 }
 ::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
+  background: #7651ed;
   border-radius: 20px;
-  border: 2px solid #f1f5f9;
+  border: 2px solid #f2ecfa;
 }
 
 .text-balance {
@@ -84,7 +89,27 @@ html[dir="rtl"] body {
 }
 
 .eyebrow {
-  @apply inline-flex items-center gap-2 text-[11px] font-bold tracking-[0.14em] uppercase text-[#525b6c];
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  background: var(--accent-lavender);
+  padding: 0.3rem 0.75rem;
+  box-shadow: 2px 2px 0 var(--ink);
+  color: var(--ink);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.eyebrow > span:first-child {
+  flex: 0 0 auto;
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+  background: var(--accent-lime);
+  box-shadow: 1px 1px 0 var(--ink);
 }
 
 .display-title {
@@ -116,60 +141,104 @@ html[dir="rtl"] h3 {
 
 .hero-wash {
   background:
-    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(29, 78, 216, 0.055), transparent 70%),
-    linear-gradient(180deg, #ffffff 0%, #f8fafd 100%);
+    radial-gradient(ellipse 55% 52% at 10% 16%, rgba(215, 255, 89, 0.28), transparent 72%),
+    radial-gradient(ellipse 48% 54% at 94% 35%, rgba(202, 176, 255, 0.34), transparent 74%),
+    linear-gradient(145deg, #fff 8%, #f5efff 58%, #fff9e9 100%);
+}
+
+.hero-wash::before,
+.hero-wash::after {
+  position: absolute;
+  z-index: 0;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  content: "";
+  pointer-events: none;
+}
+
+.hero-wash::before {
+  inset-block-start: 18%;
+  inset-inline-start: max(3%, calc((100vw - 1320px) / 2));
+  width: 54px;
+  height: 54px;
+  background: var(--accent-lime);
+  box-shadow: 4px 4px 0 var(--ink);
+  transform: rotate(-14deg);
+}
+
+.hero-wash::after {
+  inset-block-end: 18%;
+  inset-inline-end: max(4%, calc((100vw - 1320px) / 2));
+  width: 32px;
+  height: 32px;
+  background: var(--accent-pink);
+  box-shadow: 3px 3px 0 var(--ink);
 }
 
 .surface-card {
   background: var(--surface);
-  border: 1px solid var(--border);
+  border: 2px solid var(--ink);
+  box-shadow: 5px 5px 0 var(--ink);
 }
 
 @layer components {
   .button-primary,
   .button-secondary,
   .button-whatsapp {
-    @apply inline-flex items-center justify-center gap-2 rounded-lg h-11 px-5 text-sm font-semibold transition-colors duration-150;
+    @apply inline-flex items-center justify-center gap-2 rounded-full h-11 px-5 text-sm font-bold transition-all duration-200;
     line-height: 1;
+    border-width: 2px;
+    border-color: var(--ink);
+    box-shadow: 0 3px 0 var(--ink);
   }
 
   .button-primary {
-    background: var(--ink);
+    background: var(--accent);
     color: #ffffff;
-    border: 1px solid var(--ink);
+    border-style: solid;
   }
   .button-primary:hover {
-    background: #1d2638;
-    border-color: #1d2638;
+    background: #6840df;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 0 var(--ink);
   }
 
   .button-secondary {
-    background: var(--surface);
+    background: var(--accent-lavender);
     color: var(--ink);
-    border: 1px solid var(--border-strong);
+    border-style: solid;
   }
   .button-secondary:hover {
-    background: var(--surface-muted);
-    border-color: #9ca3af;
+    background: var(--accent-lime);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 0 var(--ink);
   }
 
   .button-whatsapp {
     background: #15803d;
-    border: 1px solid #15803d;
+    border-style: solid;
     color: #ffffff;
   }
   .button-whatsapp:hover {
     background: #166534;
-    border-color: #166534;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 0 var(--ink);
   }
+}
+
+.button-primary:active,
+.button-secondary:active,
+.button-whatsapp:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 var(--ink);
 }
 
 .button-primary:focus-visible,
 .button-secondary:focus-visible,
 .button-whatsapp:focus-visible,
 .focus-ring:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
+  outline: 3px solid var(--accent-lime);
+  outline-offset: 3px;
 }
 
 .form-label {
@@ -185,21 +254,22 @@ html[dir="rtl"] h3 {
 
 .form-field {
   width: 100%;
-  border: 1px solid #d4dce6;
-  border-radius: 10px;
+  border: 1.5px solid #bdb4ca;
+  border-radius: 14px;
   background: #ffffff;
   padding: 12px 14px;
   color: var(--ink);
   font-size: 14px;
   outline: none;
-  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
 }
 .form-field::placeholder {
   color: #8492a6;
 }
 .form-field:focus {
   border-color: var(--ink);
-  box-shadow: 0 0 0 3px rgba(14, 35, 70, 0.08);
+  background: #fff;
+  box-shadow: 0 0 0 4px rgba(118, 81, 237, 0.18);
 }
 
 .choice-grid {
@@ -213,28 +283,54 @@ html[dir="rtl"] h3 {
 
 .choice-button {
   min-height: 42px;
-  border: 1px solid #d4dce6;
-  border-radius: 10px;
+  border: 1.5px solid var(--ink);
+  border-radius: 14px;
   background: #ffffff;
   color: #4e5d78;
   padding: 8px 12px;
   font-size: 12px;
   font-weight: 600;
-  transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+  box-shadow: 0 2px 0 var(--ink);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease, color 0.18s ease;
 }
 .choice-button:hover {
   color: var(--ink);
-  border-color: #94a3b8;
-  background: #f6f8fb;
+  border-color: var(--ink);
+  background: var(--accent-lavender);
+  transform: translateY(-1px);
+  box-shadow: 0 3px 0 var(--ink);
 }
 .choice-button-active {
-  color: #ffffff;
+  color: var(--ink);
   border-color: var(--ink);
-  background: var(--ink);
+  background: var(--accent-lime);
 }
 .choice-button-active:hover {
-  color: #ffffff;
-  background: #1d2638;
+  color: var(--ink);
+  background: #c9f13e;
+}
+
+.scroll-reveal {
+  transition: opacity 650ms cubic-bezier(0.2, 0.7, 0.2, 1), transform 650ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  will-change: opacity, transform;
+}
+
+html.has-scroll-reveal .scroll-reveal:not(.is-visible) {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+}
+
+html.has-scroll-reveal .scroll-reveal[data-reveal="left"]:not(.is-visible) {
+  transform: translate3d(-24px, 0, 0);
+}
+
+html.has-scroll-reveal .scroll-reveal[data-reveal="right"]:not(.is-visible) {
+  transform: translate3d(24px, 0, 0);
+}
+
+.scroll-reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
 }
 
 @media (max-width: 720px) {
@@ -251,6 +347,20 @@ html[dir="rtl"] h3 {
     scroll-behavior: auto !important;
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
+  }
+
+  .scroll-reveal,
+  .scroll-reveal[data-reveal="left"],
+  .scroll-reveal[data-reveal="right"] {
+    opacity: 1;
+    transform: none;
+  }
+
+  html.has-scroll-reveal .scroll-reveal:not(.is-visible),
+  html.has-scroll-reveal .scroll-reveal[data-reveal="left"]:not(.is-visible),
+  html.has-scroll-reveal .scroll-reveal[data-reveal="right"]:not(.is-visible) {
+    opacity: 1;
+    transform: none;
   }
 }
 
@@ -282,6 +392,10 @@ html[dir="rtl"] h3 {
   display: flex;
   width: max-content;
   animation: codely-marquee-rtl 34s linear infinite;
+}
+
+.footer-marquee-track {
+  animation-duration: 24s;
 }
 
 .marquee-wrapper:hover .marquee-track-ltr,

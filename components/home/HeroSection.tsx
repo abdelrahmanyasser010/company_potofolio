@@ -11,7 +11,8 @@ export const HeroSection: React.FC = () => {
   return (
     <section
       id="hero"
-      className="hero-wash relative overflow-hidden pt-5 pb-7 sm:pt-12 sm:pb-12 lg:pt-14 lg:pb-16"
+      data-reveal
+      className="hero-wash scroll-reveal relative overflow-hidden border-b-2 border-[#211A2E] pt-5 pb-7 sm:pt-12 sm:pb-12 lg:pt-14 lg:pb-16"
     >
       <div className="container-codely relative z-10 flex flex-col items-center text-center">
         {/* Clean Eyebrow */}
@@ -27,7 +28,7 @@ export const HeroSection: React.FC = () => {
           {lang === "ar" ? (
             <>
               نبني{" "}
-              <span className="inline-block rounded-xl bg-[#1D4ED8] px-2.5 py-0.5 text-white">
+              <span className="inline-block rounded-xl border-2 border-[#211A2E] bg-[#D7FF59] px-2.5 py-0.5 text-[#211A2E] shadow-[3px_3px_0_#211a2e]">
                 تطبيقات ومواقع
               </span>{" "}
               وأنظمة تخدم شغلك.
@@ -35,7 +36,7 @@ export const HeroSection: React.FC = () => {
           ) : (
             <>
               We build{" "}
-              <span className="inline-block rounded-xl bg-[#1D4ED8] px-2.5 py-0.5 text-white">
+              <span className="inline-block rounded-xl border-2 border-[#211A2E] bg-[#D7FF59] px-2.5 py-0.5 text-[#211A2E] shadow-[3px_3px_0_#211a2e]">
                 apps, websites
               </span>{" "}
               & systems that power your business.

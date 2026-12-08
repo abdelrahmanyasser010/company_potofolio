@@ -22,6 +22,7 @@ const SERVICE_TILES = [
     titleEn: "Mobile Apps",
     lineAr: "iOS و Android سريعة ومربوطة بالمتاجر.",
     lineEn: "iOS and Android apps built around your product needs.",
+    surface: "bg-[#D7FF59]",
   },
   {
     scope: "store",
@@ -30,6 +31,7 @@ const SERVICE_TILES = [
     titleEn: "Online Stores",
     lineAr: "نظّم المنتجات والدفع والشحن في رحلة شراء سهلة.",
     lineEn: "Online stores with product, checkout, and payment flows.",
+    surface: "bg-[#FFD5E9]",
   },
   {
     scope: "website",
@@ -38,6 +40,7 @@ const SERVICE_TILES = [
     titleEn: "Corporate Sites",
     lineAr: "موقع سريع يوضح خدمات شركتك ويسهّل التواصل.",
     lineEn: "Company websites that clarify services and make contact easy.",
+    surface: "bg-[#C9EBFF]",
   },
   {
     scope: "pos-erp",
@@ -46,6 +49,7 @@ const SERVICE_TILES = [
     titleEn: "POS & ERP Systems",
     lineAr: "تابع المبيعات والمخزون والفواتير من نظام واحد.",
     lineEn: "Cloud POS, stock, and finance dashboards.",
+    surface: "bg-[#EEE5FF]",
   },
   {
     scope: "education",
@@ -54,6 +58,7 @@ const SERVICE_TILES = [
     titleEn: "EdTech & LMS",
     lineAr: "أدِر التعلم والاختبارات وتقدم الطلاب في مكان واحد.",
     lineEn: "Courses, quizzes, and student management.",
+    surface: "bg-[#FFF0A6]",
   },
   {
     scope: "existing",
@@ -62,6 +67,7 @@ const SERVICE_TILES = [
     titleEn: "Ongoing Support",
     lineAr: "حسّن نظامك الحالي وأضف مزايا بدون إعادة بنائه.",
     lineEn: "Updates, fixes, and planned features for existing systems.",
+    surface: "bg-[#FFDECB]",
   },
 ];
 
@@ -70,7 +76,7 @@ export const IntroServices: React.FC = () => {
   const { openModal } = useQuickContact();
 
   return (
-    <section id="services" className="border-t border-slate-100 bg-[#F8FAFC] py-9 sm:py-14">
+    <section id="services" data-reveal className="scroll-reveal border-y-2 border-[#211A2E] bg-[#F4EEFF] py-9 sm:py-14">
       <div className="container-codely">
         <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
           <div>
@@ -94,21 +100,23 @@ export const IntroServices: React.FC = () => {
 
         {/* Ultra-compact 2x3 Tile Grid on Mobile / 3x2 on Desktop — Zero Scroll Bloat */}
         <div className="mt-4 grid grid-cols-2 gap-2.5 sm:mt-6 sm:gap-4 lg:grid-cols-3">
-          {SERVICE_TILES.map((svc) => {
+          {SERVICE_TILES.map((svc, index) => {
             const Icon = svc.icon;
             return (
               <button
                 key={svc.scope}
                 type="button"
                 onClick={() => openModal(svc.scope)}
-                className="group flex flex-col justify-between rounded-[16px] border border-slate-200/90 bg-white p-3.5 text-start transition hover:border-blue-300 hover:shadow-sm sm:p-5"
+                data-reveal
+                style={{ transitionDelay: `${index * 55}ms` }}
+                className={`scroll-reveal group flex flex-col justify-between rounded-[20px] border-2 border-[#211A2E] ${svc.surface} p-3.5 text-start shadow-[4px_4px_0_#211a2e] transition-all hover:-translate-y-1 hover:shadow-[6px_6px_0_#211a2e] sm:p-5`}
               >
                 <div>
                   <div className="flex items-center justify-between gap-2">
-                    <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-blue-50 text-[#1D4ED8] transition group-hover:bg-[#1D4ED8] group-hover:text-white">
+                    <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl border-2 border-[#211A2E] bg-white text-[#211A2E] shadow-[2px_2px_0_#211a2e] transition group-hover:bg-[#7651ED] group-hover:text-white">
                       <Icon className="h-4.5 w-4.5" />
                     </span>
-                    <ArrowUpLeft className="h-4 w-4 text-slate-300 transition group-hover:text-[#1D4ED8]" />
+                    <ArrowUpLeft className="h-4 w-4 text-[#211A2E]/60 transition group-hover:text-[#211A2E]" />
                   </div>
 
                   <h3 className="mt-2.5 text-[14px] font-black text-[#0E2346] sm:text-[16px]">
