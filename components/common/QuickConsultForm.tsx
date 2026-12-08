@@ -118,7 +118,7 @@ export function QuickConsultForm({
           aria-expanded={showOptionalDetails}
           aria-controls={`${optionalDetailsId}-fields`}
           onClick={() => setShowOptionalDetails((value) => !value)}
-          className="focus-ring inline-flex min-h-9 items-center gap-1.5 rounded-lg px-2 text-xs font-semibold text-[#526074] transition-colors hover:bg-slate-100 hover:text-[#0E2346]"
+          className="focus-ring inline-flex min-h-9 items-center gap-1.5 rounded-lg px-2 text-xs font-semibold text-[#52677F] transition-colors hover:bg-slate-100 hover:text-[#0D2743]"
         >
           <span>
             {showOptionalDetails
@@ -210,7 +210,7 @@ export function QuickConsultForm({
           <Link
             href={`/contact?type=${scope}`}
             onClick={onDone}
-            className="focus-ring inline-flex h-10 items-center justify-center gap-1 rounded-lg px-3 text-xs font-semibold text-[#4E5D78] transition-colors hover:bg-[#F6F8FB] hover:text-[#0E2346]"
+            className="focus-ring inline-flex h-10 items-center justify-center gap-1 rounded-lg px-3 text-xs font-semibold text-[#4E5D78] transition-colors hover:bg-[#F6F8FB] hover:text-[#0D2743]"
           >
             <span>{t("نموذج المشروع المفصّل", "Detailed brief")}</span>
             <DirectionalArrow className="h-3.5 w-3.5" animate={false} />
@@ -218,7 +218,7 @@ export function QuickConsultForm({
         )}
       </div>
       {isInline && (
-        <p className="text-center text-[10px] leading-5 text-[#64748B]">
+        <p className="text-center text-[10px] leading-5 text-[#70849A]">
           {t("ستراجع الرسالة في واتساب قبل إرسالها.", "Review the prepared message in WhatsApp before sending it.")}
         </p>
       )}

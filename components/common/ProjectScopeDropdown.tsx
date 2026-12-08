@@ -45,16 +45,16 @@ export function ProjectScopeDropdown({
         onClick={() => setOpen((prev) => !prev)}
         aria-haspopup="listbox"
         aria-expanded={open}
-        className={`focus-ring flex w-full items-center justify-between gap-2 rounded-xl border border-[#D4DCE6] bg-white px-3.5 text-start font-semibold text-[#0E2346] transition-colors hover:border-[#94A3B8] ${
+        className={`focus-ring flex w-full items-center justify-between gap-2 rounded-xl border border-[#D4DCE6] bg-white px-3.5 text-start font-semibold text-[#0D2743] transition-colors hover:border-[#94A3B8] ${
           variant === "compact" ? "h-11 text-xs sm:text-sm" : "h-11 text-sm"
         }`}
       >
         <span className="flex min-w-0 items-center gap-2">
-          <Layers className="h-4 w-4 shrink-0 text-[#1D4ED8]" />
+          <Layers className="h-4 w-4 shrink-0 text-[#1877B9]" />
           <span className="truncate">{t(selected.ar, selected.en)}</span>
         </span>
         <ChevronDown
-          className={`h-4 w-4 shrink-0 text-[#5B6B85] transition-transform duration-150 ${
+          className={`h-4 w-4 shrink-0 text-[#52677F] transition-transform duration-150 ${
             open ? "rotate-180" : ""
           }`}
         />
@@ -79,12 +79,12 @@ export function ProjectScopeDropdown({
                   }}
                   className={`flex w-full items-center justify-between gap-2 px-3.5 py-2.5 text-start text-xs font-semibold transition-colors sm:text-sm ${
                     active
-                      ? "bg-[#EFF6FF] text-[#1D4ED8]"
-                      : "text-[#0E2346] hover:bg-[#F6F8FB]"
+                      ? "bg-[#EFF6FF] text-[#1877B9]"
+                      : "text-[#0D2743] hover:bg-[#F6F8FB]"
                   }`}
                 >
                   <span>{t(option.ar, option.en)}</span>
-                  {active && <Check className="h-3.5 w-3.5 shrink-0 text-[#1D4ED8]" />}
+                  {active && <Check className="h-3.5 w-3.5 shrink-0 text-[#1877B9]" />}
                 </button>
               </li>
             );

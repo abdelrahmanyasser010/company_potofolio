@@ -27,7 +27,7 @@ export function QuickContactModal() {
       role="dialog"
       aria-modal="true"
       aria-label={t("استشارة سريعة لمشروعك", "Quick project consultation")}
-      className="fixed inset-0 z-50 flex items-end justify-center bg-[#0E2346]/60 p-0 backdrop-blur-sm sm:items-center sm:p-4"
+      className="fixed inset-0 z-50 flex items-end justify-center bg-[#0D2743]/60 p-0 backdrop-blur-sm sm:items-center sm:p-4"
     >
       <div
         onClick={(e) => e.stopPropagation()}
@@ -35,11 +35,11 @@ export function QuickContactModal() {
       >
         <div className="flex items-start justify-between gap-4 rounded-t-2xl border-b border-[#E4EAF1] bg-[#F6F8FB] px-5 py-4 sm:px-6">
           <div>
-            <div className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.1em] text-[#1D4ED8]">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#1D4ED8]" />
+            <div className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.1em] text-[#1877B9]">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#1877B9]" />
               {t("تواصل سريع · أقل من دقيقة", "Quick brief · under 1 min")}
             </div>
-            <h2 className="mt-1 text-lg font-bold text-[#0E2346]">
+            <h2 className="mt-1 text-lg font-bold text-[#0D2743]">
               {t("استشارة سريعة وخطة مبدئية لمشروعك", "Free quick scope & project consultation")}
             </h2>
             <p className="mt-1 text-xs leading-5 text-[#4E5D78]">
@@ -54,7 +54,7 @@ export function QuickContactModal() {
             type="button"
             onClick={closeModal}
             aria-label={t("إغلاق النافذة", "Close modal")}
-            className="focus-ring grid h-9 w-9 shrink-0 place-items-center rounded-lg border border-[#D4DCE6] bg-white text-[#0E2346] transition-colors hover:bg-[#F6F8FB]"
+            className="focus-ring grid h-9 w-9 shrink-0 place-items-center rounded-lg border border-[#D4DCE6] bg-white text-[#0D2743] transition-colors hover:bg-[#F6F8FB]"
           >
             <X className="h-4 w-4" />
           </button>

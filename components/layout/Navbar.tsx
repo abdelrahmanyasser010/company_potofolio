@@ -48,30 +48,31 @@ export function Navbar() {
 
   return (
     <header
-      className={`sticky top-0 z-50 px-3 pb-1 pt-2 transition-colors duration-200 ${
-        scrolled ? "bg-white/85 backdrop-blur-xl" : "bg-transparent"
+      className={`sticky top-0 z-50 border-b border-[#E3EAF1] transition-colors duration-200 ${
+        scrolled
+          ? "bg-white/95 shadow-[0_8px_24px_rgba(13,39,67,0.07)] backdrop-blur-xl"
+          : "bg-white/90 backdrop-blur-md"
       }`}
     >
-      <div className={`mx-auto flex h-[62px] w-full max-w-7xl items-center justify-between gap-4 rounded-full border-2 border-[#211A2E] bg-white px-4 shadow-[0_4px_0_#211a2e] transition-shadow sm:px-6 ${scrolled ? "shadow-[0_4px_0_#211a2e,0_12px_22px_rgba(33,26,46,0.08)]" : ""}`}>
-        <Link href="/" className="focus-ring rounded-lg py-1" aria-label="Codely home">
+      <div className="container-codely mx-auto flex h-[66px] w-full max-w-7xl items-center justify-between gap-3 sm:h-[72px]">
+        <Link href="/" className="focus-ring rounded-xl" aria-label="Codely home">
           <BrandLogo tone="dark" />
         </Link>
 
-        <nav className="hidden items-center gap-6 lg:flex">
+        <nav aria-label={lang === "ar" ? "التنقل الرئيسي" : "Main navigation"} className="hidden items-center gap-6 lg:flex">
           {links.map(([href, label]) => {
             const active = href === "/" ? pathname === "/" : pathname.startsWith(href);
             return (
               <Link
                 key={href}
                 href={href}
-                className={`focus-ring relative py-1 text-sm font-semibold transition-colors duration-150 ${
-                  active ? "text-[#0E2346]" : "text-[#5B6B85] hover:text-[#0E2346]"
+                aria-current={active ? "page" : undefined}
+                className={`focus-ring relative py-2 text-sm font-semibold transition-colors duration-150 ${
+                  active ? "text-[#0D2743]" : "text-[#52677F] hover:text-[#126EB5]"
                 }`}
               >
                 {label}
-                {active && (
-                  <span className="absolute inset-x-0 -bottom-[2px] h-[2px] rounded-full bg-[#1D4ED8]" />
-                )}
+                {active && <span className="absolute inset-x-0 -bottom-[2px] h-[2px] rounded-full bg-[#1877B9]" />}
               </Link>
             );
           })}
@@ -81,7 +82,7 @@ export function Navbar() {
           <button
             type="button"
             onClick={toggleLanguage}
-            className="focus-ring inline-flex h-9 items-center justify-center rounded-full border-2 border-[#211A2E] bg-white px-3.5 text-xs font-bold text-[#211A2E] shadow-[0_2px_0_#211a2e] transition-all hover:-translate-y-0.5 hover:bg-[#D7FF59] hover:shadow-[0_3px_0_#211a2e]"
+            className="focus-ring inline-flex h-9 items-center justify-center rounded-lg border border-[#D8E3ED] bg-white px-3.5 text-xs font-bold text-[#0D2743] transition-all hover:-translate-y-0.5 hover:border-[#1877B9] hover:bg-[#F0F6FB] hover:shadow-[0_3px_0_rgba(13,39,67,0.4)] active:translate-y-px"
           >
             {lang === "ar" ? "EN" : "عربي"}
           </button>
@@ -94,18 +95,18 @@ export function Navbar() {
           <button
             type="button"
             onClick={toggleLanguage}
-            className="focus-ring h-9 rounded-full border-2 border-[#211A2E] bg-white px-3 text-xs font-bold text-[#211A2E] shadow-[0_2px_0_#211a2e]"
+            className="focus-ring h-9 rounded-lg border border-[#D8E3ED] bg-white px-3 text-xs font-bold text-[#0D2743] transition-all hover:-translate-y-0.5 hover:border-[#1877B9] hover:shadow-[0_3px_0_rgba(13,39,67,0.4)] active:translate-y-px"
           >
             {lang === "ar" ? "EN" : "AR"}
           </button>
           <button
             type="button"
             onClick={() => setOpen(!open)}
-            className="focus-ring grid h-9 w-9 place-items-center rounded-full border-2 border-[#211A2E] bg-[#EEE5FF] text-[#211A2E] shadow-[0_2px_0_#211a2e] transition-all hover:-translate-y-0.5 hover:bg-[#D7FF59]"
-            aria-label="Menu"
+            className="focus-ring grid h-10 w-10 place-items-center rounded-xl border border-[#D8E3ED] bg-white text-[#0D2743] transition-all hover:-translate-y-0.5 hover:border-[#1877B9] hover:bg-[#F0F6FB] hover:shadow-[0_3px_0_rgba(13,39,67,0.4)] active:translate-y-px"
+            aria-label={lang === "ar" ? "القائمة" : "Menu"}
             aria-expanded={open}
           >
-            {open ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+            {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
         </div>
       </div>
@@ -116,27 +117,29 @@ export function Navbar() {
         aria-valuemin={0}
         aria-valuemax={100}
         aria-valuenow={Math.round(scrollProgress)}
-        className="mx-auto mt-2 h-[5px] w-full max-w-7xl overflow-hidden rounded-full border border-[#211A2E] bg-[#EEE5FF]"
+        className="h-[3px] w-full overflow-hidden bg-[#EAF0F5]"
       >
-        <div
-          className="h-full rounded-full bg-gradient-to-r from-[#7651ED] via-[#D58AFF] to-[#D7FF59] transition-[width] duration-75 ease-out"
-          style={{ width: `${scrollProgress}%` }}
-        />
+        <div className="reading-progress-fill h-full" style={{ width: `${scrollProgress}%` }} />
       </div>
 
       {open && (
-        <div className="mx-auto mt-2 max-w-7xl rounded-2xl border-2 border-[#211A2E] bg-white p-3 shadow-[5px_5px_0_#211a2e] lg:hidden">
-          <nav className="flex flex-col gap-2">
+        <div className="animate-menu-in container-codely mx-auto pb-3 lg:hidden">
+          <nav
+            aria-label={lang === "ar" ? "قائمة الموقع" : "Site menu"}
+            className="flex flex-col gap-1 rounded-2xl border border-[#D8E3ED] bg-white p-2 shadow-[0_12px_28px_rgba(13,39,67,0.1)]"
+          >
             {links.map(([href, label]) => {
               const active = href === "/" ? pathname === "/" : pathname.startsWith(href);
               return (
                 <Link
                   key={href}
                   href={href}
-                  className={`rounded-xl border-2 px-4 py-3 text-sm font-bold transition-colors ${
+                  onClick={() => setOpen(false)}
+                  aria-current={active ? "page" : undefined}
+                  className={`rounded-xl border px-4 py-3 text-sm font-bold transition-colors ${
                     active
-                      ? "border-[#211A2E] bg-[#D7FF59] text-[#211A2E]"
-                      : "border-transparent text-[#5E576E] hover:border-[#211A2E] hover:bg-[#EEE5FF] hover:text-[#211A2E]"
+                      ? "border-[#C8DDED] bg-[#F0F6FB] text-[#0D2743]"
+                      : "border-transparent text-[#52677F] hover:border-[#D8E3ED] hover:bg-[#F7FAFD] hover:text-[#126EB5]"
                   }`}
                 >
                   {label}
@@ -149,7 +152,6 @@ export function Navbar() {
           </nav>
         </div>
       )}
-
     </header>
   );
 }

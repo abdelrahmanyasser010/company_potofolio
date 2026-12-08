@@ -78,21 +78,21 @@ export default function ContactPage() {
   const valid = Boolean(form.name.trim() && form.email.trim() && form.phone.trim() && form.message.trim());
 
   return (
-    <div className="bg-[#F4EEFF]">
-      <section data-reveal className="scroll-reveal border-b-2 border-[#211A2E] bg-[#F4EEFF]">
+    <div className="bg-[#F4F7FA]">
+      <section data-reveal className="scroll-reveal border-b border-[#D8E3ED] bg-[#F4F7FA]">
         <div className="container-codely py-14 md:py-20">
           <div className="max-w-3xl">
             <div className="eyebrow">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#1D4ED8]" />
+              <span className="h-1.5 w-1.5 rounded-full bg-[#1877B9]" />
               {t("ابدأ مشروعك", "Start a project")}
             </div>
-            <h1 className="mt-4 text-balance text-3xl font-black text-[#211A2E] sm:text-4xl md:text-5xl">
+            <h1 className="mt-4 text-balance text-3xl font-black text-[#0D2743] sm:text-4xl md:text-5xl">
               {t(
                 "شاركنا متطلبات مشروعك، وسنحدد معك النطاق وخطة التنفيذ.",
                 "Share your project requirements, and we will outline the scope and execution plan."
               )}
             </h1>
-            <p className="mt-5 max-w-2xl text-sm leading-7 text-[#5E576E] md:text-base">
+            <p className="mt-5 max-w-2xl text-sm leading-7 text-[#52677F] md:text-base">
               {t(
                 "لا يتطلب الأمر تفاصيل مكتملة فورًا؛ يمكنك إرسال ملخص الفكرة أو النظام الحالي وسنراجعه معك بوضوح.",
                 "You do not need finalized specs upfront. Share an idea brief or existing system context and we will review it directly."
@@ -102,17 +102,17 @@ export default function ContactPage() {
         </div>
       </section>
 
-      <section data-reveal className="scroll-reveal section-space bg-[#F4EEFF]">
+      <section data-reveal className="scroll-reveal section-space bg-[#F4F7FA]">
         <div className="container-codely grid gap-8 lg:grid-cols-[1.15fr_.85fr]">
-          <form onSubmit={submitEmail} data-reveal className="scroll-reveal rounded-[24px] border-2 border-[#211A2E] bg-white p-6 shadow-[8px_8px_0_#211a2e] md:p-8">
+          <form onSubmit={submitEmail} data-reveal className="scroll-reveal rounded-3xl border border-[#D8E3ED] bg-white p-6 shadow-[0_18px_42px_rgba(13,39,67,0.08)] md:p-8">
             <div className="mb-7">
-              <span className="mb-2 inline-flex rounded-full border-2 border-[#211A2E] bg-[#D7FF59] px-3 py-1 text-[10px] font-black uppercase tracking-[0.12em] text-[#211A2E] shadow-[2px_2px_0_#211a2e]">
+              <span className="mb-2 inline-flex rounded-lg border border-[#D8E3ED] bg-[#F0F6FB] px-3 py-1 text-[10px] font-black uppercase tracking-[0.12em] text-[#0D2743]">
                 {t("خطوتك الأولى", "Your first step")}
               </span>
-              <h2 className="text-xl font-black text-[#211A2E] sm:text-2xl">
+              <h2 className="text-xl font-black text-[#0D2743] sm:text-2xl">
                 {t("تفاصيل التواصل والمشروع", "Contact & project details")}
               </h2>
-              <p className="mt-1.5 text-sm text-[#5E576E]">
+              <p className="mt-1.5 text-sm text-[#52677F]">
                 {t(
                   "أدخل البيانات الأساسية لإرسال ملخص الطلب عبر واتساب أو البريد.",
                   "Fill in the essentials to send your project brief via WhatsApp or email."
@@ -267,12 +267,12 @@ export default function ContactPage() {
           </form>
 
           <aside className="space-y-5">
-            <div data-reveal="right" className="scroll-reveal rounded-[24px] border-2 border-[#211A2E] bg-[#EEE5FF] p-6 shadow-[6px_6px_0_#211a2e] md:p-7">
-              <div className="grid h-11 w-11 place-items-center rounded-xl border-2 border-[#211A2E] bg-white text-[#7651ED] shadow-[3px_3px_0_#211a2e]">
+            <div data-reveal="right" className="scroll-reveal rounded-3xl border border-[#D8E3ED] bg-white p-6 shadow-[0_14px_34px_rgba(13,39,67,0.06)] md:p-7">
+              <div className="grid h-11 w-11 place-items-center rounded-xl border border-[#D8E3ED] bg-[#F0F6FB] text-[#1877B9]">
                 <Mail className="h-4 w-4" />
               </div>
-              <h2 className="mt-5 text-xl font-black text-[#211A2E]">{t("تواصل مباشر", "Direct contact")}</h2>
-              <p className="mt-2.5 text-sm leading-6 text-[#5E576E]">
+              <h2 className="mt-5 text-xl font-black text-[#0D2743]">{t("تواصل مباشر", "Direct contact")}</h2>
+              <p className="mt-2.5 text-sm leading-6 text-[#52677F]">
                 {t(
                   "لو لديك ملفات، لقطات شاشة أو روابط، أرسلها مباشرة وسنبدأ منها.",
                   "If you already have files, screenshots, or links, send them directly."
@@ -280,7 +280,7 @@ export default function ContactPage() {
               </p>
               <a
                 href={`mailto:${COMPANY_INFO.email}`}
-                className="mt-5 block break-all text-base font-black text-[#211A2E] transition-colors hover:text-[#7651ED]"
+                className="mt-5 block break-all text-base font-black text-[#0D2743] transition-colors hover:text-[#1877B9]"
                 dir="ltr"
               >
                 {COMPANY_INFO.email}
@@ -288,7 +288,7 @@ export default function ContactPage() {
               <button
                 type="button"
                 onClick={copyEmail}
-                className="focus-ring mt-3 inline-flex items-center gap-2 rounded-full border-2 border-[#211A2E] bg-white px-3.5 py-2 text-xs font-bold text-[#211A2E] shadow-[0_2px_0_#211a2e] transition-all hover:-translate-y-0.5 hover:bg-[#D7FF59]"
+                className="focus-ring mt-3 inline-flex items-center gap-2 rounded-lg border border-[#D8E3ED] bg-white px-3.5 py-2 text-xs font-bold text-[#0D2743] transition-colors hover:bg-[#F0F6FB]"
               >
                 {copied ? <Check className="h-3.5 w-3.5 text-emerald-700" /> : <Copy className="h-3.5 w-3.5" />}
                 {copied ? t("تم النسخ", "Copied") : t("نسخ البريد", "Copy email")}
@@ -297,10 +297,10 @@ export default function ContactPage() {
               {COMPANY_INFO.phoneDisplay && (
                 <a
                   href={`tel:${COMPANY_INFO.phoneDisplay.replace(/\s/g, "")}`}
-                  className="mt-5 flex items-center gap-3 rounded-xl border-2 border-[#211A2E] bg-white p-3.5 text-sm font-bold text-[#211A2E] shadow-[0_2px_0_#211a2e] transition-all hover:-translate-y-0.5"
+                  className="mt-5 flex items-center gap-3 rounded-xl border border-[#D8E3ED] bg-white p-3.5 text-sm font-bold text-[#0D2743] transition-colors hover:border-[#AFCDE3] hover:bg-[#F7FAFD]"
                   dir="ltr"
                 >
-                  <Phone className="h-4 w-4 text-[#7651ED]" />
+                  <Phone className="h-4 w-4 text-[#1877B9]" />
                   {COMPANY_INFO.phoneDisplay}
                 </a>
               )}
@@ -317,8 +317,8 @@ export default function ContactPage() {
               )}
             </div>
 
-            <div data-reveal="right" className="scroll-reveal rounded-[24px] border-2 border-[#211A2E] bg-[#D7FF59] p-6 shadow-[6px_6px_0_#211a2e] md:p-7">
-              <div className="text-xs font-black uppercase tracking-[0.14em] text-[#211A2E]">
+            <div data-reveal="right" className="scroll-reveal rounded-3xl border border-[#D8E3ED] bg-[#F0F6FB] p-6 md:p-7">
+              <div className="text-xs font-black uppercase tracking-[0.14em] text-[#0D2743]">
                 {t("يفيدنا أن تذكر", "Helpful context")}
               </div>
               <div className="mt-4 space-y-3">
@@ -329,8 +329,8 @@ export default function ContactPage() {
                   t("أهم مشكلة أو أولوية", "Main problem or priority"),
                   t("موعد إطلاق مهم إن وجد", "Important launch date, if any"),
                 ].map((x) => (
-                  <div key={x} className="flex items-center gap-2.5 text-xs font-bold text-[#211A2E]">
-                    <span className="h-2 w-2 rounded-full border border-[#211A2E] bg-white" />
+                  <div key={x} className="flex items-center gap-2.5 text-xs font-bold text-[#0D2743]">
+                    <span className="h-2 w-2 rounded-full border border-[#0D2743] bg-white" />
                     {x}
                   </div>
                 ))}

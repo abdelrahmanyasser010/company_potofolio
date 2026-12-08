@@ -39,10 +39,10 @@ export const CTASection: React.FC = () => {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
   return (
-    <section data-reveal className="scroll-reveal border-t-2 border-[#211A2E] bg-[#FFF9E9] py-9 sm:py-16">
+    <section data-reveal className="scroll-reveal border-t border-[#D8E3ED] bg-[#F7F9FC] py-9 sm:py-16">
       <div className="container-codely">
         <div className="mx-auto max-w-3xl">
-          <h2 className="text-center text-[22px] font-black text-[#0E2346] sm:text-[28px]">
+          <h2 className="text-center text-[22px] font-black text-[#0D2743] sm:text-[28px]">
             {lang === "ar" ? "الأسئلة الشائعة" : "Quick Answers"}
           </h2>
 
@@ -52,22 +52,22 @@ export const CTASection: React.FC = () => {
               return (
                 <div
                   key={idx}
-                  className="overflow-hidden rounded-[18px] border-2 border-[#211A2E] bg-white shadow-[3px_3px_0_#211a2e]"
+                  className="overflow-hidden rounded-2xl border border-[#D8E3ED] bg-white"
                 >
                   <button
                     type="button"
                     onClick={() => setOpenFaq(isOpen ? null : idx)}
-                    className="flex w-full items-center justify-between gap-3 px-4 py-3 text-start text-[13.5px] font-black text-[#211A2E] sm:text-[14.5px]"
+                    className="flex w-full items-center justify-between gap-3 px-4 py-3 text-start text-[13.5px] font-black text-[#0D2743] sm:text-[14.5px]"
                   >
                     <span>{lang === "ar" ? faq.q_ar : faq.q_en}</span>
                     <ChevronDown
-                      className={`h-4 w-4 shrink-0 text-[#5E576E] transition-transform ${
-                        isOpen ? "rotate-180 text-[#7651ED]" : ""
+                      className={`h-4 w-4 shrink-0 text-[#52677F] transition-transform ${
+                        isOpen ? "rotate-180 text-[#1877B9]" : ""
                       }`}
                     />
                   </button>
                   {isOpen && (
-                    <div className="border-t-2 border-[#211A2E]/15 bg-[#F8F3FF] px-4 py-2.5 text-[12.5px] leading-[1.6] font-medium text-[#5E576E] sm:text-[13.5px]">
+                    <div className="animate-content-in border-t border-[#D8E3ED] bg-[#F7FAFD] px-4 py-2.5 text-[12.5px] leading-[1.6] font-medium text-[#52677F] sm:text-[13.5px]">
                       {lang === "ar" ? faq.a_ar : faq.a_en}
                     </div>
                   )}
@@ -77,8 +77,7 @@ export const CTASection: React.FC = () => {
           </div>
         </div>
 
-        {/* Crisp Dark Navy Final Conversion Card */}
-        <div className="mt-8 rounded-[26px] border-2 border-[#211A2E] bg-[#7651ED] px-5 py-7 text-center text-white shadow-[8px_8px_0_#211a2e] sm:mt-12 sm:px-10 sm:py-10">
+        <div className="mt-8 rounded-3xl bg-[#0D2743] px-5 py-7 text-center text-white shadow-[0_18px_40px_rgba(13,39,67,0.14)] sm:mt-12 sm:px-10 sm:py-10">
           <h2 className="text-[22px] font-black leading-tight sm:text-[32px]">
             {lang === "ar" ? "جاهز تبدأ مشروعك؟" : "Ready to launch your product?"}
           </h2>
@@ -92,7 +91,7 @@ export const CTASection: React.FC = () => {
             <button
               type="button"
               onClick={() => openModal("app")}
-              className="inline-flex w-full items-center justify-center gap-2 rounded-full border-2 border-[#211A2E] bg-[#D7FF59] px-7 py-3 text-[13.5px] font-black text-[#211A2E] shadow-[0_3px_0_#211a2e] transition-all hover:-translate-y-0.5 hover:bg-[#E2FF85] hover:shadow-[0_5px_0_#211a2e] sm:w-auto"
+              className="button-primary group w-full sm:w-auto"
             >
               <Send className="h-4 w-4" />
               <span>{lang === "ar" ? "احصل على استشارة مجانية" : "Get Free Consultation"}</span>
@@ -101,9 +100,9 @@ export const CTASection: React.FC = () => {
               href={`https://wa.me/${COMPANY_INFO.whatsapp}`}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex w-full items-center justify-center gap-2 rounded-full border-2 border-white bg-white/10 px-6 py-3 text-[13.5px] font-bold text-white shadow-[0_3px_0_#211a2e] transition-all hover:-translate-y-0.5 hover:bg-white/20 sm:w-auto"
+              className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl border border-white/40 bg-white/10 px-6 text-[13.5px] font-bold text-white shadow-[0_3px_0_rgba(0,0,0,0.2)] transition-all hover:-translate-y-0.5 hover:bg-white/15 hover:shadow-[0_5px_0_rgba(0,0,0,0.25)] active:translate-y-px sm:w-auto"
             >
-              <MessageCircle className="h-4 w-4 text-[#4ADE80]" />
+              <MessageCircle className="h-4 w-4 text-[#80BDE4]" />
               <span>{lang === "ar" ? "تحدث واتساب مباشرة" : "Chat on WhatsApp"}</span>
             </a>
           </div>

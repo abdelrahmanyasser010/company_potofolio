@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React from "react";
 import { Check } from "lucide-react";
@@ -28,26 +28,28 @@ export const PartnersMarquee: React.FC = () => {
   const { lang } = useLanguage();
 
   return (
-    <section data-reveal className="scroll-reveal overflow-x-clip border-y-2 border-[#211A2E] bg-white py-9 sm:py-16">
+    <section data-reveal className="scroll-reveal overflow-x-clip border-y border-[#D8E3ED] bg-white py-9 sm:py-16">
       <div className="container-codely">
         <div className="grid gap-8 lg:grid-cols-2 lg:items-start lg:gap-12">
           <div className="min-w-0">
-            <h2 className="text-[22px] leading-tight font-black tracking-[-0.02em] text-[#0E2346] sm:text-[30px]">
+            <h2 className="text-[22px] leading-tight font-black tracking-[-0.02em] text-[#0D2743] sm:text-[30px]">
               {lang === "ar" ? "إيه اللي تتوقعه من رحلة المشروع؟" : "What to expect from the project journey"}
             </h2>
-            <p className="mt-1 text-[13px] font-medium text-[#526074] sm:text-[15px]">
+            <p className="mt-1 text-[13px] font-medium text-[#52677F] sm:text-[15px]">
               {lang === "ar"
                 ? "خطوات واضحة من أول نقاش لحد الإطلاق، حسب نطاق مشروعك."
                 : "Clear steps from the first conversation to launch, shaped around your project scope."}
             </p>
 
             <div className="mt-4 space-y-2">
-              {EXPECTATIONS.map((item, index) => (
-                <div
-                  key={item.en}
-                  className={`flex items-start gap-2.5 rounded-xl border-2 border-[#211A2E] px-3.5 py-2.5 text-[13px] font-bold text-[#211A2E] shadow-[3px_3px_0_#211a2e] ${["bg-[#EEE5FF]", "bg-[#D7FF59]", "bg-[#C9EBFF]", "bg-[#FFD5E9]"][index]}`}
+            {EXPECTATIONS.map((item, index) => (
+              <div
+                key={item.en}
+                data-reveal="right"
+                style={{ transitionDelay: `${index * 65}ms` }}
+                className="scroll-reveal flex items-start gap-2.5 rounded-xl border border-[#D8E3ED] bg-white px-3.5 py-2.5 text-[13px] font-bold text-[#0D2743] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#AACCE5] hover:shadow-[0_4px_0_rgba(13,39,67,0.16)]"
                 >
-                  <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full border-2 border-[#211A2E] bg-white text-[#211A2E]">
+                  <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#EAF2F8] text-[#1877B9]">
                     <Check className="h-3 w-3" />
                   </span>
                   <span>{lang === "ar" ? item.ar : item.en}</span>
@@ -57,10 +59,10 @@ export const PartnersMarquee: React.FC = () => {
           </div>
 
           <div className="min-w-0">
-            <h3 className="text-[19px] font-black text-[#0E2346] sm:text-[24px]">
+            <h3 className="text-[19px] font-black text-[#0D2743] sm:text-[24px]">
               {lang === "ar" ? "أربع مراحل للتنفيذ" : "Four delivery stages"}
             </h3>
-            <p className="mt-1 text-[13px] font-medium text-[#526074]">
+            <p className="mt-1 text-[13px] font-medium text-[#52677F]">
               {lang === "ar" ? "من فهم الفكرة إلى الإطلاق والدعم." : "From understanding the brief to launch and support."}
             </p>
 
@@ -68,13 +70,15 @@ export const PartnersMarquee: React.FC = () => {
               {DELIVERY_STEPS.map((step, index) => (
                 <div
                   key={step.num}
-                  className={`w-auto max-w-none rounded-[18px] border-2 border-[#211A2E] p-4 shadow-[4px_4px_0_#211a2e] ${["bg-[#D7FF59]", "bg-[#EEE5FF]", "bg-[#C9EBFF]", "bg-[#FFD5E9]"][index]}`}
+                  data-reveal="left"
+                  style={{ transitionDelay: `${index * 75}ms` }}
+                  className="scroll-reveal w-auto max-w-none rounded-2xl border border-[#D8E3ED] bg-[#F7FAFD] p-4 transition-all duration-300 hover:-translate-y-1 hover:border-[#AACCE5] hover:shadow-[0_5px_0_rgba(13,39,67,0.16)]"
                 >
-                  <span className="inline-flex rounded-full border-2 border-[#211A2E] bg-white px-2 py-0.5 text-[13px] font-black text-[#7651ED]">{step.num}</span>
-                  <h4 className="mt-1.5 text-[14.5px] font-black text-[#0E2346]">
+                  <span className="inline-flex rounded-md bg-white px-2 py-0.5 text-[13px] font-black text-[#1877B9]">{step.num}</span>
+                  <h4 className="mt-1.5 text-[14.5px] font-black text-[#0D2743]">
                     {lang === "ar" ? step.arTitle : step.enTitle}
                   </h4>
-                  <p className="mt-1 text-[12px] font-medium text-[#526074]">
+                  <p className="mt-1 text-[12px] font-medium text-[#52677F]">
                     {lang === "ar" ? step.arDesc : step.enDesc}
                   </p>
                 </div>

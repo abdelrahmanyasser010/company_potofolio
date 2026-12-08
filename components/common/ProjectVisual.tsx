@@ -14,7 +14,7 @@ export function ProjectVisual({ project, compact = false }: { project: Portfolio
       <div
         className={`relative h-full w-full overflow-hidden ${
           compact ? "min-h-[210px]" : "min-h-[300px] sm:min-h-[360px]"
-        } ${isDarkFrame ? "bg-[#0F172A]" : "bg-[#F3F6FA]"}`}
+        } ${isDarkFrame ? "bg-[#0F172A]" : "bg-[#F7FAFD]"}`}
       >
         <Image
           src={project.coverImage}
@@ -30,15 +30,15 @@ export function ProjectVisual({ project, compact = false }: { project: Portfolio
 
   return (
     <div
-      className={`relative flex h-full w-full items-center justify-center overflow-hidden bg-[#F3F6FA] p-6 ${
+      className={`relative flex h-full w-full items-center justify-center overflow-hidden bg-[#F7FAFD] p-6 ${
         compact ? "min-h-[210px]" : "min-h-[300px] sm:min-h-[360px]"
       }`}
     >
       <div className="flex flex-col items-center gap-3 text-center">
-        <div className="grid h-12 w-12 place-items-center rounded-xl border border-[#DCE5F0] bg-white text-[#0E2346] shadow-sm">
+        <div className="grid h-12 w-12 place-items-center rounded-xl border border-[#DCE5F0] bg-white text-[#0D2743] shadow-sm">
           <Layers className="h-5 w-5" />
         </div>
-        <div className="text-sm font-bold text-[#0E2346]">{t(project.title_ar, project.title_en)}</div>
+        <div className="text-sm font-bold text-[#0D2743]">{t(project.title_ar, project.title_en)}</div>
       </div>
     </div>
   );
